@@ -1,0 +1,1764 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuition Fee Tracker — Cloud Sync</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- App Brand -->
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-lg font-bold leading-tight text-slate-900 dark:text-white tracking-tight truncate">Tuition Fee Tracker</h1>
+          <!-- Cloud Sync Status Pill -->
+          <div id="sync-status-pill" class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span id="sync-text">Guest Mode (Not Synced)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Sign In to Sync CTA (Visible in Guest Mode) -->
+        <button id="btn-header-signin" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all">
+          <i data-lucide="cloud" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Sign In to Sync</span>
+          <span class="sm:hidden">Sign In</span>
+        </button>
+
+        <!-- Authenticated User Profile Button (Visible when Signed In) -->
+        <div id="user-profile-wrapper" class="relative hidden">
+          <button id="btn-user-menu" class="flex items-center gap-2 pl-1.5 pr-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+            <img id="user-avatar-img" src="" alt="Profile" class="w-7 h-7 rounded-lg object-cover hidden" />
+            <div id="user-avatar-initials" class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">U</div>
+            <span id="user-display-name" class="text-xs font-semibold text-slate-700 dark:text-slate-200 max-w-[90px] truncate hidden md:inline">User</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500"></i>
+          </button>
+
+          <!-- Profile Dropdown -->
+          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-60 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-2 z-40 animate-fade-up">
+            <div class="px-3 py-2 border-b border-slate-100 dark:border-slate-800">
+              <p id="dropdown-name" class="text-sm font-bold text-slate-900 dark:text-white truncate">User</p>
+              <p id="dropdown-email" class="text-xs text-slate-500 dark:text-slate-400 truncate">user@example.com</p>
+            </div>
+            <button id="btn-sign-out" class="w-full mt-1 px-3 py-2 rounded-xl text-left text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-2 transition-colors">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              Sign Out
+            </button>
+          </div>
+        </div>
+
+        <!-- Backup/Restore Button -->
+        <button id="btn-backup" title="Backup & Restore (JSON)" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+          <i data-lucide="database-backup" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+
+        <!-- Dark/Light Theme Toggle -->
+        <button id="btn-theme" title="Toggle Theme" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+          <i id="icon-sun" data-lucide="sun" class="w-4 h-4 sm:w-5 sm:h-5 hidden"></i>
+          <i id="icon-moon" data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+
+        <!-- Add Tutor CTA -->
+        <button id="btn-add-tutor" class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Add Tutor</span>
+          <span class="sm:hidden">Add</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cloud Loading Overlay -->
+  <div id="cloud-loading-banner" class="hidden max-w-5xl mx-auto px-4 pt-4">
+    <div class="bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 rounded-2xl px-4 py-3 flex items-center gap-3 text-sm font-medium text-indigo-700 dark:text-indigo-300">
+      <div class="w-4 h-4 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+      <span>Syncing your tuition records from the cloud...</span>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-20">
+
+    <!-- Sample Data Notice Banner -->
+    <div id="sample-banner" class="hidden bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/80 rounded-2xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-2.5 text-sm text-indigo-900 dark:text-indigo-200">
+        <i data-lucide="info" class="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5"></i>
+        <p>Sample tutors are pre-loaded so you can try out the tracker right away. Edit them or clear them to start fresh.</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+        <button id="btn-clear-sample" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-900/50 dark:hover:bg-rose-900 text-rose-700 dark:text-rose-300 transition-colors">
+          Clear Sample Data
+        </button>
+        <button id="btn-dismiss-banner" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition-colors">
+          Dismiss
+        </button>
+      </div>
+    </div>
+
+    <!-- Month & Year Selector Card -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Prev / Dropdowns / Next -->
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start">
+          <button id="btn-prev-month" title="Previous Month" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors active:scale-95">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+
+          <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-center">
+            <select id="select-month" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+            </select>
+            <select id="select-year" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+            </select>
+          </div>
+
+          <button id="btn-next-month" title="Next Month" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors active:scale-95">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Today Button & View Switcher -->
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+          <button id="btn-current-month" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70 transition-colors">
+            Today
+          </button>
+
+          <!-- View Tabs: Monthly List vs Annual Overview -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+            <button id="tab-monthly" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">
+              Monthly View
+            </button>
+            <button id="tab-yearly" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+              Annual Overview
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MONTHLY VIEW CONTAINER
+    ========================================================== -->
+    <div id="view-monthly" class="space-y-5">
+
+      <!-- Monthly Summary Dashboard -->
+      <section class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- Total Due Card -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Monthly Due</p>
+              <p id="stat-total-amount" class="text-2xl font-bold text-slate-900 dark:text-white mt-0.5">₹0</p>
+              <p id="stat-total-tutors" class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">0 active tutors</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center">
+              <i data-lucide="wallet" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <!-- Total Paid Card -->
+          <div class="bg-emerald-50/70 dark:bg-emerald-950/30 rounded-2xl p-4 shadow-sm border border-emerald-200/80 dark:border-emerald-900/60 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Total Paid</p>
+              <p id="stat-paid-amount" class="text-2xl font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">₹0</p>
+              <p id="stat-paid-count" class="text-xs font-medium text-emerald-600/90 dark:text-emerald-400/80 mt-0.5">0/0 tutors paid</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <!-- Remaining Balance Card -->
+          <div class="bg-rose-50/70 dark:bg-rose-950/30 rounded-2xl p-4 shadow-sm border border-rose-200/80 dark:border-rose-900/60 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold text-rose-700 dark:text-rose-400">Remaining Balance</p>
+              <p id="stat-unpaid-amount" class="text-2xl font-bold text-rose-700 dark:text-rose-300 mt-0.5">₹0</p>
+              <p id="stat-unpaid-count" class="text-xs font-medium text-rose-600/90 dark:text-rose-400/80 mt-0.5">0 tutors pending</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+              <i data-lucide="alert-circle" class="w-5 h-5"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly Progress Bar -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl px-4 py-3 shadow-sm border border-slate-200/80 dark:border-slate-800">
+          <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+            <span id="stat-progress-label" class="text-slate-600 dark:text-slate-300">Payment Progress</span>
+            <span id="stat-progress-text" class="text-indigo-600 dark:text-indigo-400">0% completed</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="stat-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Pills & Search Bar -->
+      <section class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0" id="filter-chips">
+          <button data-filter="all" class="filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+            All
+          </button>
+          <button data-filter="unpaid" class="filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+            Unpaid
+          </button>
+          <button data-filter="paid" class="filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+            Paid
+          </button>
+          <button data-filter="partial" class="filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+            Partial
+          </button>
+          <button data-filter="exempt" class="filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+            Holiday / No Fee
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="search-input" type="text" placeholder="Search tutor or subject..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-shadow" />
+        </div>
+      </section>
+
+      <!-- Tutor Cards Grid -->
+      <section id="tutor-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
+
+      <!-- Empty State -->
+      <section id="empty-state" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-dashed border-slate-300 dark:border-slate-700">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mb-3">
+          <i data-lucide="users" class="w-7 h-7"></i>
+        </div>
+        <h3 id="empty-title" class="text-base font-bold text-slate-800 dark:text-slate-100">No tutors found</h3>
+        <p id="empty-desc" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Click the "Add Tutor" button above to start tracking your tuition fees.</p>
+      </section>
+
+    </div>
+
+    <!-- =========================================================
+         ANNUAL OVERVIEW MATRIX VIEW
+    ========================================================== -->
+    <div id="view-yearly" class="hidden space-y-4">
+      <section class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 id="yearly-heading" class="text-lg font-bold text-slate-900 dark:text-white">Annual Payment Overview</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Click any month header or status dot to jump directly to that month's detailed view.</p>
+          </div>
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Paid</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500"></span> Partial</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500"></span> Unpaid</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-600"></span> Holiday</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
+          <table class="w-full text-left border-collapse min-w-[720px]">
+            <thead>
+              <tr id="yearly-table-head" class="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400"></tr>
+            </thead>
+            <tbody id="yearly-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/70 text-sm"></tbody>
+            <tfoot id="yearly-table-foot" class="border-t-2 border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 text-[11px] font-semibold"></tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL 0: AUTHENTICATION (GOOGLE / EMAIL & PASSWORD / GUEST)
+  ========================================================== -->
+  <div id="modal-auth" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-fade-up">
+      <div class="px-6 pt-5 pb-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 id="auth-modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Sign In to Sync</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Save your tuition records securely across all devices</p>
+        </div>
+        <button id="close-modal-auth" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <!-- Auth Error Box -->
+        <div id="auth-error-box" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-medium text-rose-700 dark:text-rose-300"></div>
+
+        <!-- Google Sign In Button -->
+        <button id="btn-google-signin" type="button" class="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white font-semibold text-sm flex items-center justify-center gap-2.5 shadow-sm transition-all active:scale-[0.99]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          <span>Continue with Google (Gmail)</span>
+        </button>
+
+        <!-- Divider -->
+        <div class="relative flex items-center py-1">
+          <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+          <span class="flex-shrink mx-3 text-xs font-medium text-slate-400">or with email</span>
+          <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+        </div>
+
+        <!-- Mode Tabs: Sign In / Create Account -->
+        <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <button id="auth-tab-signin" type="button" class="py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all">Sign In</button>
+          <button id="auth-tab-signup" type="button" class="py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 transition-all">Create Account</button>
+        </div>
+
+        <!-- Email / Password Form -->
+        <form id="form-auth" class="space-y-3">
+          <div id="auth-name-field" class="hidden">
+            <label for="auth-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
+            <input id="auth-name" type="text" placeholder="e.g., Rahul Sen" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="auth-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
+            <input id="auth-email" type="email" required placeholder="you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="auth-password" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Password</label>
+            <input id="auth-password" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <button id="btn-auth-submit" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors">
+            Sign In
+          </button>
+        </form>
+
+        <!-- Guest Option -->
+        <div class="pt-1 text-center">
+          <button id="btn-continue-guest" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 underline underline-offset-2 transition-colors">
+            Continue as Guest (Local Session Only)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: ADD / EDIT TUTOR
+  ========================================================== -->
+  <div id="modal-tutor" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-fade-up">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 id="modal-tutor-title" class="text-base font-bold text-slate-900 dark:text-white">Add New Tutor</h3>
+        <button id="close-modal-tutor" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-tutor" class="p-5 space-y-4">
+        <input type="hidden" id="input-tutor-id" />
+
+        <div>
+          <label for="input-name" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Tutor Name <span class="text-rose-500">*</span></label>
+          <input id="input-name" type="text" required placeholder="e.g., Suman Sir" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="input-subject" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Subject <span class="text-rose-500">*</span></label>
+            <input id="input-subject" type="text" required placeholder="e.g., Physics" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="input-fee" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Monthly Fee (₹) <span class="text-rose-500">*</span></label>
+            <input id="input-fee" type="number" min="1" required placeholder="e.g., 1000" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="input-due-day" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Due Day (1–31)</label>
+            <input id="input-due-day" type="number" min="1" max="31" placeholder="e.g., 5" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="input-note" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Notes / Batch Timing</label>
+            <input id="input-note" type="text" placeholder="e.g., Tue & Thu 5 PM" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" id="cancel-modal-tutor" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">
+            Save Tutor
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: PARTIAL PAYMENT DETAILS
+  ========================================================== -->
+  <div id="modal-partial" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-fade-up">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Record Partial Payment</h3>
+        <button id="close-modal-partial" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-partial" class="p-5 space-y-4">
+        <input type="hidden" id="partial-tutor-id" />
+        <p id="partial-tutor-info" class="text-sm text-slate-600 dark:text-slate-300"></p>
+        <div>
+          <label for="input-partial-amount" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Amount Paid (₹)</label>
+          <input id="input-partial-amount" type="number" min="1" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="input-partial-date" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Payment Date</label>
+            <input id="input-partial-date" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label for="input-partial-method" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Method</label>
+            <select id="input-partial-method" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="UPI">UPI</option>
+              <option value="Cash">Cash</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+          </div>
+        </div>
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" id="cancel-modal-partial" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white">Save Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: CONFIRMATION DIALOG
+  ========================================================== -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-5 animate-fade-up">
+      <h3 id="confirm-title" class="text-base font-bold text-slate-900 dark:text-white">Confirm Action</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 dark:text-slate-300 mt-1.5"></p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="btn-confirm-cancel" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300">Cancel</button>
+        <button id="btn-confirm-ok" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: BACKUP & RESTORE
+  ========================================================== -->
+  <div id="modal-backup" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-fade-up">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Backup & Restore</h3>
+        <button id="close-modal-backup" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-3">
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Download an offline JSON backup of all your tutors and monthly records, or import a previous backup file anytime.</p>
+        <button id="btn-export-json" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          Export Backup (JSON)
+        </button>
+        <label class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          Import Backup (JSON)
+          <input id="input-import-json" type="file" accept="application/json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT (ES MODULE WITH FIREBASE)
+  ========================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      signInWithCustomToken,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================
+    // CONSTANTS & HELPERS
+    // =========================================================
+    const MONTHS_FULL = [
+      'January', 'February', 'March', 'April',
+      'May', 'June', 'July', 'August',
+      'September', 'October', 'November', 'December'
+    ];
+    const MONTHS_SHORT = [
+      'Jan', 'Feb', 'Mar', 'Apr',
+      'May', 'Jun', 'Jul', 'Aug',
+      'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+
+    function formatINR(amount) {
+      return '₹' + Number(amount || 0).toLocaleString('en-IN');
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatOrdinal(day) {
+      const n = Number(day);
+      if (!n) return '';
+      const s = ['th', 'st', 'nd', 'rd'];
+      const v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    function getMonthKey(year, monthIndex) {
+      return `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getInitials(name, email) {
+      const src = (name || email || 'U').trim();
+      const parts = src.split(/\s+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return src.slice(0, 2).toUpperCase();
+    }
+
+    // =========================================================
+    // APPLICATION STATE
+    // =========================================================
+    const now = new Date();
+    let state = {
+      tutors: [],
+      records: {},
+      sampleBannerDismissed: false,
+      theme: 'light'
+    };
+
+    let currentYear = now.getFullYear();
+    let currentMonth = now.getMonth();
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let activeView = 'monthly';
+    let confirmCallback = null;
+    let authMode = 'signin'; // 'signin' | 'signup'
+
+    // Firebase Runtime Variables
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    let auth = null;
+    let db = null;
+    let firebaseReady = false;
+    let currentUser = null;
+    let unsubscribeSnapshot = null;
+
+    function createSampleState() {
+      const mKey = getMonthKey(now.getFullYear(), now.getMonth());
+      return {
+        tutors: [
+          { id: 't1', name: 'Suman Sir', subject: 'Physics', fee: 1200, dueDay: 5, note: 'Tue & Thu 5 PM' },
+          { id: 't2', name: 'Anirban Sir', subject: 'Chemistry', fee: 1000, dueDay: 7, note: 'Includes lab notes' },
+          { id: 't3', name: 'Debashis Sir', subject: 'Mathematics', fee: 1200, dueDay: 5, note: 'Morning batch' },
+          { id: 't4', name: 'Rita Ma\'am', subject: 'Biology', fee: 900, dueDay: 10, note: 'Sat & Sun' }
+        ],
+        records: {
+          [mKey]: {
+            t1: { status: 'paid', paidAmount: 1200, paidDate: getTodayISO(), method: 'UPI' },
+            t2: { status: 'partial', paidAmount: 500, paidDate: getTodayISO(), method: 'Cash' },
+            t3: { status: 'unpaid', paidAmount: 0, paidDate: '', method: 'UPI' },
+            t4: { status: 'unpaid', paidAmount: 0, paidDate: '', method: 'Cash' }
+          }
+        },
+        sampleBannerDismissed: false,
+        theme: state.theme || 'light'
+      };
+    }
+
+    // =========================================================
+    // SYNC STATUS & CLOUD PERSISTENCE
+    // =========================================================
+    function setSyncStatus(status) {
+      const dot = document.getElementById('sync-dot');
+      const text = document.getElementById('sync-text');
+
+      if (!currentUser) {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        text.textContent = 'Guest Mode (Not Synced)';
+        return;
+      }
+
+      if (status === 'saving') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+        text.textContent = 'Saving...';
+      } else if (status === 'synced') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        text.textContent = 'Synced to Cloud';
+      } else if (status === 'offline') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        text.textContent = 'Offline / Sync Error';
+      }
+    }
+
+    async function persistState() {
+      if (!currentUser || !db) return;
+      setSyncStatus('saving');
+      try {
+        const userDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'tuition_tracker', 'main');
+        await setDoc(userDocRef, {
+          tutors: state.tutors,
+          records: state.records,
+          sampleBannerDismissed: state.sampleBannerDismissed,
+          theme: state.theme,
+          updatedAt: new Date().toISOString()
+        });
+        setSyncStatus('synced');
+      } catch (err) {
+        console.error('Firestore save error:', err);
+        setSyncStatus('offline');
+        showToast('Could not sync to cloud. Check your connection.', 'error');
+      }
+    }
+
+    function attachCloudListener(user) {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+      if (!user || !db) return;
+
+      const loadingBanner = document.getElementById('cloud-loading-banner');
+      loadingBanner.classList.remove('hidden');
+
+      const userDocRef = doc(db, 'artifacts', appId, 'users', user.uid, 'tuition_tracker', 'main');
+      unsubscribeSnapshot = onSnapshot(
+        userDocRef,
+        (snap) => {
+          loadingBanner.classList.add('hidden');
+          if (snap.exists()) {
+            const data = snap.data();
+            state.tutors = Array.isArray(data.tutors) ? data.tutors : [];
+            state.records = data.records && typeof data.records === 'object' ? data.records : {};
+            state.sampleBannerDismissed = Boolean(data.sampleBannerDismissed);
+            if (data.theme === 'dark' || data.theme === 'light') {
+              state.theme = data.theme;
+              applyTheme();
+            }
+          } else {
+            // Brand-new cloud user: seed sample tutors and save
+            state = createSampleState();
+            persistState();
+          }
+          setSyncStatus('synced');
+          render();
+        },
+        (error) => {
+          loadingBanner.classList.add('hidden');
+          console.error('Firestore snapshot error:', error);
+          setSyncStatus('offline');
+          showToast('Failed to load cloud data.', 'error');
+        }
+      );
+    }
+
+    function updateAuthUI(user) {
+      const btnSignIn = document.getElementById('btn-header-signin');
+      const profileWrapper = document.getElementById('user-profile-wrapper');
+      const avatarImg = document.getElementById('user-avatar-img');
+      const avatarInitials = document.getElementById('user-avatar-initials');
+      const displayName = document.getElementById('user-display-name');
+      const dropdownName = document.getElementById('dropdown-name');
+      const dropdownEmail = document.getElementById('dropdown-email');
+
+      if (user) {
+        btnSignIn.classList.add('hidden');
+        profileWrapper.classList.remove('hidden');
+
+        const name = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
+        const email = user.email || 'Signed-in Account';
+
+        displayName.textContent = name;
+        dropdownName.textContent = name;
+        dropdownEmail.textContent = email;
+
+        if (user.photoURL) {
+          avatarImg.src = user.photoURL;
+          avatarImg.classList.remove('hidden');
+          avatarInitials.classList.add('hidden');
+          avatarImg.onerror = () => {
+            avatarImg.classList.add('hidden');
+            avatarInitials.classList.remove('hidden');
+          };
+        } else {
+          avatarImg.classList.add('hidden');
+          avatarInitials.classList.remove('hidden');
+          avatarInitials.textContent = getInitials(name, email);
+        }
+      } else {
+        btnSignIn.classList.remove('hidden');
+        profileWrapper.classList.add('hidden');
+        document.getElementById('user-dropdown').classList.add('hidden');
+        setSyncStatus('guest');
+      }
+    }
+
+    // =========================================================
+    // FIREBASE INITIALIZATION
+    // =========================================================
+    async function initFirebase() {
+      try {
+        const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
+        if (!rawConfig) {
+          // Fallback to Guest Mode if no Firebase config is injected
+          state = createSampleState();
+          render();
+          return;
+        }
+        const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        firebaseReady = true;
+
+        // If environment provides a custom auth token, sign in with it first
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          try {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } catch (tokenErr) {
+            console.warn('Custom token sign-in skipped:', tokenErr.message);
+          }
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user || null;
+          updateAuthUI(currentUser);
+          if (currentUser) {
+            attachCloudListener(currentUser);
+          } else {
+            if (unsubscribeSnapshot) {
+              unsubscribeSnapshot();
+              unsubscribeSnapshot = null;
+            }
+            if (state.tutors.length === 0) {
+              state = createSampleState();
+            }
+            render();
+          }
+        });
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        state = createSampleState();
+        render();
+      }
+    }
+
+    // =========================================================
+    // RECORD HELPERS
+    // =========================================================
+    function getRecord(year, month, tutorId) {
+      const key = getMonthKey(year, month);
+      if (state.records[key] && state.records[key][tutorId]) {
+        return state.records[key][tutorId];
+      }
+      return { status: 'unpaid', paidAmount: 0, paidDate: '', method: 'UPI' };
+    }
+
+    function setRecord(tutorId, recordData) {
+      const key = getMonthKey(currentYear, currentMonth);
+      if (!state.records[key]) state.records[key] = {};
+      state.records[key][tutorId] = recordData;
+      persistState();
+    }
+
+    // =========================================================
+    // UI FEEDBACK (TOAST & THEME)
+    // =========================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-600 text-white'
+        : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900';
+
+      toast.className = `${colors} px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold text-center animate-fade-up pointer-events-auto`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 2400);
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+        sun.classList.remove('hidden');
+        moon.classList.add('hidden');
+      } else {
+        html.classList.remove('dark');
+        sun.classList.add('hidden');
+        moon.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================
+    // DATE SELECTORS
+    // =========================================================
+    function initDateSelectors() {
+      const monthSel = document.getElementById('select-month');
+      const yearSel = document.getElementById('select-year');
+
+      monthSel.innerHTML = MONTHS_FULL.map((m, idx) =>
+        `<option value="${idx}">${m}</option>`
+      ).join('');
+
+      const baseYear = now.getFullYear();
+      let yearsHtml = '';
+      for (let y = baseYear - 2; y <= baseYear + 3; y++) {
+        yearsHtml += `<option value="${y}">${y}</option>`;
+      }
+      yearSel.innerHTML = yearsHtml;
+      syncDateSelectors();
+    }
+
+    function syncDateSelectors() {
+      document.getElementById('select-month').value = currentMonth;
+      document.getElementById('select-year').value = currentYear;
+    }
+
+    // =========================================================
+    // RENDERERS
+    // =========================================================
+    function renderSummary() {
+      let payableTutors = 0;
+      let totalPayableAmount = 0;
+      let paidAmountTotal = 0;
+      let fullyPaidCount = 0;
+      let pendingCount = 0;
+
+      state.tutors.forEach(t => {
+        const rec = getRecord(currentYear, currentMonth, t.id);
+        if (rec.status === 'exempt') return;
+
+        payableTutors++;
+        totalPayableAmount += Number(t.fee);
+
+        if (rec.status === 'paid') {
+          paidAmountTotal += Number(t.fee);
+          fullyPaidCount++;
+        } else if (rec.status === 'partial') {
+          const paid = Math.min(Number(rec.paidAmount || 0), Number(t.fee));
+          paidAmountTotal += paid;
+          pendingCount++;
+        } else {
+          pendingCount++;
+        }
+      });
+
+      const remainingAmount = Math.max(0, totalPayableAmount - paidAmountTotal);
+      const percent = totalPayableAmount > 0 ? Math.round((paidAmountTotal / totalPayableAmount) * 100) : 0;
+
+      document.getElementById('stat-total-amount').textContent = formatINR(totalPayableAmount);
+      document.getElementById('stat-total-tutors').textContent = `${payableTutors} active ${payableTutors === 1 ? 'tutor' : 'tutors'}`;
+
+      document.getElementById('stat-paid-amount').textContent = formatINR(paidAmountTotal);
+      document.getElementById('stat-paid-count').textContent = `${fullyPaidCount}/${payableTutors} tutors paid`;
+
+      document.getElementById('stat-unpaid-amount').textContent = formatINR(remainingAmount);
+      document.getElementById('stat-unpaid-count').textContent = `${pendingCount} ${pendingCount === 1 ? 'tutor' : 'tutors'} pending`;
+
+      document.getElementById('stat-progress-label').textContent = `${MONTHS_FULL[currentMonth]} ${currentYear} Payment Progress`;
+      document.getElementById('stat-progress-text').textContent = `${percent}% completed`;
+      document.getElementById('stat-progress-bar').style.width = `${percent}%`;
+    }
+
+    function renderTutorList() {
+      const container = document.getElementById('tutor-list');
+      const emptyState = document.getElementById('empty-state');
+      const query = searchQuery.trim().toLowerCase();
+
+      const filtered = state.tutors.filter(t => {
+        const rec = getRecord(currentYear, currentMonth, t.id);
+        if (activeFilter !== 'all' && rec.status !== activeFilter) return false;
+        if (query) {
+          const matchName = t.name.toLowerCase().includes(query);
+          const matchSub = t.subject.toLowerCase().includes(query);
+          if (!matchName && !matchSub) return false;
+        }
+        return true;
+      });
+
+      const order = { unpaid: 0, partial: 1, paid: 2, exempt: 3 };
+      filtered.sort((a, b) => {
+        const sa = getRecord(currentYear, currentMonth, a.id).status;
+        const sb = getRecord(currentYear, currentMonth, b.id).status;
+        return order[sa] - order[sb];
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        if (state.tutors.length === 0) {
+          document.getElementById('empty-title').textContent = 'No tutors added yet';
+          document.getElementById('empty-desc').textContent = 'Click the "Add Tutor" button above to start tracking your monthly tuition fees.';
+        } else {
+          document.getElementById('empty-title').textContent = 'No matching tutors';
+          document.getElementById('empty-desc').textContent = 'Try switching the status filter or clearing your search query.';
+        }
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered.map(t => {
+        const rec = getRecord(currentYear, currentMonth, t.id);
+        const status = rec.status;
+        const fee = Number(t.fee);
+
+        let borderClass = 'border-l-4 border-l-rose-500';
+        let badgeHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Unpaid
+        </span>`;
+
+        if (status === 'paid') {
+          borderClass = 'border-l-4 border-l-emerald-500';
+          badgeHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i> Paid
+          </span>`;
+        } else if (status === 'partial') {
+          borderClass = 'border-l-4 border-l-amber-500';
+          const remaining = Math.max(0, fee - Number(rec.paidAmount || 0));
+          badgeHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">
+            Partial • Due ${formatINR(remaining)}
+          </span>`;
+        } else if (status === 'exempt') {
+          borderClass = 'border-l-4 border-l-slate-400 dark:border-l-slate-600 opacity-85';
+          badgeHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            Holiday / No Fee
+          </span>`;
+        }
+
+        let metaInfo = '';
+        if (status === 'paid') {
+          metaInfo = `
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-800 dark:text-emerald-300 bg-emerald-50/80 dark:bg-emerald-950/40 px-3 py-2 rounded-xl">
+              <label class="inline-flex items-center gap-1.5">
+                <span class="text-emerald-700/80 dark:text-emerald-400/80">Date:</span>
+                <input type="date" data-action="change-date" data-id="${t.id}" value="${escapeHTML(rec.paidDate || getTodayISO())}" class="bg-transparent font-semibold cursor-pointer focus:outline-none focus:underline" />
+              </label>
+              <label class="inline-flex items-center gap-1">
+                <span class="text-emerald-700/80 dark:text-emerald-400/80">Via:</span>
+                <select data-action="change-method" data-id="${t.id}" class="bg-transparent font-semibold underline cursor-pointer focus:outline-none">
+                  <option value="UPI" ${rec.method === 'UPI' ? 'selected' : ''}>UPI</option>
+                  <option value="Cash" ${rec.method === 'Cash' ? 'selected' : ''}>Cash</option>
+                  <option value="Bank Transfer" ${rec.method === 'Bank Transfer' ? 'selected' : ''}>Bank Transfer</option>
+                </select>
+              </label>
+            </div>
+          `;
+        } else if (status === 'partial') {
+          metaInfo = `
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 rounded-xl">
+              <span>Paid <strong>${formatINR(rec.paidAmount)}</strong> (${escapeHTML(rec.method || 'UPI')})${rec.paidDate ? ` on ${escapeHTML(rec.paidDate)}` : ''}</span>
+              <button data-action="edit-partial" data-id="${t.id}" class="underline font-bold hover:text-amber-950 dark:hover:text-amber-200">Edit</button>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 ${borderClass} flex flex-col justify-between transition-all hover:shadow-md">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${escapeHTML(t.name)}</h3>
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    <span class="font-semibold text-indigo-600 dark:text-indigo-400">${escapeHTML(t.subject)}</span>
+                    ${t.dueDay ? `<span>• Due ${formatOrdinal(t.dueDay)}</span>` : ''}
+                    ${t.note ? `<span>• ${escapeHTML(t.note)}</span>` : ''}
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-lg font-bold text-slate-900 dark:text-white">${formatINR(fee)}</div>
+                  <div class="flex items-center justify-end gap-1 mt-1">
+                    <button data-action="edit-tutor" data-id="${t.id}" title="Edit Tutor" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors">
+                      <i data-lucide="pencil" class="w-4 h-4"></i>
+                    </button>
+                    <button data-action="delete-tutor" data-id="${t.id}" title="Delete Tutor" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-2.5 flex items-center justify-between">
+                ${badgeHTML}
+              </div>
+
+              ${metaInfo}
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              ${status === 'unpaid' || status === 'partial'
+                ? `<button data-action="mark-paid" data-id="${t.id}" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                    Mark Paid
+                  </button>`
+                : `<button data-action="mark-unpaid" data-id="${t.id}" class="flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-semibold transition-colors">
+                    Mark Unpaid
+                  </button>`
+              }
+
+              <select data-action="change-status" data-id="${t.id}" aria-label="Change Status" class="py-2 px-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+                <option value="unpaid" ${status === 'unpaid' ? 'selected' : ''}>Unpaid</option>
+                <option value="paid" ${status === 'paid' ? 'selected' : ''}>Paid</option>
+                <option value="partial" ${status === 'partial' ? 'selected' : ''}>Partial</option>
+                <option value="exempt" ${status === 'exempt' ? 'selected' : ''}>Holiday / No Fee</option>
+              </select>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderYearlyMatrix() {
+      document.getElementById('yearly-heading').textContent = `${currentYear} Annual Payment Overview`;
+      const thead = document.getElementById('yearly-table-head');
+      const tbody = document.getElementById('yearly-table-body');
+      const tfoot = document.getElementById('yearly-table-foot');
+
+      thead.innerHTML = `
+        <th class="py-2.5 pr-3 font-semibold sticky left-0 bg-white dark:bg-slate-900 z-10">Tutor</th>
+        ${MONTHS_SHORT.map((m, idx) => `
+          <th class="py-2.5 px-1.5 text-center font-semibold">
+            <button data-jump-month="${idx}" class="px-1.5 py-0.5 rounded-md hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors ${idx === currentMonth ? 'text-indigo-600 dark:text-indigo-400 underline' : ''}">
+              ${m}
+            </button>
+          </th>
+        `).join('')}
+      `;
+
+      if (state.tutors.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="13" class="py-8 text-center text-slate-500">No tutors added yet.</td></tr>`;
+        tfoot.innerHTML = '';
+        return;
+      }
+
+      const monthlyPaidTotals = Array(12).fill(0);
+      const monthlyDueTotals = Array(12).fill(0);
+
+      tbody.innerHTML = state.tutors.map(t => {
+        let cells = '';
+        for (let m = 0; m < 12; m++) {
+          const rec = getRecord(currentYear, m, t.id);
+          const fee = Number(t.fee);
+          let dotClass = 'bg-rose-500';
+          let title = `${MONTHS_FULL[m]}: Unpaid`;
+
+          if (rec.status === 'paid') {
+            dotClass = 'bg-emerald-500';
+            title = `${MONTHS_FULL[m]}: Paid (${formatINR(fee)})`;
+            monthlyPaidTotals[m] += fee;
+            monthlyDueTotals[m] += fee;
+          } else if (rec.status === 'partial') {
+            const pAmt = Math.min(Number(rec.paidAmount || 0), fee);
+            dotClass = 'bg-amber-500';
+            title = `${MONTHS_FULL[m]}: Partial (${formatINR(pAmt)} of ${formatINR(fee)})`;
+            monthlyPaidTotals[m] += pAmt;
+            monthlyDueTotals[m] += fee;
+          } else if (rec.status === 'exempt') {
+            dotClass = 'bg-slate-300 dark:bg-slate-600';
+            title = `${MONTHS_FULL[m]}: Holiday / No Fee`;
+          } else {
+            monthlyDueTotals[m] += fee;
+          }
+
+          const isCurrent = m === currentMonth ? 'ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-slate-900' : '';
+
+          cells += `
+            <td class="py-3 px-1.5 text-center">
+              <button data-jump-month="${m}" title="${title}" class="w-6 h-6 mx-auto rounded-full ${dotClass} ${isCurrent} hover:scale-125 transition-transform flex items-center justify-center text-white text-[10px] font-bold">
+                ${rec.status === 'paid' ? '✓' : rec.status === 'partial' ? '½' : ''}
+              </button>
+            </td>
+          `;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+            <td class="py-3 pr-3 sticky left-0 bg-white dark:bg-slate-900 z-10">
+              <div class="font-bold text-slate-900 dark:text-white leading-tight">${escapeHTML(t.name)}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">${escapeHTML(t.subject)} • ${formatINR(t.fee)}</div>
+            </td>
+            ${cells}
+          </tr>
+        `;
+      }).join('');
+
+      // Monthly Paid / Due Totals Footer Row
+      tfoot.innerHTML = `
+        <tr>
+          <td class="py-2.5 pr-3 sticky left-0 bg-slate-50 dark:bg-slate-800/90 z-10 text-slate-700 dark:text-slate-200">Paid / Due</td>
+          ${monthlyPaidTotals.map((paid, m) => `
+            <td class="py-2.5 px-1 text-center">
+              <div class="text-emerald-600 dark:text-emerald-400">${formatINR(paid)}</div>
+              <div class="text-[10px] text-slate-400">${formatINR(monthlyDueTotals[m])}</div>
+            </td>
+          `).join('')}
+        </tr>
+      `;
+    }
+
+    function render() {
+      const banner = document.getElementById('sample-banner');
+      if (!state.sampleBannerDismissed && state.tutors.length > 0) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      syncDateSelectors();
+
+      if (activeView === 'monthly') {
+        document.getElementById('view-monthly').classList.remove('hidden');
+        document.getElementById('view-yearly').classList.add('hidden');
+        renderSummary();
+        renderTutorList();
+      } else {
+        document.getElementById('view-monthly').classList.add('hidden');
+        document.getElementById('view-yearly').classList.remove('hidden');
+        renderYearlyMatrix();
+      }
+    }
+
+    // =========================================================
+    // MODAL HELPERS
+    // =========================================================
+    function openAuthModal() {
+      document.getElementById('auth-error-box').classList.add('hidden');
+      const modal = document.getElementById('modal-auth');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('modal-auth');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showAuthError(msg) {
+      const box = document.getElementById('auth-error-box');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function openTutorModal(tutor = null) {
+      const modal = document.getElementById('modal-tutor');
+      document.getElementById('modal-tutor-title').textContent = tutor ? 'Edit Tutor' : 'Add New Tutor';
+      document.getElementById('input-tutor-id').value = tutor ? tutor.id : '';
+      document.getElementById('input-name').value = tutor ? tutor.name : '';
+      document.getElementById('input-subject').value = tutor ? tutor.subject : '';
+      document.getElementById('input-fee').value = tutor ? tutor.fee : '';
+      document.getElementById('input-due-day').value = tutor && tutor.dueDay ? tutor.dueDay : '';
+      document.getElementById('input-note').value = tutor && tutor.note ? tutor.note : '';
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('input-name').focus();
+    }
+
+    function closeTutorModal() {
+      const modal = document.getElementById('modal-tutor');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openPartialModal(tutorId) {
+      const tutor = state.tutors.find(t => t.id === tutorId);
+      if (!tutor) return;
+      const rec = getRecord(currentYear, currentMonth, tutorId);
+
+      document.getElementById('partial-tutor-id').value = tutorId;
+      document.getElementById('partial-tutor-info').innerHTML = `<strong>${escapeHTML(tutor.name)}</strong> (${escapeHTML(tutor.subject)}) — Monthly Fee: <strong>${formatINR(tutor.fee)}</strong>`;
+      const amountInput = document.getElementById('input-partial-amount');
+      amountInput.max = tutor.fee;
+      amountInput.value = rec.status === 'partial' && rec.paidAmount ? rec.paidAmount : Math.floor(tutor.fee / 2);
+      document.getElementById('input-partial-date').value = rec.paidDate || getTodayISO();
+      document.getElementById('input-partial-method').value = rec.method || 'UPI';
+
+      const modal = document.getElementById('modal-partial');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      amountInput.focus();
+    }
+
+    function closePartialModal() {
+      const modal = document.getElementById('modal-partial');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById('modal-confirm');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('modal-confirm');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    // =========================================================
+    // EVENT LISTENERS
+    // =========================================================
+    function bindEvents() {
+      // Auth Modal Triggers
+      document.getElementById('btn-header-signin').addEventListener('click', openAuthModal);
+      document.getElementById('close-modal-auth').addEventListener('click', closeAuthModal);
+      document.getElementById('btn-continue-guest').addEventListener('click', () => {
+        closeAuthModal();
+        showToast('Continuing in Guest Mode');
+      });
+
+      // Auth Mode Tabs
+      const tabSignIn = document.getElementById('auth-tab-signin');
+      const tabSignUp = document.getElementById('auth-tab-signup');
+      const nameField = document.getElementById('auth-name-field');
+      const submitBtn = document.getElementById('btn-auth-submit');
+
+      tabSignIn.addEventListener('click', () => {
+        authMode = 'signin';
+        tabSignIn.className = 'py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all';
+        tabSignUp.className = 'py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 transition-all';
+        nameField.classList.add('hidden');
+        submitBtn.textContent = 'Sign In';
+        document.getElementById('auth-error-box').classList.add('hidden');
+      });
+
+      tabSignUp.addEventListener('click', () => {
+        authMode = 'signup';
+        tabSignUp.className = 'py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all';
+        tabSignIn.className = 'py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 transition-all';
+        nameField.classList.remove('hidden');
+        submitBtn.textContent = 'Create Account';
+        document.getElementById('auth-error-box').classList.add('hidden');
+      });
+
+      // Google Sign In
+      document.getElementById('btn-google-signin').addEventListener('click', async () => {
+        if (!firebaseReady || !auth) {
+          showAuthError('Cloud sign-in is unavailable in this offline preview. Use Guest Mode or JSON Backup.');
+          return;
+        }
+        document.getElementById('auth-error-box').classList.add('hidden');
+        try {
+          const provider = new GoogleAuthProvider();
+          await signInWithPopup(auth, provider);
+          closeAuthModal();
+          showToast('Signed in with Google!');
+        } catch (err) {
+          console.error('Google auth error:', err);
+          if (err.code === 'auth/popup-closed-by-user') {
+            showAuthError('Sign-in popup was closed. Please try again.');
+          } else if (err.code === 'auth/popup-blocked') {
+            showAuthError('Popup was blocked by your browser. Please allow popups or use Email & Password.');
+          } else {
+            showAuthError(err.message || 'Google sign-in failed. Please try Email & Password.');
+          }
+        }
+      });
+
+      // Email & Password Auth Form
+      document.getElementById('form-auth').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!firebaseReady || !auth) {
+          showAuthError('Cloud sign-in is unavailable in this offline preview. Use Guest Mode or JSON Backup.');
+          return;
+        }
+        const email = document.getElementById('auth-email').value.trim();
+        const password = document.getElementById('auth-password').value;
+        const name = document.getElementById('auth-name').value.trim();
+        document.getElementById('auth-error-box').classList.add('hidden');
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = authMode === 'signup' ? 'Creating account...' : 'Signing in...';
+
+        try {
+          if (authMode === 'signup') {
+            const cred = await createUserWithEmailAndPassword(auth, email, password);
+            if (name) {
+              await updateProfile(cred.user, { displayName: name });
+            }
+            closeAuthModal();
+            showToast('Account created & synced!');
+          } else {
+            await signInWithEmailAndPassword(auth, email, password);
+            closeAuthModal();
+            showToast('Welcome back!');
+          }
+        } catch (err) {
+          console.error('Email auth error:', err);
+          const msgMap = {
+            'auth/invalid-credential': 'Invalid email or password.',
+            'auth/user-not-found': 'No account found with this email.',
+            'auth/wrong-password': 'Incorrect password.',
+            'auth/email-already-in-use': 'An account with this email already exists. Try signing in.',
+            'auth/weak-password': 'Password should be at least 6 characters.'
+          };
+          showAuthError(msgMap[err.code] || err.message || 'Authentication failed.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = authMode === 'signup' ? 'Create Account' : 'Sign In';
+        }
+      });
+
+      // User Profile Dropdown & Sign Out
+      const btnUserMenu = document.getElementById('btn-user-menu');
+      const userDropdown = document.getElementById('user-dropdown');
+      btnUserMenu.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userDropdown.classList.toggle('hidden');
+      });
+      document.addEventListener('click', () => userDropdown.classList.add('hidden'));
+
+      document.getElementById('btn-sign-out').addEventListener('click', async () => {
+        if (!auth) return;
+        try {
+          await signOut(auth);
+          showToast('Signed out');
+        } catch (err) {
+          showToast('Sign out failed', 'error');
+        }
+      });
+
+      // Theme Toggle
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        persistState();
+      });
+
+      // Month & Year Navigation
+      document.getElementById('select-month').addEventListener('change', e => {
+        currentMonth = Number(e.target.value);
+        render();
+      });
+      document.getElementById('select-year').addEventListener('change', e => {
+        currentYear = Number(e.target.value);
+        render();
+      });
+      document.getElementById('btn-prev-month').addEventListener('click', () => {
+        if (currentMonth === 0) {
+          currentMonth = 11;
+          currentYear--;
+        } else {
+          currentMonth--;
+        }
+        render();
+      });
+      document.getElementById('btn-next-month').addEventListener('click', () => {
+        if (currentMonth === 11) {
+          currentMonth = 0;
+          currentYear++;
+        } else {
+          currentMonth++;
+        }
+        render();
+      });
+      document.getElementById('btn-current-month').addEventListener('click', () => {
+        currentYear = now.getFullYear();
+        currentMonth = now.getMonth();
+        render();
+        showToast(`Jumped to ${MONTHS_FULL[currentMonth]} ${currentYear}`);
+      });
+
+      // View Tabs
+      const tabMonthly = document.getElementById('tab-monthly');
+      const tabYearly = document.getElementById('tab-yearly');
+      tabMonthly.addEventListener('click', () => {
+        activeView = 'monthly';
+        tabMonthly.className = 'px-3 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm';
+        tabYearly.className = 'px-3 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        render();
+      });
+      tabYearly.addEventListener('click', () => {
+        activeView = 'yearly';
+        tabYearly.className = 'px-3 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm';
+        tabMonthly.className = 'px-3 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        render();
+      });
+
+      // Filter Chips
+      document.getElementById('filter-chips').addEventListener('click', e => {
+        const btn = e.target.closest('.filter-chip');
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+          if (chip.dataset.filter === activeFilter) {
+            chip.className = 'filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-white dark:bg-white dark:text-slate-900';
+          } else {
+            chip.className = 'filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800';
+          }
+        });
+        renderTutorList();
+      });
+
+      // Search Input
+      document.getElementById('search-input').addEventListener('input', e => {
+        searchQuery = e.target.value;
+        renderTutorList();
+      });
+
+      // Sample Banner
+      document.getElementById('btn-dismiss-banner').addEventListener('click', () => {
+        state.sampleBannerDismissed = true;
+        persistState();
+        render();
+      });
+      document.getElementById('btn-clear-sample').addEventListener('click', () => {
+        openConfirmModal(
+          'Clear Sample Data?',
+          'This will remove all current sample tutors and records so you can start with a clean slate.',
+          () => {
+            state.tutors = [];
+            state.records = {};
+            state.sampleBannerDismissed = true;
+            persistState();
+            render();
+            showToast('Sample data cleared');
+          }
+        );
+      });
+
+      // Tutor Modal
+      document.getElementById('btn-add-tutor').addEventListener('click', () => openTutorModal());
+      document.getElementById('close-modal-tutor').addEventListener('click', closeTutorModal);
+      document.getElementById('cancel-modal-tutor').addEventListener('click', closeTutorModal);
+
+      document.getElementById('form-tutor').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('input-tutor-id').value;
+        const name = document.getElementById('input-name').value.trim();
+        const subject = document.getElementById('input-subject').value.trim();
+        const fee = Number(document.getElementById('input-fee').value);
+        const dueDay = document.getElementById('input-due-day').value ? Number(document.getElementById('input-due-day').value) : '';
+        const note = document.getElementById('input-note').value.trim();
+
+        if (!name || !subject || !fee || fee <= 0) {
+          showToast('Please enter valid name, subject, and fee', 'error');
+          return;
+        }
+
+        if (id) {
+          const idx = state.tutors.findIndex(t => t.id === id);
+          if (idx !== -1) {
+            state.tutors[idx] = { id, name, subject, fee, dueDay, note };
+            showToast('Tutor updated');
+          }
+        } else {
+          state.tutors.push({ id: 't_' + Date.now(), name, subject, fee, dueDay, note });
+          showToast('New tutor added');
+        }
+
+        persistState();
+        closeTutorModal();
+        render();
+      });
+
+      // Tutor Cards Delegated Events
+      const tutorList = document.getElementById('tutor-list');
+      tutorList.addEventListener('click', e => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        const tutor = state.tutors.find(t => t.id === id);
+        if (!tutor) return;
+
+        if (action === 'mark-paid') {
+          const prev = getRecord(currentYear, currentMonth, id);
+          setRecord(id, {
+            status: 'paid',
+            paidAmount: Number(tutor.fee),
+            paidDate: getTodayISO(),
+            method: prev.method || 'UPI'
+          });
+          render();
+          showToast(`${tutor.name} marked as Paid`);
+        } else if (action === 'mark-unpaid') {
+          setRecord(id, { status: 'unpaid', paidAmount: 0, paidDate: '', method: 'UPI' });
+          render();
+          showToast(`${tutor.name} marked as Unpaid`);
+        } else if (action === 'edit-partial') {
+          openPartialModal(id);
+        } else if (action === 'edit-tutor') {
+          openTutorModal(tutor);
+        } else if (action === 'delete-tutor') {
+          openConfirmModal(
+            'Delete Tutor?',
+            `Are you sure you want to delete "${tutor.name}" and all their monthly payment records?`,
+            () => {
+              state.tutors = state.tutors.filter(t => t.id !== id);
+              Object.keys(state.records).forEach(mKey => {
+                if (state.records[mKey] && state.records[mKey][id]) {
+                  delete state.records[mKey][id];
+                }
+              });
+              persistState();
+              render();
+              showToast('Tutor deleted');
+            }
+          );
+        }
+      });
+
+      tutorList.addEventListener('change', e => {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+        const id = el.dataset.id;
+        const tutor = state.tutors.find(t => t.id === id);
+        if (!tutor) return;
+
+        if (action === 'change-status') {
+          const newStatus = el.value;
+          const prev = getRecord(currentYear, currentMonth, id);
+
+          if (newStatus === 'paid') {
+            setRecord(id, {
+              status: 'paid',
+              paidAmount: Number(tutor.fee),
+              paidDate: getTodayISO(),
+              method: prev.method || 'UPI'
+            });
+            render();
+            showToast(`${tutor.name} marked as Paid`);
+          } else if (newStatus === 'unpaid') {
+            setRecord(id, { status: 'unpaid', paidAmount: 0, paidDate: '', method: 'UPI' });
+            render();
+            showToast(`${tutor.name} marked as Unpaid`);
+          } else if (newStatus === 'exempt') {
+            setRecord(id, { status: 'exempt', paidAmount: 0, paidDate: '', method: 'UPI' });
+            render();
+            showToast(`${tutor.name} marked as Holiday / No Fee`);
+          } else if (newStatus === 'partial') {
+            openPartialModal(id);
+          }
+        } else if (action === 'change-method') {
+          const prev = getRecord(currentYear, currentMonth, id);
+          setRecord(id, { ...prev, method: el.value });
+          showToast(`Payment method updated to ${el.value}`);
+        } else if (action === 'change-date') {
+          const prev = getRecord(currentYear, currentMonth, id);
+          setRecord(id, { ...prev, paidDate: el.value });
+          showToast('Payment date updated');
+        }
+      });
+
+      // Partial Payment Modal
+      document.getElementById('close-modal-partial').addEventListener('click', () => {
+        closePartialModal();
+        render();
+      });
+      document.getElementById('cancel-modal-partial').addEventListener('click', () => {
+        closePartialModal();
+        render();
+      });
+      document.getElementById('form-partial').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('partial-tutor-id').value;
+        const amount = Number(document.getElementById('input-partial-amount').value);
+        const date = document.getElementById('input-partial-date').value || getTodayISO();
+        const method = document.getElementById('input-partial-method').value;
+        const tutor = state.tutors.find(t => t.id === id);
+        if (!tutor) return;
+
+        if (amount >= Number(tutor.fee)) {
+          setRecord(id, { status: 'paid', paidAmount: Number(tutor.fee), paidDate: date, method });
+          showToast('Full fee recorded as Paid');
+        } else {
+          setRecord(id, { status: 'partial', paidAmount: amount, paidDate: date, method });
+          showToast(`Partial payment of ${formatINR(amount)} saved`);
+        }
+        closePartialModal();
+        render();
+      });
+
+      // Annual Matrix Click
+      document.getElementById('view-yearly').addEventListener('click', e => {
+        const btn = e.target.closest('[data-jump-month]');
+        if (!btn) return;
+        currentMonth = Number(btn.dataset.jumpMonth);
+        tabMonthly.click();
+        showToast(`Viewing ${MONTHS_FULL[currentMonth]} ${currentYear}`);
+      });
+
+      // Confirm Modal
+      document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirmModal);
+      document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+        if (typeof confirmCallback === 'function') confirmCallback();
+        closeConfirmModal();
+      });
+
+      // Backup / Restore Modal
+      const backupModal = document.getElementById('modal-backup');
+      document.getElementById('btn-backup').addEventListener('click', () => {
+        backupModal.classList.remove('hidden');
+        backupModal.classList.add('flex');
+      });
+      document.getElementById('close-modal-backup').addEventListener('click', () => {
+        backupModal.classList.add('hidden');
+        backupModal.classList.remove('flex');
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `tuition-fee-backup-${getTodayISO()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup downloaded');
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported.tutors) && imported.records) {
+              state.tutors = imported.tutors;
+              state.records = imported.records;
+              state.sampleBannerDismissed = true;
+              persistState();
+              render();
+              backupModal.classList.add('hidden');
+              backupModal.classList.remove('flex');
+              showToast('Backup restored successfully');
+            } else {
+              showToast('Invalid backup file format', 'error');
+            }
+          } catch {
+            showToast('Could not read the selected file', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+    }
+
+    // Boot Application
+    applyTheme();
+    initDateSelectors();
+    bindEvents();
+    lucide.createIcons();
+    initFirebase();
+  </script>
+</body>
+</html>
+```
