@@ -1,26 +1,26 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0f19" id="meta-theme-color" />
+  <meta name="theme-color" content="#06080F" id="meta-theme-color" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Tuition Tracker" />
-  <title>Tuition Fee Tracker — Cloud & Calendar Reminders</title>
+  <title>Tuition Fee Tracker — Neo-Fintech Cloud Edition</title>
 
   <!-- App Logo Favicon & Home Screen Icon -->
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN -->
+  <!-- Tailwind CSS Play CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -29,23 +29,21 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
-            midnight: '#0b0f19',
-            cardDark: '#121826',
+            obsidian: '#06080F',
           },
           boxShadow: {
-            'soft': '0 4px 20px -4px rgba(15, 23, 42, 0.08)',
-            'glow': '0 10px 28px -6px rgba(99, 102, 241, 0.42)',
-            'glow-cyan': '0 8px 24px -6px rgba(6, 182, 212, 0.35)',
+            'glow': '0 10px 30px -6px rgba(99, 102, 241, 0.45)',
+            'glow-cyan': '0 10px 30px -6px rgba(34, 211, 238, 0.35)',
+            'glass-dark': '0 8px 32px -4px rgba(0, 0, 0, 0.45)',
+            'glass-light': '0 8px 28px -6px rgba(15, 23, 42, 0.08)',
           }
-        },
-      },
+        }
+      }
     };
   </script>
-
-  <!-- Lucide Icons via CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
     :root {
@@ -57,7 +55,12 @@
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
-      padding-bottom: env(safe-area-inset-bottom);
+      overflow-x: hidden;
+    }
+    .font-money {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
@@ -69,22 +72,50 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    /* Frosted Glass Surface */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 28px -6px rgba(15, 23, 42, 0.07);
     }
-    ::-webkit-scrollbar-track {
-      background: transparent;
+    .dark .glass-card {
+      background: rgba(17, 24, 39, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 32px -6px rgba(0, 0, 0, 0.48);
     }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.35);
-      border-radius: 9999px;
+    .glass-hover {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .dark ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.14);
+    .glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(99, 102, 241, 0.35);
     }
 
-    /* Slide-Up Bottom Sheet on Mobile, Scale-In Modal on Desktop */
+    /* Ambient Aurora Glow Orbs */
+    .aurora-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.28;
+      transition: opacity 0.3s ease;
+    }
+    html.light .aurora-orb {
+      opacity: 0.14;
+    }
+
+    /* Animated SVG Progress Ring */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Modal Slide-Up Sheet / Scale Animations */
     @keyframes sheetUp {
       from { opacity: 0; transform: translateY(28px); }
       to { opacity: 1; transform: translateY(0); }
@@ -94,11 +125,11 @@
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
     .modal-panel {
-      animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: sheetUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @media (min-width: 640px) {
       .modal-panel {
-        animation: modalScale 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation: modalScale 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
     }
 
@@ -110,42 +141,45 @@
       animation: toastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Animated SVG Progress Ring */
-    .progress-ring-circle {
-      transition: stroke-dashoffset 0.55s cubic-bezier(0.4, 0, 0.2, 1);
-      transform: rotate(-90deg);
-      transform-origin: 50% 50%;
-    }
+    /* Glowing Calendar Status Dots */
+    .dot-emerald { background: #10B981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.75); }
+    .dot-amber { background: #F59E0B; box-shadow: 0 0 8px rgba(245, 158, 11, 0.75); }
+    .dot-rose { background: #F43F5E; box-shadow: 0 0 8px rgba(244, 63, 94, 0.8); }
+    .dot-cyan { background: #22D3EE; box-shadow: 0 0 8px rgba(34, 211, 238, 0.75); }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500/25 selection:text-indigo-400">
+<body class="bg-slate-50 text-slate-900 dark:bg-[#06080F] dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500/30 selection:text-cyan-300 relative">
+
+  <!-- Ambient Aurora Background Glows -->
+  <div class="aurora-orb w-80 h-80 bg-indigo-600 -top-24 -left-24"></div>
+  <div class="aurora-orb w-72 h-72 bg-cyan-500 top-1/3 -right-24"></div>
+  <div class="aurora-orb w-80 h-80 bg-violet-600 -bottom-24 left-1/4"></div>
 
   <!-- =========================================================
        STICKY FROSTED GLASS TOP HEADER
   ========================================================== -->
-  <header class="sticky top-0 z-30 bg-white/80 dark:bg-[#0b0f19]/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.08]">
+  <header class="sticky top-0 z-30 bg-white/75 dark:bg-[#06080F]/75 backdrop-blur-2xl border-b border-slate-200/80 dark:border-white/[0.08]">
     <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <!-- Brand Logo (logo.png with crisp inline SVG fallback) + Sync Status -->
+      <!-- Brand Logo (logo.png + Automatic Gradient Graduation-Cap & ₹ SVG Fallback) -->
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-cyan-500 p-[1.5px] shadow-glow shrink-0 overflow-hidden">
-          <div class="w-full h-full rounded-[14px] bg-[#0b0f19] flex items-center justify-center overflow-hidden">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 p-[1.5px] shadow-glow shrink-0">
+          <div class="w-full h-full rounded-[14px] bg-[#06080F] flex items-center justify-center overflow-hidden">
             <img
               id="brand-logo-img"
               src="logo.png"
-              alt="Tuition Fee Tracker Logo"
+              alt="Tuition Fee Tracker"
               class="w-full h-full object-cover"
               onerror="this.classList.add('hidden'); document.getElementById('brand-logo-fallback').classList.remove('hidden');"
             />
-            <!-- Inline SVG Fallback (Graduation Cap + ₹) -->
             <svg id="brand-logo-fallback" class="hidden w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="logoGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <linearGradient id="capGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
                   <stop stop-color="#818CF8"/>
                   <stop offset="1" stop-color="#22D3EE"/>
                 </linearGradient>
               </defs>
-              <path d="M32 10L8 20L32 30L56 20L32 10Z" fill="url(#logoGrad)"/>
-              <path d="M18 26V34C18 37.5 24.3 40 32 40C39.7 40 46 37.5 46 34V26" stroke="url(#logoGrad)" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M32 9L8 19.5L32 30L56 19.5L32 9Z" fill="url(#capGrad)"/>
+              <path d="M18 25.5V33.5C18 37 24.3 39.5 32 39.5C39.7 39.5 46 37 46 33.5V25.5" stroke="url(#capGrad)" stroke-width="3.5" stroke-linecap="round"/>
               <text x="32" y="55" text-anchor="middle" fill="#22D3EE" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">₹</text>
             </svg>
           </div>
@@ -163,342 +197,318 @@
       </div>
 
       <!-- Right Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <div class="flex items-center gap-2 shrink-0">
         <!-- Theme Toggle -->
-        <button id="btn-theme" title="Toggle Dark/Light Mode" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-200 flex items-center justify-center transition-all active:scale-95">
-          <i id="icon-sun" data-lucide="sun" class="w-4 h-4"></i>
-          <i id="icon-moon" data-lucide="moon" class="w-4 h-4 hidden"></i>
+        <button id="btn-theme" type="button" title="Switch Dark / Light Mode" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-200 flex items-center justify-center transition-all active:scale-95">
+          <!-- Sun Icon -->
+          <svg id="icon-sun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <!-- Moon Icon -->
+          <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
 
-        <!-- Account / Sync Button -->
-        <button id="btn-header-account" class="flex items-center gap-2 px-3 sm:px-3.5 h-9 sm:h-10 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm shadow-glow transition-all active:scale-95">
-          <i id="header-account-icon" data-lucide="cloud" class="w-4 h-4"></i>
-          <span id="header-account-text" class="max-w-[90px] truncate">Sign In</span>
+        <!-- Account / Cloud Button -->
+        <button id="btn-header-account" type="button" class="flex items-center gap-2 px-3 sm:px-3.5 h-9 sm:h-10 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-glow transition-all active:scale-95">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span id="header-account-text" class="max-w-[92px] truncate">Sign In</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Cloud Loading Banner -->
-  <div id="cloud-loading-banner" class="hidden max-w-5xl mx-auto px-4 pt-3">
-    <div class="bg-indigo-500/10 border border-indigo-500/25 rounded-2xl px-4 py-2.5 flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-300">
-      <div class="w-4 h-4 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin shrink-0"></div>
-      <span>Syncing your tuition records with Firebase...</span>
-    </div>
-  </div>
-
   <!-- =========================================================
-       MAIN CONTAINER
+       MAIN WORKSPACE CONTAINER
   ========================================================== -->
-  <main class="max-w-5xl mx-auto px-4 pt-4 pb-28 md:pb-12 space-y-5">
-
-    <!-- Desktop Top Navigation Tabs (md:flex) -->
-    <section class="hidden md:flex items-center justify-between gap-3">
-      <div class="inline-flex p-1 rounded-2xl bg-slate-200/70 dark:bg-[#121826] border border-slate-200 dark:border-white/[0.08]">
-        <button data-nav="home" class="nav-desktop-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm">
-          Dashboard
-        </button>
-        <button data-nav="calendar" class="nav-desktop-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-          Calendar
-        </button>
-        <button data-nav="reminders" class="nav-desktop-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-          Reminders
-        </button>
-        <button data-nav="account" class="nav-desktop-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-          Account & Backup
-        </button>
-      </div>
-
-      <button id="btn-add-tutor-desktop" class="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 hover:opacity-95 text-white font-bold text-sm shadow-glow transition-all active:scale-95">
-        <i data-lucide="plus" class="w-4 h-4"></i>
-        <span>Add Tutor</span>
-      </button>
-    </section>
+  <main class="relative z-10 max-w-5xl mx-auto px-4 pt-5 pb-32 md:pb-24 space-y-5">
 
     <!-- =========================================================
-         VIEW 1: HOME (DASHBOARD & TUTORS)
+         VIEW 1: HOME (BENTO HERO DASHBOARD & TUTORS)
     ========================================================== -->
-    <div id="view-home" class="space-y-4">
+    <section id="view-home" class="space-y-4">
 
-      <!-- Month / Year Switcher + Mobile Add Tutor -->
-      <div class="flex items-center justify-between gap-2.5">
-        <div class="flex-1 sm:flex-none flex items-center justify-between gap-1 bg-white dark:bg-[#121826] p-1.5 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] shadow-soft">
-          <button id="btn-prev-month" title="Previous Month" class="w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.06] text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90">
-            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+      <!-- Month Switcher Bar -->
+      <div class="flex items-center justify-between gap-2.5 flex-wrap">
+        <div class="flex items-center justify-between gap-1 glass-card p-1.5 rounded-2xl w-full sm:w-auto">
+          <button id="btn-prev-month" type="button" title="Previous Month" class="w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           </button>
 
-          <div class="flex items-center gap-1.5 px-1">
-            <select id="select-month" aria-label="Select Month" class="bg-transparent font-bold text-sm sm:text-base text-slate-900 dark:text-white focus:outline-none cursor-pointer"></select>
-            <select id="select-year" aria-label="Select Year" class="bg-transparent font-bold text-sm sm:text-base text-indigo-600 dark:text-cyan-400 focus:outline-none cursor-pointer tabular-nums"></select>
-            <button id="btn-today-pill" class="hidden ml-1 px-2 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-cyan-300 text-[11px] font-bold hover:bg-indigo-500/25 transition-colors">
-              Today
+          <div class="flex items-center gap-2 px-2">
+            <span id="home-month-label" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">December 2026</span>
+            <button id="btn-jump-today" type="button" class="hidden px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 text-[11px] font-bold hover:bg-cyan-500/25 transition-colors">
+              Jump to Today
             </button>
           </div>
 
-          <button id="btn-next-month" title="Next Month" class="w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.06] text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90">
-            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          <button id="btn-next-month" type="button" title="Next Month" class="w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
           </button>
         </div>
 
-        <button id="btn-add-tutor-mobile" class="md:hidden flex items-center gap-1.5 px-3.5 h-12 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-bold text-xs shadow-glow active:scale-95 transition-all shrink-0">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>Add</span>
+        <button id="btn-add-tutor-top" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 h-12 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 hover:opacity-95 text-white font-bold text-sm shadow-glow transition-all active:scale-95">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>
+          <span>Add Tutor</span>
         </button>
       </div>
 
-      <!-- Smart Due Soon / Overdue Alert Banner -->
+      <!-- Smart Due / Overdue Alert Banner -->
       <div id="smart-due-banner" class="hidden rounded-2xl p-3.5 sm:p-4 border flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <div id="smart-due-icon-wrap" class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
-            <i data-lucide="bell-ring" class="w-4 h-4"></i>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
           </div>
           <div class="min-w-0">
             <p id="smart-due-title" class="text-xs sm:text-sm font-extrabold truncate"></p>
-            <p id="smart-due-subtitle" class="text-[11px] sm:text-xs opacity-85 truncate"></p>
+            <p id="smart-due-sub" class="text-[11px] sm:text-xs opacity-85 truncate"></p>
           </div>
         </div>
-        <button id="btn-banner-calendar" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white/20 hover:bg-white/30 dark:bg-white/10 dark:hover:bg-white/20 shrink-0 transition-colors">
-          Calendar
+        <button id="btn-banner-review" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/25 hover:bg-white/35 dark:bg-white/10 dark:hover:bg-white/20 shrink-0 transition-colors">
+          Review
         </button>
       </div>
 
-      <!-- Bento Summary Dashboard -->
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-        <!-- Progress Ring Hero Card -->
-        <div class="lg:col-span-6 bg-white dark:bg-[#121826] rounded-3xl p-5 border border-slate-200/80 dark:border-white/[0.08] shadow-soft flex items-center justify-between gap-4 relative overflow-hidden">
-          <div class="absolute -right-10 -top-10 w-40 h-40 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <!-- Bento Hero Dashboard -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+        <!-- Animated Progress Ring Hero Card -->
+        <div class="lg:col-span-6 glass-card rounded-3xl p-5 flex items-center justify-between gap-4 relative overflow-hidden">
+          <div class="absolute -right-12 -top-12 w-44 h-44 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
           <div class="space-y-1.5 min-w-0 z-10">
-            <span id="bento-month-label" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-cyan-300 text-[11px] font-bold">
+            <span id="hero-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-cyan-300 text-[11px] font-bold">
               Monthly Progress
             </span>
             <div class="flex items-baseline gap-1.5 flex-wrap pt-1">
-              <span id="stat-paid-hero" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums">₹0</span>
-              <span id="stat-total-hero" class="text-sm font-semibold text-slate-400 dark:text-slate-500 tabular-nums">/ ₹0</span>
+              <span id="stat-paid-hero" class="font-money text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">₹0</span>
+              <span id="stat-total-hero" class="font-money text-sm font-semibold text-slate-400 dark:text-slate-500">/ ₹0</span>
             </div>
-            <p id="stat-tutors-paid-desc" class="text-xs font-medium text-slate-500 dark:text-slate-400">
-              0 of 0 tutors paid
+            <p id="stat-paid-sub" class="text-xs font-medium text-slate-500 dark:text-slate-400">
+              0 of 0 tutors settled
             </p>
           </div>
 
-          <!-- Circular SVG Progress Ring -->
-          <div class="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 z-10">
-            <svg class="w-full h-full" viewBox="0 0 88 88">
+          <!-- Glowing SVG Circular Completion Ring -->
+          <div class="relative w-24 h-24 shrink-0 z-10">
+            <svg class="w-full h-full drop-shadow-[0_0_12px_rgba(99,102,241,0.45)]" viewBox="0 0 96 96">
               <defs>
-                <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#6366F1" />
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#818CF8" />
+                  <stop offset="50%" stop-color="#6366F1" />
                   <stop offset="100%" stop-color="#22D3EE" />
                 </linearGradient>
               </defs>
-              <circle cx="44" cy="44" r="36" fill="none" stroke-width="8" class="stroke-slate-100 dark:stroke-white/[0.08]" />
-              <circle id="progress-ring-circle" cx="44" cy="44" r="36" fill="none" stroke="url(#ringGradient)" stroke-width="8" stroke-linecap="round" stroke-dasharray="226.195" stroke-dashoffset="226.195" class="progress-ring-circle" />
+              <circle cx="48" cy="48" r="38" fill="none" stroke-width="8" class="stroke-slate-200/80 dark:stroke-white/[0.08]" />
+              <circle id="progress-ring-circle" cx="48" cy="48" r="38" fill="none" stroke="url(#ringGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="238.761" stroke-dashoffset="238.761" class="progress-ring-circle" />
             </svg>
             <div class="absolute inset-0 flex items-center justify-center">
-              <span id="stat-percent" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tabular-nums">0%</span>
+              <span id="stat-percent" class="font-money text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">0%</span>
             </div>
           </div>
         </div>
 
-        <!-- 3 Stat Tiles -->
+        <!-- 3 Sleek Bento Stat Tiles -->
         <div class="lg:col-span-6 grid grid-cols-3 gap-2.5 sm:gap-3.5">
-          <div class="bg-white dark:bg-[#121826] rounded-3xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-white/[0.08] shadow-soft flex flex-col justify-between">
-            <div class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.07] text-slate-600 dark:text-slate-300 flex items-center justify-center mb-3">
-              <i data-lucide="wallet" class="w-4 h-4"></i>
+          <!-- Total Fees -->
+          <div class="glass-card rounded-3xl p-3.5 sm:p-4 flex flex-col justify-between">
+            <div class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 flex items-center justify-center mb-3">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
             </div>
             <div>
-              <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Monthly Total</p>
-              <p id="stat-total-amount" class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white tabular-nums mt-0.5 truncate">₹0</p>
+              <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Total Fees</p>
+              <p id="stat-total" class="font-money text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white mt-0.5 truncate">₹0</p>
             </div>
           </div>
 
-          <div class="bg-emerald-50/70 dark:bg-emerald-500/[0.08] rounded-3xl p-3.5 sm:p-4 border border-emerald-200/80 dark:border-emerald-500/20 shadow-soft flex flex-col justify-between">
-            <div class="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
-              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <!-- Paid -->
+          <div class="glass-card rounded-3xl p-3.5 sm:p-4 flex flex-col justify-between border-emerald-500/20">
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
             </div>
             <div>
               <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">Paid</p>
-              <p id="stat-paid-amount" class="text-base sm:text-xl font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums mt-0.5 truncate">₹0</p>
+              <p id="stat-paid" class="font-money text-sm sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5 truncate">₹0</p>
             </div>
           </div>
 
-          <div class="bg-rose-50/70 dark:bg-rose-500/[0.08] rounded-3xl p-3.5 sm:p-4 border border-rose-200/80 dark:border-rose-500/20 shadow-soft flex flex-col justify-between">
-            <div class="w-8 h-8 rounded-xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-3">
-              <i data-lucide="clock" class="w-4 h-4"></i>
+          <!-- Remaining Due -->
+          <div class="glass-card rounded-3xl p-3.5 sm:p-4 flex flex-col justify-between border-rose-500/20">
+            <div class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-3">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </div>
             <div>
-              <p class="text-[11px] font-semibold text-rose-700 dark:text-rose-400">Remaining Due</p>
-              <p id="stat-due-amount" class="text-base sm:text-xl font-extrabold text-rose-700 dark:text-rose-300 tabular-nums mt-0.5 truncate">₹0</p>
+              <p class="text-[11px] font-semibold text-rose-700 dark:text-rose-400">Remaining</p>
+              <p id="stat-due" class="font-money text-sm sm:text-lg font-extrabold text-rose-700 dark:text-rose-300 mt-0.5 truncate">₹0</p>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- Filter Pills & Search -->
-      <section class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <!-- Filter Pills & Instant Search -->
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         <div id="filter-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-          <button data-filter="all" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-sm">
-            <span>All</span>
-            <span id="badge-all" class="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 tabular-nums">0</span>
+          <button data-filter="all" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-glow">
+            <span>All</span><span id="badge-all" class="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 tabular-nums">0</span>
           </button>
-          <button data-filter="unpaid" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-white dark:bg-[#121826] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.08]">
-            <span>Unpaid</span>
-            <span id="badge-unpaid" class="px-1.5 py-0.5 rounded-full text-[10px] bg-rose-500/15 text-rose-600 dark:text-rose-300 tabular-nums">0</span>
+          <button data-filter="due" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all glass-card text-slate-600 dark:text-slate-300">
+            <span>Due</span><span id="badge-due" class="px-1.5 py-0.5 rounded-full text-[10px] bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 tabular-nums">0</span>
           </button>
-          <button data-filter="partial" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-white dark:bg-[#121826] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.08]">
-            <span>Partial</span>
-            <span id="badge-partial" class="px-1.5 py-0.5 rounded-full text-[10px] bg-amber-500/15 text-amber-700 dark:text-amber-300 tabular-nums">0</span>
+          <button data-filter="partial" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all glass-card text-slate-600 dark:text-slate-300">
+            <span>Partial</span><span id="badge-partial" class="px-1.5 py-0.5 rounded-full text-[10px] bg-amber-500/15 text-amber-700 dark:text-amber-300 tabular-nums">0</span>
           </button>
-          <button data-filter="paid" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-white dark:bg-[#121826] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.08]">
-            <span>Paid</span>
-            <span id="badge-paid" class="px-1.5 py-0.5 rounded-full text-[10px] bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">0</span>
+          <button data-filter="paid" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all glass-card text-slate-600 dark:text-slate-300">
+            <span>Paid</span><span id="badge-paid" class="px-1.5 py-0.5 rounded-full text-[10px] bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">0</span>
           </button>
-          <button data-filter="overdue" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-white dark:bg-[#121826] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.08]">
-            <span>Overdue</span>
-            <span id="badge-overdue" class="px-1.5 py-0.5 rounded-full text-[10px] bg-rose-600/20 text-rose-600 dark:text-rose-400 tabular-nums">0</span>
+          <button data-filter="overdue" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all glass-card text-slate-600 dark:text-slate-300">
+            <span>Overdue</span><span id="badge-overdue" class="px-1.5 py-0.5 rounded-full text-[10px] bg-rose-500/15 text-rose-600 dark:text-rose-400 tabular-nums">0</span>
           </button>
         </div>
 
         <div class="relative w-full md:w-64 shrink-0">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="search-input" type="text" placeholder="Search tutor or subject..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-[#121826] border border-slate-200/80 dark:border-white/[0.08] text-xs sm:text-sm font-medium placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition-all shadow-soft" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search-input" type="text" placeholder="Search tutor or subject..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl glass-card text-xs sm:text-sm font-medium placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/70 transition-all" />
         </div>
-      </section>
+      </div>
 
       <!-- Tutor Cards Grid -->
-      <section id="tutor-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></section>
+      <div id="tutor-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
 
       <!-- Empty State -->
-      <section id="empty-state" class="hidden bg-white dark:bg-[#121826] rounded-3xl p-8 sm:p-12 text-center border border-dashed border-slate-300 dark:border-white/15">
-        <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-500/10 text-indigo-500 dark:text-cyan-400 flex items-center justify-center mb-4">
-          <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+      <div id="empty-state" class="hidden glass-card rounded-3xl p-8 sm:p-12 text-center border-dashed">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-500/15 text-indigo-500 dark:text-cyan-400 flex items-center justify-center mb-4">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
         </div>
         <h3 id="empty-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">No tutors added yet</h3>
         <p id="empty-desc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 max-w-sm mx-auto">
-          Add your tuition teachers to track monthly fees, partial payments, and set 1-tap monthly Google Calendar reminders.
+          Add your tuition teachers to track monthly fees, partial payments, and set 1-tap monthly calendar reminders.
         </p>
         <div id="empty-actions" class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-          <button id="btn-empty-add" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-xs sm:text-sm font-bold shadow-glow active:scale-95 transition-all">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            Add Your First Tutor
+          <button id="btn-empty-add" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-xs sm:text-sm font-bold shadow-glow active:scale-95 transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>
+            Add First Tutor
           </button>
-          <button id="btn-load-samples" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.07] dark:hover:bg-white/[0.12] text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition-all">
-            <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400"></i>
+          <button id="btn-load-samples" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-200/70 hover:bg-slate-200 dark:bg-white/[0.08] dark:hover:bg-white/[0.14] text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition-all">
             Load Sample Tutors
           </button>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
     <!-- =========================================================
          VIEW 2: INBUILT INTERACTIVE DUE-DATE CALENDAR
     ========================================================== -->
-    <div id="view-calendar" class="hidden space-y-4">
-      <!-- Calendar Card -->
-      <section class="bg-white dark:bg-[#121826] rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-white/[0.08] shadow-soft space-y-4">
-        <!-- Calendar Header: Month Switcher + Summary Chip -->
+    <section id="view-calendar" class="hidden space-y-4">
+      <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+        <!-- Calendar Header -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center justify-between sm:justify-start gap-2">
-            <div class="flex items-center gap-1 bg-slate-100 dark:bg-[#0b0f19] p-1 rounded-2xl border border-slate-200/70 dark:border-white/[0.08]">
-              <button id="btn-cal-prev" title="Previous Month" class="w-8 h-8 rounded-xl hover:bg-white dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <div class="flex items-center gap-1 bg-slate-100 dark:bg-white/[0.05] p-1 rounded-2xl border border-slate-200/70 dark:border-white/[0.08]">
+              <button id="btn-cal-prev" type="button" class="w-8 h-8 rounded-xl hover:bg-white dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
               </button>
-              <span id="cal-month-title" class="px-2.5 text-sm sm:text-base font-extrabold text-slate-900 dark:text-white min-w-[130px] text-center">December 2026</span>
-              <button id="btn-cal-next" title="Next Month" class="w-8 h-8 rounded-xl hover:bg-white dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90">
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              <span id="cal-month-title" class="px-2.5 text-sm sm:text-base font-extrabold text-slate-900 dark:text-white min-w-[132px] text-center">December 2026</span>
+              <button id="btn-cal-next" type="button" class="w-8 h-8 rounded-xl hover:bg-white dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
               </button>
             </div>
-            <button id="btn-cal-today" class="px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-cyan-300 text-xs font-bold transition-colors">
+            <button id="btn-cal-today" type="button" class="px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-600 dark:text-cyan-300 text-xs font-bold transition-colors">
               Today
             </button>
           </div>
 
-          <div id="cal-summary-chip" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] text-xs font-bold text-slate-700 dark:text-slate-200 tabular-nums self-start sm:self-auto">
+          <div id="cal-summary-chip" class="font-money inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] text-xs font-bold text-slate-700 dark:text-slate-200 self-start sm:self-auto">
             0 due dates • ₹0 pending
           </div>
         </div>
 
-        <!-- Compact Color Legend -->
+        <!-- Glowing Legend -->
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Paid</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Partial</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Overdue</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>Upcoming Due</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full dot-emerald"></span>Paid</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full dot-amber"></span>Partial</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full dot-rose"></span>Overdue</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full dot-cyan"></span>Upcoming Due</span>
         </div>
 
-        <!-- Weekday Headers (Sun - Sat) -->
+        <!-- Weekday Headers -->
         <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 pt-1">
-          <div>Sun</div>
-          <div>Mon</div>
-          <div>Tue</div>
-          <div>Wed</div>
-          <div>Thu</div>
-          <div>Fri</div>
-          <div>Sat</div>
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
         </div>
 
         <!-- Calendar Days Grid -->
         <div id="calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
-      </section>
+      </div>
 
-      <!-- Selected Day Detail Panel -->
-      <section id="calendar-day-detail" class="space-y-3"></section>
+      <!-- Selected Day Interactive Detail Card -->
+      <div id="calendar-day-detail" class="space-y-3"></div>
 
-      <!-- Chronological Month Due Schedule -->
-      <section class="bg-white dark:bg-[#121826] rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-white/[0.08] shadow-soft space-y-3">
+      <!-- Chronological Monthly Due Schedule -->
+      <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Month Due Schedule</h3>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Monthly Due Schedule</h3>
           <span id="cal-schedule-count" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums">0 tutors</span>
         </div>
         <div id="calendar-month-schedule" class="space-y-2"></div>
-      </section>
-    </div>
+      </div>
+    </section>
 
     <!-- =========================================================
-         VIEW 3: REMINDERS HUB (1-TAP GOOGLE CALENDAR + .ICS)
+         VIEW 3: REMINDERS & DATA HUB
     ========================================================== -->
-    <div id="view-reminders" class="hidden space-y-4">
-      <!-- Reminder Time & Bulk Export Card -->
-      <section class="bg-white dark:bg-[#121826] rounded-3xl p-5 border border-slate-200/80 dark:border-white/[0.08] shadow-soft space-y-4">
+    <section id="view-reminders" class="hidden space-y-4">
+      <!-- Reminder Time Picker & Bulk .ics Export -->
+      <div class="glass-card rounded-3xl p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 text-[11px] font-bold">
-              <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
-              1-Tap Monthly Alerts
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 text-[11px] font-bold">
+              1-Tap Monthly Calendar Alerts
             </span>
-            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">Calendar Reminder Hub</h2>
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">Reminders & Data Hub</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Set repeating monthly reminders in Google Calendar that fire even when your browser is closed.
+              Schedule repeating monthly Google Calendar alerts or import all tutors at once via `.ics`.
             </p>
           </div>
-
-          <button id="btn-download-ics" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-glow transition-all active:scale-95 shrink-0">
-            <i data-lucide="download" class="w-4 h-4"></i>
+          <button id="btn-download-ics" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-glow transition-all active:scale-95 shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
             <span>Download All Reminders (.ics)</span>
           </button>
         </div>
 
-        <!-- Default Reminder Time Picker -->
-        <div class="pt-3 border-t border-slate-100 dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="text-xs font-bold text-slate-700 dark:text-slate-300">Default Reminder Time:</div>
+        <!-- Reminder Time Selector -->
+        <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Default Reminder Time:</span>
           <div class="flex flex-wrap items-center gap-2">
-            <button data-preset-time="08:00" class="time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 transition-all">08:00 AM</button>
-            <button data-preset-time="09:00" class="time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 transition-all">09:00 AM</button>
-            <button data-preset-time="18:00" class="time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 transition-all">06:00 PM</button>
-            <button data-preset-time="20:00" class="time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 transition-all">08:00 PM</button>
+            <button data-preset-time="09:00" type="button" class="time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 transition-all">09:00 AM</button>
+            <button data-preset-time="18:00" type="button" class="time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 transition-all">06:00 PM</button>
+            <button data-preset-time="20:00" type="button" class="time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 transition-all">08:00 PM</button>
             <input id="input-custom-time" type="time" value="09:00" aria-label="Custom Reminder Time" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.07] border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- Chronological Tutor Reminder List -->
-      <section id="reminders-list" class="space-y-2.5"></section>
-    </div>
+      <!-- Per-Tutor Reminder List -->
+      <div id="reminders-list" class="space-y-2.5"></div>
+
+      <!-- JSON Backup & Restore -->
+      <div class="glass-card rounded-3xl p-5 space-y-3.5">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Portable JSON Backup</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Export all tutors, payments, and settings as a JSON file, or restore anytime.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="btn-export-json" type="button" class="py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-glow transition-all active:scale-[0.98]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Export Backup (.json)
+          </button>
+          <label class="py-3 px-4 rounded-2xl bg-slate-200/70 hover:bg-slate-200 dark:bg-white/[0.07] dark:hover:bg-white/[0.12] text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            Restore Backup (.json)
+            <input id="input-import-json" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </section>
 
     <!-- =========================================================
-         VIEW 4: ACCOUNT & BACKUP
+         VIEW 4: ACCOUNT & CLOUD SYNC SETTINGS
     ========================================================== -->
-    <div id="view-account" class="hidden space-y-4">
-      <!-- Cloud Account Card -->
-      <section class="bg-white dark:bg-[#121826] rounded-3xl p-5 border border-slate-200/80 dark:border-white/[0.08] shadow-soft">
+    <section id="view-account" class="hidden space-y-4">
+      <div class="glass-card rounded-3xl p-5 space-y-4">
         <div class="flex items-center justify-between gap-4 flex-wrap">
           <div class="flex items-center gap-3.5">
             <img id="acct-avatar-img" src="" alt="Profile" class="w-12 h-12 rounded-2xl object-cover hidden" />
@@ -510,85 +520,108 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <button id="btn-acct-signin" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-glow transition-all active:scale-95">
+            <button id="btn-acct-signin" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-xs sm:text-sm font-bold shadow-glow transition-all active:scale-95">
               Sign In to Sync
             </button>
-            <button id="btn-acct-signout" class="hidden px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 text-xs sm:text-sm font-bold transition-all">
+            <button id="btn-acct-signout" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 text-xs sm:text-sm font-bold transition-all">
               Sign Out
             </button>
           </div>
         </div>
-      </section>
 
-      <!-- Backup & Restore Card -->
-      <section class="bg-white dark:bg-[#121826] rounded-3xl p-5 border border-slate-200/80 dark:border-white/[0.08] shadow-soft space-y-3.5">
-        <div>
-          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Portable Backup & Restore</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Export all tutors and monthly payment records as JSON, or restore from a previous backup.
-          </p>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button id="btn-export-json" class="py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-glow transition-all active:scale-[0.98]">
-            <i data-lucide="download" class="w-4 h-4"></i>
-            Export Backup (.json)
+        <!-- Subtle Update API Key Toggle -->
+        <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.08]">
+          <button id="btn-toggle-apikey-box" type="button" class="text-xs font-bold text-slate-500 hover:text-indigo-500 dark:text-slate-400 dark:hover:text-cyan-400 transition-colors">
+            Update Firebase API Key
           </button>
-          <label class="py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.07] dark:hover:bg-white/[0.12] text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors">
-            <i data-lucide="upload" class="w-4 h-4"></i>
-            Restore Backup (.json)
-            <input id="input-import-json" type="file" accept="application/json" class="hidden" />
-          </label>
+          <div id="acct-apikey-box" class="hidden mt-3 p-4 rounded-2xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 space-y-2.5">
+            <p class="text-xs text-slate-600 dark:text-slate-300">
+              If Firebase ever reports an invalid API key, paste your exact <code class="font-mono text-cyan-500">apiKey</code> from Firebase Console → Settings → General below and reconnect immediately.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="input-acct-apikey" type="text" placeholder="AIzaSy..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#06080F] border border-slate-200 dark:border-white/10 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button id="btn-save-acct-apikey" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shrink-0">
+                Save & Reconnect
+              </button>
+            </div>
+          </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
   </main>
 
   <!-- =========================================================
-       MOBILE-FIRST FROSTED BOTTOM NAVIGATION DOCK (md:hidden)
+       FLOATING FROSTED BOTTOM DOCK + GLOWING + FAB
   ========================================================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/85 dark:bg-[#0b0f19]/85 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/[0.08] px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2">
-    <div class="max-w-md mx-auto grid grid-cols-4 items-center">
-      <button data-nav="home" class="nav-mobile-btn flex flex-col items-center gap-1 py-1 text-indigo-600 dark:text-cyan-400 transition-colors">
-        <i data-lucide="home" class="w-5 h-5"></i>
-        <span class="text-[10px] font-bold">Dashboard</span>
-      </button>
-      <button data-nav="calendar" class="nav-mobile-btn flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500 transition-colors">
-        <i data-lucide="calendar-days" class="w-5 h-5"></i>
-        <span class="text-[10px] font-bold">Calendar</span>
-      </button>
-      <button data-nav="reminders" class="nav-mobile-btn flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500 transition-colors">
-        <i data-lucide="bell-ring" class="w-5 h-5"></i>
-        <span class="text-[10px] font-bold">Reminders</span>
-      </button>
-      <button data-nav="account" class="nav-mobile-btn flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500 transition-colors">
-        <i data-lucide="user-circle" class="w-5 h-5"></i>
-        <span class="text-[10px] font-bold">Account</span>
+  <div class="fixed bottom-4 inset-x-0 z-30 px-4 pointer-events-none">
+    <div class="max-w-md mx-auto flex items-center justify-center gap-2.5">
+      <!-- Floating Glass Pill Bar -->
+      <nav class="pointer-events-auto flex-1 glass-card rounded-full px-2 py-1.5 flex items-center justify-around shadow-glass-dark">
+        <button data-nav="home" type="button" class="nav-btn flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-indigo-600 dark:text-cyan-400 bg-indigo-500/10 dark:bg-cyan-400/10 transition-all">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span class="text-[10px] font-bold mt-0.5">Home</span>
+        </button>
+
+        <button data-nav="calendar" type="button" class="nav-btn flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          <span class="text-[10px] font-bold mt-0.5">Calendar</span>
+        </button>
+
+        <button data-nav="reminders" type="button" class="nav-btn flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="text-[10px] font-bold mt-0.5">Reminders</span>
+        </button>
+
+        <button data-nav="account" type="button" class="nav-btn flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          <span class="text-[10px] font-bold mt-0.5">Account</span>
+        </button>
+      </nav>
+
+      <!-- Glowing Gradient + Floating Action Button -->
+      <button id="btn-fab-add" type="button" title="Add New Tutor" class="pointer-events-auto w-14 h-14 rounded-full bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 text-white flex items-center justify-center shadow-glow hover:scale-105 active:scale-95 transition-all shrink-0">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>
       </button>
     </div>
-  </nav>
+  </div>
 
   <!-- =========================================================
-       MODAL 1: CLOUD SYNC ACCOUNT (GOOGLE / EMAIL / GUEST)
+       MODAL 1: CLOUD SYNC ACCOUNT (WITH API KEY AUTO-RECOVERY)
   ========================================================== -->
-  <div id="modal-auth" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/70 backdrop-blur-sm">
-    <div class="modal-panel bg-white dark:bg-[#121826] w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border-t sm:border border-slate-200 dark:border-white/10 overflow-hidden">
+  <div id="modal-auth" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/75 backdrop-blur-md">
+    <div class="modal-panel glass-card bg-white/95 dark:bg-[#0D1322]/95 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden">
       <div class="w-10 h-1 bg-slate-300 dark:bg-white/20 rounded-full mx-auto mt-3 sm:hidden"></div>
-      <div class="px-6 pt-4 pb-4 border-b border-slate-100 dark:border-white/[0.08] flex items-center justify-between">
+      <div class="px-6 pt-4 pb-4 border-b border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between">
         <div>
           <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Cloud Sync Account</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sync your tuition fees across all devices</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sync your tuition fees across phone & desktop</p>
         </div>
-        <button id="close-modal-auth" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button id="close-modal-auth" type="button" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
       <div class="p-6 space-y-4">
-        <div id="auth-error-box" class="hidden p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-xs font-medium text-rose-600 dark:text-rose-300 leading-relaxed"></div>
+        <!-- Auth Error Box -->
+        <div id="auth-error-box" class="hidden p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-xs font-medium text-rose-600 dark:text-rose-300 leading-relaxed"></div>
+
+        <!-- Inline API Key Auto-Recovery Box (Auto-Reveals on auth/api-key-not-valid) -->
+        <div id="auth-apikey-recovery" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2.5">
+          <p class="text-xs font-bold text-amber-700 dark:text-amber-300">Paste Exact Firebase API Key</p>
+          <p class="text-[11px] text-amber-700/90 dark:text-amber-200/80">
+            Copy <code class="font-mono">apiKey</code> from Firebase Console → Settings → General → Config and paste it here to reconnect without editing HTML.
+          </p>
+          <div class="flex gap-2">
+            <input id="input-modal-apikey" type="text" placeholder="AIzaSy..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#06080F] border border-amber-500/40 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button id="btn-save-modal-apikey" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shrink-0">
+              Save & Reconnect
+            </button>
+          </div>
+        </div>
 
         <!-- Google Sign In -->
-        <button id="btn-google-signin" type="button" class="w-full py-3 px-4 rounded-2xl bg-white dark:bg-white/[0.07] hover:bg-slate-50 dark:hover:bg-white/[0.12] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-sm transition-all active:scale-[0.98]">
+        <button id="btn-google-signin" type="button" class="w-full py-3 px-4 rounded-2xl bg-white dark:bg-white/[0.08] hover:bg-slate-50 dark:hover:bg-white/[0.14] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-sm transition-all active:scale-[0.98]">
           <svg class="w-5 h-5" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
             <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -612,15 +645,15 @@
         <form id="form-auth" class="space-y-3">
           <div id="auth-name-field" class="hidden">
             <label for="auth-name" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
-            <input id="auth-name" type="text" placeholder="e.g., Pallab Mondal" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="auth-name" type="text" placeholder="e.g., Pallab" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#06080F] border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div>
             <label for="auth-email" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
-            <input id="auth-email" type="email" required placeholder="you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="auth-email" type="email" required placeholder="you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#06080F] border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div>
             <label for="auth-password" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Password</label>
-            <input id="auth-password" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="auth-password" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#06080F] border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <button id="btn-auth-submit" type="submit" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-95 text-white font-bold text-sm shadow-glow transition-all active:scale-[0.98]">
             Sign In
@@ -637,15 +670,15 @@
   </div>
 
   <!-- =========================================================
-       MODAL 2: ADD / EDIT TUTOR
+       MODAL 2: SLIDE-UP ADD / EDIT TUTOR SHEET
   ========================================================== -->
-  <div id="modal-tutor" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/70 backdrop-blur-sm">
-    <div class="modal-panel bg-white dark:bg-[#121826] w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border-t sm:border border-slate-200 dark:border-white/10 overflow-hidden">
+  <div id="modal-tutor" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/75 backdrop-blur-md">
+    <div class="modal-panel glass-card bg-white/95 dark:bg-[#0D1322]/95 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden">
       <div class="w-10 h-1 bg-slate-300 dark:bg-white/20 rounded-full mx-auto mt-3 sm:hidden"></div>
-      <div class="px-6 py-4 border-b border-slate-100 dark:border-white/[0.08] flex items-center justify-between">
+      <div class="px-6 py-4 border-b border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between">
         <h3 id="modal-tutor-title" class="text-base font-extrabold text-slate-900 dark:text-white">Add New Tutor</h3>
-        <button id="close-modal-tutor" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button id="close-modal-tutor" type="button" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
@@ -654,29 +687,37 @@
 
         <div>
           <label for="input-name" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tutor Name <span class="text-rose-500">*</span></label>
-          <input id="input-name" type="text" required placeholder="e.g., S. Sen Sir" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-white/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="input-name" type="text" required placeholder="e.g., S. Sen Sir" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#06080F] border border-slate-200 dark:border-white/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div>
+          <label for="input-subject" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Subject <span class="text-rose-500">*</span></label>
+          <input id="input-subject" type="text" required placeholder="e.g., Physics" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#06080F] border border-slate-200 dark:border-white/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <!-- Quick Subject Chips -->
+          <div id="subject-chips" class="flex flex-wrap gap-1.5 mt-2">
+            <button type="button" data-sub="Physics" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-indigo-500/20 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors">Physics</button>
+            <button type="button" data-sub="Chemistry" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-indigo-500/20 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors">Chemistry</button>
+            <button type="button" data-sub="Maths" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-indigo-500/20 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors">Maths</button>
+            <button type="button" data-sub="Biology" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-indigo-500/20 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors">Biology</button>
+            <button type="button" data-sub="English" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-indigo-500/20 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors">English</button>
+            <button type="button" data-sub="Computer Science" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-indigo-500/20 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors">Computer Science</button>
+          </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="input-subject" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Subject <span class="text-rose-500">*</span></label>
-            <input id="input-subject" type="text" required placeholder="e.g., Physics" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-white/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
           <div>
             <label for="input-fee" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Monthly Fee (₹) <span class="text-rose-500">*</span></label>
-            <input id="input-fee" type="number" min="1" required placeholder="e.g., 1200" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-white/10 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="input-fee" type="number" min="1" required placeholder="e.g., 1500" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#06080F] border border-slate-200 dark:border-white/10 font-money text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="input-due-day" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Due Day (1–31)</label>
+            <input id="input-due-day" type="number" min="1" max="31" value="5" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#06080F] border border-slate-200 dark:border-white/10 font-money text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="input-due-day" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Monthly Due Day (1–31)</label>
-            <input id="input-due-day" type="number" min="1" max="31" value="5" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-white/10 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div>
-            <label for="input-note" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Note / UPI ID</label>
-            <input id="input-note" type="text" placeholder="e.g., sir@upi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
+        <div>
+          <label for="input-note" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Phone / UPI Note (Optional)</label>
+          <input id="input-note" type="text" placeholder="e.g., 98765xxxxx or tutor@upi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#06080F] border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-2">
@@ -692,28 +733,28 @@
   </div>
 
   <!-- =========================================================
-       MODAL 3: CONFIRMATION / INFO DIALOG (NO alert/confirm)
+       MODAL 3: CUSTOM CONFIRMATION DIALOG (ZERO alert/confirm)
   ========================================================== -->
-  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/70 backdrop-blur-sm">
-    <div class="modal-panel bg-white dark:bg-[#121826] w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl shadow-2xl border-t sm:border border-slate-200 dark:border-white/10 p-6">
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/75 backdrop-blur-md">
+    <div class="modal-panel glass-card bg-white/95 dark:bg-[#0D1322]/95 w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl p-6">
       <div class="w-10 h-1 bg-slate-300 dark:bg-white/20 rounded-full mx-auto mb-4 sm:hidden"></div>
       <h3 id="confirm-title" class="text-base font-extrabold text-slate-900 dark:text-white">Confirm Action</h3>
       <p id="confirm-message" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed"></p>
       <div class="mt-6 flex justify-end gap-2">
-        <button id="btn-confirm-cancel" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.07] text-slate-700 dark:text-slate-300">Cancel</button>
-        <button id="btn-confirm-ok" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white">Confirm</button>
+        <button id="btn-confirm-cancel" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.07] text-slate-700 dark:text-slate-300">Cancel</button>
+        <button id="btn-confirm-ok" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white">Confirm</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
+  <!-- Floating Toast Container -->
+  <div id="toast-container" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
 
   <!-- =========================================================
-       APPLICATION SCRIPT (FIREBASE v10.12.2 MODULAR SDK)
+       APPLICATION SCRIPT (FIREBASE MODULAR SDK v13.4.0)
   ========================================================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import {
       getAuth,
       GoogleAuthProvider,
@@ -723,72 +764,69 @@
       updateProfile,
       signOut,
       onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     import {
       getFirestore,
       doc,
       setDoc,
       onSnapshot,
       serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
     // =========================================================
-    // LIVE FIREBASE CONFIGURATION
+    // FIREBASE CONFIGURATION (WITH API KEY AUTO-RECOVERY)
     // =========================================================
-    const firebaseConfig = {
-  apiKey: "AIzaSyCkorIlJkUfKcRnXSgER_rUbDFXV2Gh6Iw",
-  authDomain: "tuition-fees-tracker-930cc.firebaseapp.com",
-  projectId: "tuition-fees-tracker-930cc",
-  storageBucket: "tuition-fees-tracker-930cc.firebasestorage.app",
-  messagingSenderId: "343469011611",
-  appId: "1:343469011611:web:933ce8e0b20f6d28c2cc3e"
-};
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCkorllJkUfKcRnXSgER_rUbDFXV2Gh6lw",
+      authDomain: "tuition-fees-tracker-930cc.firebaseapp.com",
+      projectId: "tuition-fees-tracker-930cc",
+      storageBucket: "tuition-fees-tracker-930cc.firebasestorage.app",
+      messagingSenderId: "343469011611",
+      appId: "1:343469011611:web:933ce8e0b20f6d28c2cc3e"
+    };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const googleProvider = new GoogleAuthProvider();
-
-    // =========================================================
-    // CONSTANTS & HELPERS
-    // =========================================================
     const APP_URL = "https://ypallab597.github.io/Tuition-Fees-Tracker-/";
-    const GUEST_STORAGE_KEY = "tuition_fee_tracker_guest_v1";
-    const THEME_STORAGE_KEY = "tuition_fee_tracker_theme";
-    const REMINDER_TIME_KEY = "tuition_fee_tracker_reminder_time";
+    const STORAGE_KEY_DATA = "tft_guest_data_v2";
+    const STORAGE_KEY_THEME = "tft_theme_v2";
+    const STORAGE_KEY_APIKEY = "tft_custom_api_key";
 
-    const MONTHS_FULL = [
-      "January", "February", "March", "April", "May", "June",
-      "July", "August", "September", "October", "November", "December"
-    ];
-    const MONTHS_SHORT = [
-      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-    ];
+    const MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
-    function formatINR(amount) {
-      return "₹" + Number(amount || 0).toLocaleString("en-IN");
-    }
+    // Firebase Runtime Handles
+    let fbApp = null;
+    let auth = null;
+    let db = null;
+    let googleProvider = null;
+    let unsubAuth = null;
+    let unsubDoc = null;
+    let currentUser = null;
+    let lastSyncError = "";
 
-    function getTodayISO() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
+    // =========================================================
+    // APPLICATION STATE
+    // =========================================================
+    const now = new Date();
+    let currentYear = now.getFullYear();
+    let currentMonth = now.getMonth();
+    let selectedCalDay = now.getDate();
+    let activeTab = "home"; // 'home' | 'calendar' | 'reminders' | 'account'
+    let activeFilter = "all"; // 'all' | 'due' | 'partial' | 'paid' | 'overdue'
+    let searchQuery = "";
+    let authMode = "signin";
+    let confirmCallback = null;
 
-    function formatOrdinal(day) {
-      const n = Number(day) || 5;
-      const s = ["th", "st", "nd", "rd"];
-      const v = n % 100;
-      return n + (s[(v - 20) % 10] || s[v] || s[0]);
-    }
+    let state = {
+      tutors: [],
+      payments: {},
+      settings: { reminderTime: "09:00" }
+    };
 
-    function getMonthKey(year, monthIndex) {
-      return `${year}-${String(monthIndex + 1).padStart(2, "0")}`;
-    }
-
-    function clampDayToMonth(year, monthIndex, dueDay) {
-      const lastDay = new Date(year, monthIndex + 1, 0).getDate();
-      return Math.min(Math.max(1, Number(dueDay) || 5), lastDay);
+    // =========================================================
+    // UTILITIES
+    // =========================================================
+    function formatINR(val) {
+      return "₹" + Number(val || 0).toLocaleString("en-IN");
     }
 
     function escapeHTML(str) {
@@ -799,44 +837,134 @@
         .replace(/"/g, "&quot;");
     }
 
-    function getInitials(name, fallback = "T") {
-      const src = (name || fallback).trim();
-      const parts = src.split(/\s+/);
-      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-      return src.slice(0, 2).toUpperCase();
+    function getMonthKey(y, m) {
+      return `${y}-${String(m + 1).padStart(2, "0")}`;
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatOrdinal(n) {
+      const num = Number(n) || 5;
+      const s = ["th", "st", "nd", "rd"];
+      const v = num % 100;
+      return num + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    function clampDay(year, monthIndex, dueDay) {
+      const maxDay = new Date(year, monthIndex + 1, 0).getDate();
+      return Math.min(Math.max(1, Number(dueDay) || 5), maxDay);
+    }
+
+    function getInitials(name, fallback = "G") {
+      const s = (name || fallback).trim();
+      const parts = s.split(/\s+/);
+      return parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : s.slice(0, 2).toUpperCase();
+    }
+
+    function getSubjectColor(subject) {
+      const s = (subject || "").toLowerCase();
+      if (s.includes("phys")) return "bg-indigo-500/15 text-indigo-600 dark:text-indigo-300";
+      if (s.includes("chem")) return "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+      if (s.includes("math")) return "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300";
+      if (s.includes("bio")) return "bg-teal-500/15 text-teal-700 dark:text-teal-300";
+      if (s.includes("eng")) return "bg-violet-500/15 text-violet-700 dark:text-violet-300";
+      if (s.includes("comp")) return "bg-sky-500/15 text-sky-700 dark:text-sky-300";
+      return "bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300";
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const cls = type === "error"
+        ? "bg-rose-600 text-white"
+        : "bg-slate-900 dark:bg-white text-white dark:text-slate-950";
+      el.className = `${cls} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold text-center animate-toast pointer-events-auto`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
     }
 
     // =========================================================
-    // APPLICATION STATE
+    // DATA NORMALIZATION & LOCAL STORAGE
     // =========================================================
-    const now = new Date();
-    let state = {
-      tutors: [],
-      records: {},
-      reminderTime: "09:00"
-    };
+    function normalizeState(raw) {
+      const tutors = Array.isArray(raw?.tutors)
+        ? raw.tutors.map((t) => ({
+            id: t.id || "t_" + Math.random().toString(36).slice(2, 9),
+            name: String(t.name || "Tutor"),
+            subject: String(t.subject || "General"),
+            fee: Number(t.fee || 0),
+            dueDay: Math.min(31, Math.max(1, Number(t.dueDay) || 5)),
+            note: String(t.note || ""),
+            reminderSet: Boolean(t.reminderSet)
+          }))
+        : [];
 
-    let currentYear = now.getFullYear();
-    let currentMonth = now.getMonth();
-    let selectedCalDay = now.getDate();
-    let activeFilter = "all";
-    let searchQuery = "";
-    let activeNav = "home"; // 'home' | 'calendar' | 'reminders' | 'account'
-    let authMode = "signin";
-    let confirmCallback = null;
+      // Support both payments and legacy records
+      const rawPayments = raw?.payments && typeof raw.payments === "object"
+        ? raw.payments
+        : raw?.records && typeof raw.records === "object"
+        ? raw.records
+        : {};
 
-    let currentUser = null;
-    let unsubscribeSnapshot = null;
-    let lastSyncError = "";
+      const payments = {};
+      Object.keys(rawPayments).forEach((mKey) => {
+        payments[mKey] = {};
+        const monthObj = rawPayments[mKey] || {};
+        Object.keys(monthObj).forEach((tid) => {
+          const rec = monthObj[tid] || {};
+          const st = rec.status === "unpaid" ? "due" : (rec.status || "due");
+          payments[mKey][tid] = {
+            status: st,
+            paidAmount: Number(rec.paidAmount || 0),
+            paidAt: rec.paidAt || rec.paidDate || ""
+          };
+        });
+      });
+
+      const reminderTime = raw?.settings?.reminderTime || raw?.reminderTime || "09:00";
+      return { tutors, payments, settings: { reminderTime } };
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DATA);
+        if (raw) return normalizeState(JSON.parse(raw));
+      } catch {}
+      return normalizeState({});
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(state));
+      } catch {}
+    }
+
+    function getPayment(year, month, tutorId) {
+      const k = getMonthKey(year, month);
+      return state.payments[k]?.[tutorId] || { status: "due", paidAmount: 0, paidAt: "" };
+    }
+
+    function setPayment(tutorId, data) {
+      const k = getMonthKey(currentYear, currentMonth);
+      if (!state.payments[k]) state.payments[k] = {};
+      state.payments[k][tutorId] = data;
+      persistState();
+    }
 
     // =========================================================
-    // THEME MANAGEMENT (DARK MODE DEFAULT)
+    // THEME MANAGEMENT (DEFAULT OBSIDIAN DARK)
     // =========================================================
     function initTheme() {
       let saved = "dark";
-      try {
-        saved = localStorage.getItem(THEME_STORAGE_KEY) || "dark";
-      } catch {}
+      try { saved = localStorage.getItem(STORAGE_KEY_THEME) || "dark"; } catch {}
       applyTheme(saved === "light" ? "light" : "dark");
     }
 
@@ -844,181 +972,291 @@
       const html = document.documentElement;
       const sun = document.getElementById("icon-sun");
       const moon = document.getElementById("icon-moon");
-      const metaTheme = document.getElementById("meta-theme-color");
-
+      const meta = document.getElementById("meta-theme-color");
       if (mode === "dark") {
         html.classList.add("dark");
         html.classList.remove("light");
         sun.classList.remove("hidden");
         moon.classList.add("hidden");
-        if (metaTheme) metaTheme.setAttribute("content", "#0b0f19");
+        if (meta) meta.setAttribute("content", "#06080F");
       } else {
         html.classList.remove("dark");
         html.classList.add("light");
         sun.classList.add("hidden");
         moon.classList.remove("hidden");
-        if (metaTheme) metaTheme.setAttribute("content", "#4F46E5");
+        if (meta) meta.setAttribute("content", "#F8FAFC");
       }
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, mode);
-      } catch {}
+      try { localStorage.setItem(STORAGE_KEY_THEME, mode); } catch {}
     }
 
     // =========================================================
-    // DATA NORMALIZATION (BACKWARD COMPATIBLE)
+    // FIREBASE INITIALIZATION & AUTO-RECOVERY
     // =========================================================
-    function normalizeData(raw) {
-      const tutors = Array.isArray(raw?.tutors)
-        ? raw.tutors.map((t) => ({
-            ...t,
-            dueDay: Number(t.dueDay) >= 1 && Number(t.dueDay) <= 31 ? Number(t.dueDay) : 5,
-            reminderSet: Boolean(t.reminderSet)
-          }))
-        : [];
-      const records =
-        raw?.records && typeof raw.records === "object"
-          ? raw.records
-          : raw?.payments && typeof raw.payments === "object"
-          ? raw.payments
-          : {};
-      let reminderTime = raw?.reminderTime || "09:00";
-      try {
-        const localTime = localStorage.getItem(REMINDER_TIME_KEY);
-        if (!raw?.reminderTime && localTime) reminderTime = localTime;
-      } catch {}
-      return { tutors, records, reminderTime };
-    }
-
-    function loadGuestState() {
-      try {
-        const raw = localStorage.getItem(GUEST_STORAGE_KEY);
-        if (raw) return normalizeData(JSON.parse(raw));
-      } catch {}
-      return normalizeData({});
-    }
-
-    function saveGuestState() {
-      try {
-        localStorage.setItem(GUEST_STORAGE_KEY, JSON.stringify(state));
-        localStorage.setItem(REMINDER_TIME_KEY, state.reminderTime);
-      } catch {}
-    }
-
-    // =========================================================
-    // DUE DATE & OVERDUE LOGIC
-    // =========================================================
-    function getDueInfo(tutor, rec) {
-      const dueDay = Number(tutor.dueDay) || 5;
-      if (rec.status === "paid") {
-        return { type: "paid", label: "Paid ✓", isOverdue: false, isDueSoon: false, daysDiff: 0 };
-      }
-      const today = new Date();
-      const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-      const clampedDue = clampDayToMonth(currentYear, currentMonth, dueDay);
-      const dueDate = new Date(currentYear, currentMonth, clampedDue);
-      const diffMs = dueDate - todayStart;
-      const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
-
-      const isCurrentMonth = currentYear === today.getFullYear() && currentMonth === today.getMonth();
-
-      if (diffDays < 0 && (isCurrentMonth || dueDate < todayStart)) {
-        const overdueDays = Math.abs(diffDays);
-        return {
-          type: "overdue",
-          label: `Overdue ${overdueDays}d`,
-          isOverdue: true,
-          isDueSoon: false,
-          daysDiff: diffDays
-        };
-      }
-      if (isCurrentMonth && diffDays === 0) {
-        return { type: "soon", label: "Due Today", isOverdue: false, isDueSoon: true, daysDiff: 0 };
-      }
-      if (isCurrentMonth && diffDays > 0 && diffDays <= 3) {
-        return { type: "soon", label: `Due in ${diffDays}d`, isOverdue: false, isDueSoon: true, daysDiff: diffDays };
-      }
+    function getActiveFirebaseConfig() {
+      let customKey = "";
+      try { customKey = (localStorage.getItem(STORAGE_KEY_APIKEY) || "").trim(); } catch {}
       return {
-        type: "neutral",
-        label: `Due ${formatOrdinal(dueDay)}`,
-        isOverdue: false,
-        isDueSoon: false,
-        daysDiff: diffDays
+        ...DEFAULT_FIREBASE_CONFIG,
+        apiKey: customKey || DEFAULT_FIREBASE_CONFIG.apiKey
       };
     }
 
-    // =========================================================
-    // 1-TAP MONTHLY GOOGLE CALENDAR REMINDER + .ICS EXPORT
-    // =========================================================
-    function getNextOccurrenceDate(dueDay, timeStr) {
-      const [hh, mm] = (timeStr || "09:00").split(":").map((n) => parseInt(n, 10) || 0);
-      const nowDate = new Date();
-      let y = nowDate.getFullYear();
-      let m = nowDate.getMonth();
-      let d = clampDayToMonth(y, m, dueDay);
-      let candidate = new Date(y, m, d, hh, mm, 0);
+    function setSyncPill(mode, errDetail = "") {
+      const dot = document.getElementById("sync-dot");
+      const text = document.getElementById("sync-text");
+      lastSyncError = errDetail;
 
-      // If this month's reminder time has already passed, schedule starting next month
-      if (candidate <= nowDate) {
-        m += 1;
-        if (m > 11) {
-          m = 0;
-          y += 1;
-        }
-        d = clampDayToMonth(y, m, dueDay);
-        candidate = new Date(y, m, d, hh, mm, 0);
+      if (!currentUser) {
+        dot.className = "w-2 h-2 rounded-full bg-slate-400";
+        text.textContent = "Guest Mode";
+        return;
       }
-      return candidate;
+      if (mode === "syncing") {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+        text.textContent = "Syncing...";
+      } else if (mode === "synced") {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        text.textContent = "Cloud Synced";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-rose-500";
+        text.textContent = "Sync Error (Tap)";
+      }
     }
 
-    function formatLocalCalendarDT(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-      const d = String(dateObj.getDate()).padStart(2, "0");
-      const hh = String(dateObj.getHours()).padStart(2, "0");
-      const mm = String(dateObj.getMinutes()).padStart(2, "0");
-      return `${y}${m}${d}T${hh}${mm}00`;
+    async function persistState() {
+      saveLocalState();
+      if (!currentUser || !db) return;
+
+      setSyncPill("syncing");
+      try {
+        await setDoc(
+          doc(db, "users", currentUser.uid),
+          {
+            tutors: state.tutors,
+            payments: state.payments,
+            settings: state.settings,
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+        setSyncPill("synced");
+      } catch (err) {
+        console.error("Firestore write error:", err);
+        const msg = err?.code === "permission-denied"
+          ? "Firestore permission denied. In Firebase Console → Firestore Database → Rules, allow authenticated users to read/write /users/{userId}."
+          : (err?.message || "Could not sync to cloud.");
+        setSyncPill("error", msg);
+        showToast("Cloud sync error — tap status pill", "error");
+      }
+    }
+
+    function updateAccountUI(user) {
+      const headerText = document.getElementById("header-account-text");
+      const acctName = document.getElementById("acct-name");
+      const acctEmail = document.getElementById("acct-email");
+      const acctImg = document.getElementById("acct-avatar-img");
+      const acctInit = document.getElementById("acct-avatar-initials");
+      const btnIn = document.getElementById("btn-acct-signin");
+      const btnOut = document.getElementById("btn-acct-signout");
+
+      if (user) {
+        const name = user.displayName || (user.email ? user.email.split("@")[0] : "Account");
+        headerText.textContent = name;
+        acctName.textContent = name;
+        acctEmail.textContent = user.email || "Signed-in Cloud Account";
+        btnIn.classList.add("hidden");
+        btnOut.classList.remove("hidden");
+        if (user.photoURL) {
+          acctImg.src = user.photoURL;
+          acctImg.classList.remove("hidden");
+          acctInit.classList.add("hidden");
+        } else {
+          acctImg.classList.add("hidden");
+          acctInit.classList.remove("hidden");
+          acctInit.textContent = getInitials(name, "U");
+        }
+      } else {
+        headerText.textContent = "Sign In";
+        acctName.textContent = "Guest Mode";
+        acctEmail.textContent = "Saved locally on this device";
+        acctImg.classList.add("hidden");
+        acctInit.classList.remove("hidden");
+        acctInit.textContent = "G";
+        btnIn.classList.remove("hidden");
+        btnOut.classList.add("hidden");
+        setSyncPill("guest");
+      }
+    }
+
+    async function initFirebase() {
+      try {
+        if (unsubDoc) { unsubDoc(); unsubDoc = null; }
+        if (unsubAuth) { unsubAuth(); unsubAuth = null; }
+        if (fbApp) {
+          try { await deleteApp(fbApp); } catch {}
+          fbApp = null;
+        }
+
+        const cfg = getActiveFirebaseConfig();
+        fbApp = initializeApp(cfg, "tft-app-" + Date.now());
+        auth = getAuth(fbApp);
+        db = getFirestore(fbApp);
+        googleProvider = new GoogleAuthProvider();
+
+        unsubAuth = onAuthStateChanged(auth, (user) => {
+          currentUser = user || null;
+          updateAccountUI(currentUser);
+
+          if (unsubDoc) { unsubDoc(); unsubDoc = null; }
+
+          if (currentUser) {
+            setSyncPill("syncing");
+            unsubDoc = onSnapshot(
+              doc(db, "users", currentUser.uid),
+              (snap) => {
+                if (snap.exists()) {
+                  state = normalizeState(snap.data());
+                } else {
+                  const local = loadLocalState();
+                  state = local;
+                  if (local.tutors.length > 0) showToast("Guest data migrated to Cloud ✓");
+                  persistState();
+                }
+                setSyncPill("synced");
+                render();
+              },
+              (err) => {
+                console.error("Firestore snapshot error:", err);
+                const msg = err?.code === "permission-denied"
+                  ? "Firestore permission denied. Update Firestore Rules to allow users/{userId} for authenticated users."
+                  : (err?.message || "Failed to load cloud data.");
+                setSyncPill("error", msg);
+              }
+            );
+          } else {
+            state = loadLocalState();
+            render();
+          }
+        });
+      } catch (err) {
+        console.warn("Firebase init fallback to Guest Mode:", err);
+        state = loadLocalState();
+        render();
+      }
+    }
+
+    function handleAuthError(err) {
+      const code = err?.code || "";
+      const box = document.getElementById("auth-error-box");
+      const recovery = document.getElementById("auth-apikey-recovery");
+
+      if (code.includes("api-key-not-valid")) {
+        box.textContent = "Firebase rejected the API key. Paste your exact API key below and tap Save & Reconnect.";
+        box.classList.remove("hidden");
+        recovery.classList.remove("hidden");
+        return;
+      }
+
+      const map = {
+        "auth/unauthorized-domain": "This domain is not authorized in Firebase Authentication → Settings → Authorized domains.",
+        "auth/email-already-in-use": "An account with this email already exists. Switch to Sign In.",
+        "auth/wrong-password": "Incorrect password. Please try again.",
+        "auth/invalid-credential": "Invalid email or password.",
+        "auth/user-not-found": "No account found with this email.",
+        "auth/weak-password": "Password must be at least 6 characters.",
+        "auth/popup-blocked": "Popup blocked! In Brave, tap the Shields icon in the address bar and toggle Shields off for this site, then retry.",
+        "auth/popup-closed-by-user": "Sign-in popup closed. If Brave Shields blocked it, turn Shields off for this site and retry."
+      };
+      box.textContent = map[code] || err?.message || "Authentication failed.";
+      box.classList.remove("hidden");
+    }
+
+    // =========================================================
+    // DUE DATE & CALENDAR REMINDER ENGINE
+    // =========================================================
+    function getDueInfo(tutor, pay) {
+      const dueDay = Number(tutor.dueDay) || 5;
+      if (pay.status === "paid") {
+        return { type: "paid", label: "Paid ✓", isOverdue: false, isDueSoon: false };
+      }
+
+      const today = new Date();
+      const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const clamped = clampDay(currentYear, currentMonth, dueDay);
+      const dueDate = new Date(currentYear, currentMonth, clamped);
+      const diffDays = Math.round((dueDate - todayStart) / 86400000);
+      const isThisMonth = currentYear === today.getFullYear() && currentMonth === today.getMonth();
+
+      if (diffDays < 0 && (isThisMonth || dueDate < todayStart)) {
+        return {
+          type: "overdue",
+          label: `Due ${formatOrdinal(dueDay)} • Overdue ${Math.abs(diffDays)}d`,
+          isOverdue: true,
+          isDueSoon: false
+        };
+      }
+      if (isThisMonth && diffDays === 0) {
+        return { type: "soon", label: "Due Today", isOverdue: false, isDueSoon: true };
+      }
+      if (isThisMonth && diffDays > 0 && diffDays <= 3) {
+        return { type: "soon", label: `Due in ${diffDays}d`, isOverdue: false, isDueSoon: true };
+      }
+      return { type: "upcoming", label: `Due ${formatOrdinal(dueDay)}`, isOverdue: false, isDueSoon: false };
+    }
+
+    function getNextOccurrence(dueDay, timeStr) {
+      const [hh, mm] = (timeStr || "09:00").split(":").map((n) => parseInt(n, 10) || 0);
+      const nowD = new Date();
+      let y = nowD.getFullYear();
+      let m = nowD.getMonth();
+      let d = clampDay(y, m, dueDay);
+      let dt = new Date(y, m, d, hh, mm, 0);
+      if (dt <= nowD) {
+        m += 1;
+        if (m > 11) { m = 0; y += 1; }
+        d = clampDay(y, m, dueDay);
+        dt = new Date(y, m, d, hh, mm, 0);
+      }
+      return dt;
+    }
+
+    function fmtCalDT(dt) {
+      return `${dt.getFullYear()}${String(dt.getMonth() + 1).padStart(2, "0")}${String(dt.getDate()).padStart(2, "0")}T${String(dt.getHours()).padStart(2, "0")}${String(dt.getMinutes()).padStart(2, "0")}00`;
     }
 
     function openGoogleCalendarReminder(tutor) {
-      const start = getNextOccurrenceDate(tutor.dueDay || 5, state.reminderTime);
-      const end = new Date(start.getTime() + 30 * 60 * 1000); // 30-minute slot
-
+      const start = getNextOccurrence(tutor.dueDay || 5, state.settings.reminderTime);
+      const end = new Date(start.getTime() + 30 * 60000);
       const title = `Pay Tuition Fee: ${tutor.name} (${tutor.subject}) - ${formatINR(tutor.fee)}`;
       const details = [
         `Tutor: ${tutor.name}`,
         `Subject: ${tutor.subject}`,
         `Monthly Fee: ${formatINR(tutor.fee)}`,
         tutor.note ? `Note / UPI: ${tutor.note}` : "",
-        `Mark as paid here: ${APP_URL}`
+        `Track & mark paid: ${APP_URL}`
       ].filter(Boolean).join("\n");
 
       const params = new URLSearchParams({
         action: "TEMPLATE",
         text: title,
-        dates: `${formatLocalCalendarDT(start)}/${formatLocalCalendarDT(end)}`,
+        dates: `${fmtCalDT(start)}/${fmtCalDT(end)}`,
         recur: "RRULE:FREQ=MONTHLY",
-        details: details
+        details
       });
 
-      const url = `https://calendar.google.com/calendar/render?${params.toString()}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      window.open(`https://calendar.google.com/calendar/render?${params.toString()}`, "_blank", "noopener,noreferrer");
 
-      // Mark reminderSet = true on the tutor
       const idx = state.tutors.findIndex((t) => t.id === tutor.id);
       if (idx !== -1 && !state.tutors[idx].reminderSet) {
         state.tutors[idx].reminderSet = true;
         persistState();
         render();
       }
-      showToast(`Opening Google Calendar for ${tutor.name}`);
+      showToast(`Google Calendar opened for ${tutor.name}`);
     }
 
-    function escapeICS(str) {
-      return String(str || "")
-        .replace(/\\/g, "\\\\")
-        .replace(/;/g, "\\;")
-        .replace(/,/g, "\\,")
-        .replace(/\n/g, "\\n");
+    function escapeICS(s) {
+      return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
     }
 
     function downloadAllRemindersICS() {
@@ -1026,20 +1264,18 @@
         showToast("Add at least one tutor first", "error");
         return;
       }
-
-      const dtStamp = formatLocalCalendarDT(new Date());
+      const stamp = fmtCalDT(new Date());
       const events = state.tutors.map((t) => {
-        const start = getNextOccurrenceDate(t.dueDay || 5, state.reminderTime);
-        const end = new Date(start.getTime() + 30 * 60 * 1000);
+        const start = getNextOccurrence(t.dueDay || 5, state.settings.reminderTime);
+        const end = new Date(start.getTime() + 30 * 60000);
         const summary = `Pay Tuition Fee: ${t.name} (${t.subject}) - ${formatINR(t.fee)}`;
-        const desc = `Tutor: ${t.name}\\nSubject: ${t.subject}\\nMonthly Fee: ${formatINR(t.fee)}\\nMark paid: ${APP_URL}`;
-
+        const desc = `Tutor: ${t.name}\\nSubject: ${t.subject}\\nFee: ${formatINR(t.fee)}\\nTracker: ${APP_URL}`;
         return [
           "BEGIN:VEVENT",
-          `UID:tuition-${t.id}@ypallab597.github.io`,
-          `DTSTAMP:${dtStamp}`,
-          `DTSTART:${formatLocalCalendarDT(start)}`,
-          `DTEND:${formatLocalCalendarDT(end)}`,
+          `UID:tft-${t.id}@ypallab597.github.io`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART:${fmtCalDT(start)}`,
+          `DTEND:${fmtCalDT(end)}`,
           "RRULE:FREQ=MONTHLY",
           `SUMMARY:${escapeICS(summary)}`,
           `DESCRIPTION:${desc}`,
@@ -1052,16 +1288,16 @@
         ].join("\r\n");
       });
 
-      const icsContent = [
+      const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Tuition Fee Tracker//Monthly Reminders//EN",
+        "PRODID:-//Tuition Fee Tracker//2026//EN",
         "CALSCALE:GREGORIAN",
         ...events,
         "END:VCALENDAR"
       ].join("\r\n");
 
-      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1069,344 +1305,114 @@
       a.click();
       URL.revokeObjectURL(url);
 
-      // Mark all tutors as reminderSet
       state.tutors = state.tutors.map((t) => ({ ...t, reminderSet: true }));
       persistState();
       render();
-      showToast("Downloaded all monthly reminders (.ics) ✓");
+      showToast("Reminder Exported (.ics) ✓");
     }
 
     // =========================================================
-    // FIREBASE CLOUD FIRESTORE SYNC & AUTH
+    // RENDER: HOME TAB
     // =========================================================
-    function setSyncStatus(status, errorDetail = "") {
-      const dot = document.getElementById("sync-dot");
-      const text = document.getElementById("sync-text");
-      lastSyncError = errorDetail;
+    function renderHome() {
+      document.getElementById("home-month-label").textContent = `${MONTHS_FULL[currentMonth]} ${currentYear}`;
+      const isNowMonth = currentYear === now.getFullYear() && currentMonth === now.getMonth();
+      document.getElementById("btn-jump-today").classList.toggle("hidden", isNowMonth);
 
-      if (!currentUser) {
-        dot.className = "w-2 h-2 rounded-full bg-slate-400";
-        text.textContent = "Guest Mode";
-        return;
-      }
-      if (status === "saving") {
-        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
-        text.textContent = "Saving...";
-      } else if (status === "synced") {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
-        text.textContent = "Synced to Cloud";
-      } else if (status === "error") {
-        dot.className = "w-2 h-2 rounded-full bg-rose-500";
-        text.textContent = "Sync Error (Tap info)";
-      }
-    }
-
-    async function persistState() {
-      saveGuestState();
-      if (!currentUser) return;
-
-      setSyncStatus("saving");
-      try {
-        await setDoc(
-          doc(db, "users", currentUser.uid),
-          {
-            tutors: state.tutors,
-            records: state.records,
-            reminderTime: state.reminderTime,
-            updatedAt: serverTimestamp()
-          },
-          { merge: true }
-        );
-        setSyncStatus("synced");
-      } catch (err) {
-        console.error("Firestore save error:", err);
-        const msg = err.code === "permission-denied"
-          ? "Firestore permission denied. In Firebase Console → Firestore Database → Rules, allow authenticated users to read/write /users/{userId}."
-          : (err.message || "Could not sync to cloud.");
-        setSyncStatus("error", msg);
-        showToast("Cloud sync error — tap status pill", "error");
-      }
-    }
-
-    function attachCloudListener(user) {
-      if (unsubscribeSnapshot) {
-        unsubscribeSnapshot();
-        unsubscribeSnapshot = null;
-      }
-      if (!user) return;
-
-      const loadingBanner = document.getElementById("cloud-loading-banner");
-      loadingBanner.classList.remove("hidden");
-
-      unsubscribeSnapshot = onSnapshot(
-        doc(db, "users", user.uid),
-        (snap) => {
-          loadingBanner.classList.add("hidden");
-          if (snap.exists()) {
-            state = normalizeData(snap.data());
-          } else {
-            const guest = loadGuestState();
-            state = guest;
-            if (guest.tutors.length > 0) {
-              showToast("Local records merged to Cloud ✓");
-            }
-            persistState();
-          }
-          setSyncStatus("synced");
-          render();
-        },
-        (error) => {
-          loadingBanner.classList.add("hidden");
-          console.error("Firestore snapshot error:", error);
-          setSyncStatus("error", error.message || "Failed to load cloud data.");
-        }
-      );
-    }
-
-    function formatAuthError(err) {
-      const map = {
-        "auth/api-key-not-valid.-please-pass-a-valid-api-key.": "Invalid Firebase API key. Double-check your apiKey in Firebase Console → Settings → General.",
-        "auth/unauthorized-domain": "This domain is not authorized in Firebase Authentication → Settings → Authorized domains.",
-        "auth/email-already-in-use": "An account with this email already exists. Switch to Sign In.",
-        "auth/wrong-password": "Incorrect password. Please try again.",
-        "auth/invalid-credential": "Invalid email or password.",
-        "auth/user-not-found": "No account found with this email.",
-        "auth/weak-password": "Password must be at least 6 characters.",
-        "auth/popup-blocked": "Popup blocked! In Brave, tap the orange Shields icon in the address bar and toggle Shields down for this site, then try again.",
-        "auth/popup-closed-by-user": "Sign-in popup was closed. If Brave Shields blocked it, turn Shields off for this site and retry."
-      };
-      return map[err?.code] || err?.message || "Authentication failed.";
-    }
-
-    function updateAuthUI(user) {
-      const headerText = document.getElementById("header-account-text");
-      const acctName = document.getElementById("acct-name");
-      const acctEmail = document.getElementById("acct-email");
-      const acctImg = document.getElementById("acct-avatar-img");
-      const acctInitials = document.getElementById("acct-avatar-initials");
-      const btnSignIn = document.getElementById("btn-acct-signin");
-      const btnSignOut = document.getElementById("btn-acct-signout");
-
-      if (user) {
-        const name = user.displayName || (user.email ? user.email.split("@")[0] : "Account");
-        headerText.textContent = name;
-        acctName.textContent = name;
-        acctEmail.textContent = user.email || "Signed-in Account";
-        btnSignIn.classList.add("hidden");
-        btnSignOut.classList.remove("hidden");
-
-        if (user.photoURL) {
-          acctImg.src = user.photoURL;
-          acctImg.classList.remove("hidden");
-          acctInitials.classList.add("hidden");
-        } else {
-          acctImg.classList.add("hidden");
-          acctInitials.classList.remove("hidden");
-          acctInitials.textContent = getInitials(name, "U");
-        }
-      } else {
-        headerText.textContent = "Sign In";
-        acctName.textContent = "Guest Mode";
-        acctEmail.textContent = "Saved locally on this device";
-        acctImg.classList.add("hidden");
-        acctInitials.classList.remove("hidden");
-        acctInitials.textContent = "G";
-        btnSignIn.classList.remove("hidden");
-        btnSignOut.classList.add("hidden");
-        setSyncStatus("guest");
-      }
-    }
-
-    function initFirebaseAuth() {
-      onAuthStateChanged(auth, (user) => {
-        currentUser = user || null;
-        updateAuthUI(currentUser);
-        if (currentUser) {
-          attachCloudListener(currentUser);
-        } else {
-          if (unsubscribeSnapshot) {
-            unsubscribeSnapshot();
-            unsubscribeSnapshot = null;
-          }
-          state = loadGuestState();
-          render();
-        }
-      });
-    }
-
-    // =========================================================
-    // RECORD HELPERS
-    // =========================================================
-    function getRecord(year, month, tutorId) {
-      const key = getMonthKey(year, month);
-      if (state.records[key] && state.records[key][tutorId]) {
-        return state.records[key][tutorId];
-      }
-      return { status: "unpaid", paidAmount: 0, paidDate: "" };
-    }
-
-    function setRecord(tutorId, recordData) {
-      const key = getMonthKey(currentYear, currentMonth);
-      if (!state.records[key]) state.records[key] = {};
-      state.records[key][tutorId] = recordData;
-      persistState();
-    }
-
-    // =========================================================
-    // TOAST & DATE SELECTORS
-    // =========================================================
-    function showToast(message, type = "success") {
-      const container = document.getElementById("toast-container");
-      const toast = document.createElement("div");
-      const styles = type === "error"
-        ? "bg-rose-600 text-white"
-        : "bg-slate-900 dark:bg-white text-white dark:text-slate-950";
-
-      toast.className = `${styles} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold text-center animate-toast pointer-events-auto`;
-      toast.textContent = message;
-      container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.style.opacity = "0";
-        toast.style.transition = "opacity 0.25s ease";
-        setTimeout(() => toast.remove(), 250);
-      }, 2400);
-    }
-
-    function initDateSelectors() {
-      const monthSel = document.getElementById("select-month");
-      const yearSel = document.getElementById("select-year");
-
-      monthSel.innerHTML = MONTHS_FULL.map((m, idx) => `<option value="${idx}" class="bg-white dark:bg-[#121826]">${m}</option>`).join("");
-      const baseYear = now.getFullYear();
-      let yearsHtml = "";
-      for (let y = baseYear - 2; y <= baseYear + 3; y++) {
-        yearsHtml += `<option value="${y}" class="bg-white dark:bg-[#121826]">${y}</option>`;
-      }
-      yearSel.innerHTML = yearsHtml;
-    }
-
-    function syncDateSelectors() {
-      document.getElementById("select-month").value = currentMonth;
-      document.getElementById("select-year").value = currentYear;
-      const isCurrent = currentYear === now.getFullYear() && currentMonth === now.getMonth();
-      document.getElementById("btn-today-pill").classList.toggle("hidden", isCurrent);
-    }
-
-    // =========================================================
-    // RENDERERS
-    // =========================================================
-    function renderSummary() {
-      let totalFee = 0;
-      let totalPaid = 0;
-      let paidCount = 0;
-      let overdueCount = 0;
-      let dueSoonCount = 0;
-
-      const counts = { all: state.tutors.length, unpaid: 0, partial: 0, paid: 0, overdue: 0 };
+      let totalFee = 0, totalPaid = 0, paidCount = 0, overdueCount = 0, soonCount = 0;
+      const counts = { all: state.tutors.length, due: 0, partial: 0, paid: 0, overdue: 0 };
 
       state.tutors.forEach((t) => {
-        const rec = getRecord(currentYear, currentMonth, t.id);
-        const dueInfo = getDueInfo(t, rec);
+        const pay = getPayment(currentYear, currentMonth, t.id);
+        const info = getDueInfo(t, pay);
         const fee = Number(t.fee || 0);
         totalFee += fee;
 
-        if (rec.status === "paid") {
+        if (pay.status === "paid") {
           totalPaid += fee;
           paidCount++;
           counts.paid++;
-        } else if (rec.status === "partial") {
-          totalPaid += Math.min(Number(rec.paidAmount || 0), fee);
+        } else if (pay.status === "partial") {
+          totalPaid += Math.min(Number(pay.paidAmount || 0), fee);
           counts.partial++;
         } else {
-          counts.unpaid++;
+          counts.due++;
         }
 
-        if (dueInfo.isOverdue) {
-          counts.overdue++;
-          overdueCount++;
-        } else if (dueInfo.isDueSoon) {
-          dueSoonCount++;
-        }
+        if (info.isOverdue) { counts.overdue++; overdueCount++; }
+        else if (info.isDueSoon) { soonCount++; }
       });
 
-      const dueLeft = Math.max(0, totalFee - totalPaid);
-      const percent = totalFee > 0 ? Math.round((totalPaid / totalFee) * 100) : 0;
+      const remaining = Math.max(0, totalFee - totalPaid);
+      const pct = totalFee > 0 ? Math.round((totalPaid / totalFee) * 100) : 0;
 
-      document.getElementById("bento-month-label").textContent = `${MONTHS_FULL[currentMonth]} ${currentYear}`;
+      document.getElementById("hero-pill").textContent = `${MONTHS_FULL[currentMonth]} ${currentYear}`;
       document.getElementById("stat-paid-hero").textContent = formatINR(totalPaid);
       document.getElementById("stat-total-hero").textContent = `/ ${formatINR(totalFee)}`;
-      document.getElementById("stat-tutors-paid-desc").textContent = `${paidCount} of ${state.tutors.length} tutors paid`;
-      document.getElementById("stat-percent").textContent = `${percent}%`;
+      document.getElementById("stat-paid-sub").textContent = `${paidCount} of ${state.tutors.length} tutors settled`;
+      document.getElementById("stat-percent").textContent = `${pct}%`;
 
-      const circumference = 226.195;
-      document.getElementById("progress-ring-circle").style.strokeDashoffset = circumference - (percent / 100) * circumference;
+      const circ = 238.761;
+      document.getElementById("progress-ring-circle").style.strokeDashoffset = circ - (pct / 100) * circ;
 
-      document.getElementById("stat-total-amount").textContent = formatINR(totalFee);
-      document.getElementById("stat-paid-amount").textContent = formatINR(totalPaid);
-      document.getElementById("stat-due-amount").textContent = formatINR(dueLeft);
+      document.getElementById("stat-total").textContent = formatINR(totalFee);
+      document.getElementById("stat-paid").textContent = formatINR(totalPaid);
+      document.getElementById("stat-due").textContent = formatINR(remaining);
 
       document.getElementById("badge-all").textContent = counts.all;
-      document.getElementById("badge-unpaid").textContent = counts.unpaid;
+      document.getElementById("badge-due").textContent = counts.due;
       document.getElementById("badge-partial").textContent = counts.partial;
       document.getElementById("badge-paid").textContent = counts.paid;
       document.getElementById("badge-overdue").textContent = counts.overdue;
 
-      // Smart Due Soon / Overdue Banner
+      // Smart Alert Banner
       const banner = document.getElementById("smart-due-banner");
       const iconWrap = document.getElementById("smart-due-icon-wrap");
       const bTitle = document.getElementById("smart-due-title");
-      const bSub = document.getElementById("smart-due-subtitle");
+      const bSub = document.getElementById("smart-due-sub");
 
       if (overdueCount > 0) {
-        banner.className = "rounded-2xl p-3.5 sm:p-4 border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-200 flex items-center justify-between gap-3";
+        banner.className = "rounded-2xl p-3.5 sm:p-4 border border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-200 flex items-center justify-between gap-3";
         iconWrap.className = "w-9 h-9 rounded-xl bg-rose-500/20 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0";
         bTitle.textContent = `${overdueCount} tuition ${overdueCount === 1 ? "fee is" : "fees are"} overdue`;
-        bSub.textContent = dueSoonCount > 0 ? `Plus ${dueSoonCount} more due within 3 days.` : "Tap Calendar to inspect all due dates.";
-      } else if (dueSoonCount > 0) {
-        banner.className = "rounded-2xl p-3.5 sm:p-4 border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-200 flex items-center justify-between gap-3";
+        bSub.textContent = soonCount > 0 ? `Plus ${soonCount} more due within 3 days.` : "Tap Review to inspect overdue tutors.";
+      } else if (soonCount > 0) {
+        banner.className = "rounded-2xl p-3.5 sm:p-4 border border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-200 flex items-center justify-between gap-3";
         iconWrap.className = "w-9 h-9 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0";
-        bTitle.textContent = `${dueSoonCount} tuition ${dueSoonCount === 1 ? "fee" : "fees"} due soon`;
-        bSub.textContent = "Due within the next 3 days. Tap Calendar to view.";
+        bTitle.textContent = `${soonCount} tuition ${soonCount === 1 ? "fee" : "fees"} due soon`;
+        bSub.textContent = "Due within the next 3 days.";
       } else {
         banner.className = "hidden";
       }
-    }
 
-    function renderTutorList() {
-      const container = document.getElementById("tutor-list");
-      const emptyState = document.getElementById("empty-state");
+      // Render Tutor List
+      const listEl = document.getElementById("tutor-list");
+      const emptyEl = document.getElementById("empty-state");
       const emptyActions = document.getElementById("empty-actions");
-      const query = searchQuery.trim().toLowerCase();
+      const q = searchQuery.trim().toLowerCase();
 
       const filtered = state.tutors.filter((t) => {
-        const rec = getRecord(currentYear, currentMonth, t.id);
-        const dueInfo = getDueInfo(t, rec);
-
-        if (activeFilter === "overdue" && !dueInfo.isOverdue) return false;
-        if (activeFilter !== "all" && activeFilter !== "overdue" && rec.status !== activeFilter) return false;
-
-        if (query) {
-          const matchName = t.name.toLowerCase().includes(query);
-          const matchSub = t.subject.toLowerCase().includes(query);
-          if (!matchName && !matchSub) return false;
-        }
+        const pay = getPayment(currentYear, currentMonth, t.id);
+        const info = getDueInfo(t, pay);
+        if (activeFilter === "overdue" && !info.isOverdue) return false;
+        if (activeFilter !== "all" && activeFilter !== "overdue" && pay.status !== activeFilter) return false;
+        if (q && !t.name.toLowerCase().includes(q) && !t.subject.toLowerCase().includes(q)) return false;
         return true;
       });
 
-      const order = { unpaid: 0, partial: 1, paid: 2 };
+      const order = { due: 0, partial: 1, paid: 2 };
       filtered.sort((a, b) => {
-        const ra = getRecord(currentYear, currentMonth, a.id);
-        const rb = getRecord(currentYear, currentMonth, b.id);
-        return (order[ra.status] ?? 0) - (order[rb.status] ?? 0) || (a.dueDay || 5) - (b.dueDay || 5);
+        const pa = getPayment(currentYear, currentMonth, a.id);
+        const pb = getPayment(currentYear, currentMonth, b.id);
+        return (order[pa.status] ?? 0) - (order[pb.status] ?? 0) || (a.dueDay || 5) - (b.dueDay || 5);
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = "";
-        emptyState.classList.remove("hidden");
+        listEl.innerHTML = "";
+        emptyEl.classList.remove("hidden");
         if (state.tutors.length === 0) {
           document.getElementById("empty-title").textContent = "No tutors added yet";
-          document.getElementById("empty-desc").textContent = "Add your tuition teachers to track monthly fees, partial payments, and set 1-tap monthly Google Calendar reminders.";
+          document.getElementById("empty-desc").textContent = "Add your tuition teachers to track monthly fees, partial payments, and set 1-tap monthly calendar reminders.";
           emptyActions.classList.remove("hidden");
         } else {
           document.getElementById("empty-title").textContent = "No matching tutors";
@@ -1416,280 +1422,295 @@
         return;
       }
 
-      emptyState.classList.add("hidden");
+      emptyEl.classList.add("hidden");
+      listEl.innerHTML = filtered.map((t) => buildTutorCardHTML(t)).join("");
+    }
 
-      container.innerHTML = filtered.map((t) => {
-        const rec = getRecord(currentYear, currentMonth, t.id);
-        const dueInfo = getDueInfo(t, rec);
-        const fee = Number(t.fee || 0);
-        const paidAmt = Number(rec.paidAmount || 0);
-        const remaining = Math.max(0, fee - paidAmt);
+    function buildTutorCardHTML(t) {
+      const pay = getPayment(currentYear, currentMonth, t.id);
+      const info = getDueInfo(t, pay);
+      const fee = Number(t.fee || 0);
+      const paidAmt = Number(pay.paidAmount || 0);
+      const rem = Math.max(0, fee - paidAmt);
 
-        const dueBadgeStyle =
-          dueInfo.type === "paid"
-            ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
-            : dueInfo.type === "overdue"
-            ? "bg-rose-500/15 text-rose-600 dark:text-rose-300"
-            : dueInfo.type === "soon"
-            ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
-            : "bg-slate-100 dark:bg-white/[0.07] text-slate-600 dark:text-slate-300";
+      const duePillCls =
+        info.type === "paid" ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" :
+        info.type === "overdue" ? "bg-rose-500/15 text-rose-600 dark:text-rose-300" :
+        info.type === "soon" ? "bg-amber-500/15 text-amber-700 dark:text-amber-300" :
+        "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300";
 
-        const segBtn = (val, label) => {
-          const active = rec.status === val;
-          let cls = "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
-          if (active && val === "unpaid") cls = "bg-rose-600 text-white shadow-sm";
-          if (active && val === "partial") cls = "bg-amber-500 text-white shadow-sm";
-          if (active && val === "paid") cls = "bg-emerald-600 text-white shadow-sm";
-          return `
-            <button data-action="set-status" data-status="${val}" data-id="${t.id}" class="flex-1 py-2 rounded-xl text-xs font-bold transition-all ${cls}">
-              ${label}
-            </button>
-          `;
-        };
+      const segBtn = (val, label) => {
+        const active = pay.status === val;
+        let cls = "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+        if (active && val === "due") cls = "bg-rose-600 text-white shadow-sm";
+        if (active && val === "partial") cls = "bg-amber-500 text-slate-950 shadow-sm";
+        if (active && val === "paid") cls = "bg-emerald-600 text-white shadow-sm";
+        return `<button type="button" data-action="set-status" data-status="${val}" data-id="${t.id}" class="flex-1 py-2 rounded-xl text-xs font-bold transition-all ${cls}">${label}</button>`;
+      };
 
-        const partialInline = rec.status === "partial" ? `
-          <div class="mt-3 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-bold text-amber-700 dark:text-amber-300">Paid ₹</span>
-              <input type="number" min="0" max="${fee}" value="${paidAmt}" data-action="partial-input" data-id="${t.id}" class="w-24 px-2.5 py-1 rounded-lg bg-white dark:bg-[#0b0f19] border border-amber-500/40 text-xs font-extrabold tabular-nums text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+      const partialBox = pay.status === "partial" ? `
+        <div class="mt-3 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-amber-700 dark:text-amber-300">Paid ₹</span>
+            <input type="number" min="0" max="${fee}" value="${paidAmt}" data-action="partial-input" data-id="${t.id}" class="w-24 px-2.5 py-1 rounded-lg bg-white dark:bg-[#06080F] border border-amber-500/40 font-money text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <span class="font-money px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 text-[11px] font-bold">
+            Left: ${formatINR(rem)}
+          </span>
+        </div>
+      ` : "";
+
+      return `
+        <article class="glass-card glass-hover rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${getSubjectColor(t.subject)}">${escapeHTML(t.subject)}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${duePillCls}">${escapeHTML(info.label)}</span>
+                </div>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(t.name)}</h3>
+                ${t.note ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeHTML(t.note)}</p>` : ""}
+              </div>
+              <div class="text-right shrink-0">
+                <div class="font-money text-lg font-extrabold text-slate-900 dark:text-white">${formatINR(fee)}</div>
+                <div class="text-[10px] font-semibold text-slate-400">per month</div>
+              </div>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 text-[11px] font-extrabold tabular-nums">
-              Remaining: ${formatINR(remaining)}
-    function renderCalendarView() {
+
+            ${partialBox}
+
+            <!-- 3-Way Segmented Status Switcher -->
+            <div class="mt-3.5 p-1 rounded-2xl bg-slate-100 dark:bg-[#06080F]/80 border border-slate-200/70 dark:border-white/[0.06] flex items-center gap-1">
+              ${segBtn("due", "Due")}
+              ${segBtn("partial", "Partial")}
+              ${segBtn("paid", "Paid ✓")}
+            </div>
+          </div>
+
+          <!-- Footer Actions: 1-Tap Reminder + Edit/Delete -->
+          <div class="mt-3.5 pt-3 border-t border-slate-200/70 dark:border-white/[0.07] flex items-center justify-between gap-2">
+            <button type="button" data-action="set-reminder" data-id="${t.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold ${t.reminderSet ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" : "bg-indigo-500/15 text-indigo-600 dark:text-cyan-300 hover:bg-indigo-500/25"} transition-all active:scale-95">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span>${t.reminderSet ? "Reminder Set ✓" : "Calendar Reminder"}</span>
+            </button>
+
+            <div class="flex items-center gap-1">
+              <button type="button" data-action="edit-tutor" data-id="${t.id}" title="Edit Tutor" class="p-2 rounded-xl text-slate-400 hover:text-indigo-500 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              </button>
+              <button type="button" data-action="delete-tutor" data-id="${t.id}" title="Delete Tutor" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================
+    // RENDER: INBUILT INTERACTIVE CALENDAR TAB
+    // =========================================================
+    function renderCalendar() {
       const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
       const firstWeekday = new Date(currentYear, currentMonth, 1).getDay();
       if (selectedCalDay > daysInMonth) selectedCalDay = daysInMonth;
 
       document.getElementById("cal-month-title").textContent = `${MONTHS_FULL[currentMonth]} ${currentYear}`;
 
-      // Map tutors to their clamped due day in this month
-      const tutorsByDay = {};
-      let pendingAmount = 0;
-      const uniqueDueDays = new Set();
+      const byDay = {};
+      const dueDaysSet = new Set();
+      let pendingAmt = 0;
 
       state.tutors.forEach((t) => {
-        const clamped = clampDayToMonth(currentYear, currentMonth, t.dueDay || 5);
-        uniqueDueDays.add(clamped);
-        if (!tutorsByDay[clamped]) tutorsByDay[clamped] = [];
-        const rec = getRecord(currentYear, currentMonth, t.id);
-        const dueInfo = getDueInfo(t, rec);
-        tutorsByDay[clamped].push({ tutor: t, rec, dueInfo });
+        const d = clampDay(currentYear, currentMonth, t.dueDay || 5);
+        dueDaysSet.add(d);
+        if (!byDay[d]) byDay[d] = [];
+        const pay = getPayment(currentYear, currentMonth, t.id);
+        const info = getDueInfo(t, pay);
+        byDay[d].push({ tutor: t, pay, info });
 
         const fee = Number(t.fee || 0);
-        if (rec.status === "unpaid") pendingAmount += fee;
-        else if (rec.status === "partial") pendingAmount += Math.max(0, fee - Number(rec.paidAmount || 0));
+        if (pay.status === "due") pendingAmt += fee;
+        else if (pay.status === "partial") pendingAmt += Math.max(0, fee - Number(pay.paidAmount || 0));
       });
 
       document.getElementById("cal-summary-chip").textContent =
-        `${uniqueDueDays.size} due ${uniqueDueDays.size === 1 ? "date" : "dates"} • ${formatINR(pendingAmount)} pending`;
+        `${dueDaysSet.size} due ${dueDaysSet.size === 1 ? "date" : "dates"} • ${formatINR(pendingAmt)} pending`;
 
-      // Render Calendar Grid
-      const grid = document.getElementById("calendar-grid");
       const today = new Date();
-      const isCurrentMonth = currentYear === today.getFullYear() && currentMonth === today.getMonth();
-      let cellsHtml = "";
+      const isThisMonth = currentYear === today.getFullYear() && currentMonth === today.getMonth();
 
+      let cells = "";
       for (let i = 0; i < firstWeekday; i++) {
-        cellsHtml += `<div class="h-14 sm:h-16 rounded-2xl"></div>`;
+        cells += `<div class="h-14 sm:h-16"></div>`;
       }
 
       for (let d = 1; d <= daysInMonth; d++) {
-        const items = tutorsByDay[d] || [];
-        const isToday = isCurrentMonth && d === today.getDate();
-        const isSelected = d === selectedCalDay;
+        const items = byDay[d] || [];
+        const isToday = isThisMonth && d === today.getDate();
+        const isSel = d === selectedCalDay;
 
-        let dotsHtml = "";
+        let dots = "";
         if (items.length > 0) {
-          const dots = items.slice(0, 4).map(({ rec, dueInfo }) => {
-            let dotColor = "bg-cyan-400";
-            if (rec.status === "paid") dotColor = "bg-emerald-500";
-            else if (dueInfo.isOverdue) dotColor = "bg-rose-500";
-            else if (rec.status === "partial") dotColor = "bg-amber-500";
-            return `<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${dotColor}"></span>`;
-          }).join("");
-          const extra = items.length > 4 ? `<span class="text-[9px] font-extrabold text-slate-400">+</span>` : "";
-          dotsHtml = `<div class="flex items-center justify-center gap-0.5 mt-1">${dots}${extra}</div>`;
+          dots = `<div class="flex items-center justify-center gap-1 mt-1.5">` +
+            items.slice(0, 4).map(({ pay, info }) => {
+              const c = pay.status === "paid" ? "dot-emerald" :
+                        info.isOverdue ? "dot-rose" :
+                        pay.status === "partial" ? "dot-amber" : "dot-cyan";
+              return `<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${c}"></span>`;
+            }).join("") +
+            (items.length > 4 ? `<span class="text-[9px] font-bold opacity-70">+</span>` : "") +
+          `</div>`;
         }
 
-        const baseCls = isSelected
-          ? "bg-indigo-600 text-white shadow-glow border-indigo-500"
+        const cls = isSel
+          ? "bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-glow border-indigo-400/60"
           : isToday
-          ? "bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border-cyan-400/70 ring-1 ring-cyan-400/50"
+          ? "bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border-cyan-400/70 ring-1 ring-cyan-400/60"
           : items.length > 0
-          ? "bg-slate-50 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-900 dark:text-white border-slate-200/70 dark:border-white/[0.08]"
-          : "hover:bg-slate-100/70 dark:hover:bg-white/[0.04] text-slate-600 dark:text-slate-400 border-transparent";
+          ? "bg-slate-100/80 dark:bg-white/[0.05] hover:bg-slate-200/70 dark:hover:bg-white/[0.1] text-slate-900 dark:text-white border-slate-200/80 dark:border-white/[0.08]"
+          : "hover:bg-slate-100/70 dark:hover:bg-white/[0.04] text-slate-500 dark:text-slate-400 border-transparent";
 
-        cellsHtml += `
-          <button data-cal-day="${d}" class="h-14 sm:h-16 rounded-2xl border flex flex-col items-center justify-center p-1 transition-all active:scale-95 ${baseCls}">
+        cells += `
+          <button type="button" data-cal-day="${d}" class="h-14 sm:h-16 rounded-2xl border flex flex-col items-center justify-center p-1 transition-all active:scale-95 ${cls}">
             <span class="text-xs sm:text-sm font-extrabold tabular-nums leading-none">${d}</span>
-            ${dotsHtml}
+            ${dots}
           </button>
         `;
       }
-      grid.innerHTML = cellsHtml;
+      document.getElementById("calendar-grid").innerHTML = cells;
 
-      // Render Selected Day Detail Panel
-      const selDateObj = new Date(currentYear, currentMonth, selectedCalDay);
-      const weekdayName = selDateObj.toLocaleDateString("en-IN", { weekday: "short" });
-      const dateTitle = `${weekdayName}, ${selectedCalDay} ${MONTHS_SHORT[currentMonth]}`;
-      const dayItems = tutorsByDay[selectedCalDay] || [];
+      // Selected Day Interactive Detail Card
+      const selDate = new Date(currentYear, currentMonth, selectedCalDay);
+      const dayTitle = `${selDate.toLocaleDateString("en-IN", { weekday: "short" })}, ${selectedCalDay} ${MONTHS_SHORT[currentMonth]}`;
+      const dayItems = byDay[selectedCalDay] || [];
       const detailEl = document.getElementById("calendar-day-detail");
 
       if (dayItems.length === 0) {
         detailEl.innerHTML = `
-          <div class="bg-white dark:bg-[#121826] rounded-3xl p-5 border border-dashed border-slate-300 dark:border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <div class="glass-card rounded-3xl p-5 border-dashed flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <div>
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Due on ${dateTitle}</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">No tuition fees are scheduled for this date.</p>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Due on ${dayTitle}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">No tuition fees scheduled for this date.</p>
             </div>
-            <button data-action="add-tutor-day" data-day="${selectedCalDay}" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-xs font-bold shadow-glow active:scale-95 transition-all shrink-0">
-              <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Add Tutor Due on ${formatOrdinal(selectedCalDay)}</span>
+            <button type="button" data-action="add-tutor-day" data-day="${selectedCalDay}" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-xs font-bold shadow-glow active:scale-95 transition-all shrink-0">
+              <span>+ Add Tutor Due on ${formatOrdinal(selectedCalDay)}</span>
             </button>
           </div>
         `;
       } else {
-        const cardsHtml = dayItems.map(({ tutor: t, rec, dueInfo }) => {
-          const fee = Number(t.fee || 0);
-          const paidAmt = Number(rec.paidAmount || 0);
-          const remaining = Math.max(0, fee - paidAmt);
-
-          const statusPill =
-            rec.status === "paid"
-              ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 text-[10px] font-bold">Paid ✓</span>`
-              : dueInfo.isOverdue
-              ? `<span class="px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-300 text-[10px] font-bold">${escapeHTML(dueInfo.label)}</span>`
-              : rec.status === "partial"
-              ? `<span class="px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold">Partial</span>`
-              : `<span class="px-2 py-0.5 rounded-lg bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-[10px] font-bold">${escapeHTML(dueInfo.label)}</span>`;
-
-          const segBtn = (val, label) => {
-            const active = rec.status === val;
-            let cls = "text-slate-500 dark:text-slate-400";
-            if (active && val === "unpaid") cls = "bg-rose-600 text-white shadow-sm";
-            if (active && val === "partial") cls = "bg-amber-500 text-white shadow-sm";
-            if (active && val === "paid") cls = "bg-emerald-600 text-white shadow-sm";
-            return `<button data-action="set-status" data-status="${val}" data-id="${t.id}" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all ${cls}">${label}</button>`;
-          };
-
-          const partialRow = rec.status === "partial" ? `
-            <div class="mt-2.5 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <span class="text-[11px] font-bold text-amber-700 dark:text-amber-300">Paid ₹</span>
-                <input type="number" min="0" max="${fee}" value="${paidAmt}" data-action="partial-input" data-id="${t.id}" class="w-20 px-2 py-1 rounded-lg bg-white dark:bg-[#0b0f19] border border-amber-500/40 text-xs font-extrabold tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
-              </div>
-              <span class="text-[11px] font-extrabold text-amber-700 dark:text-amber-200 tabular-nums">Due: ${formatINR(remaining)}</span>
-            </div>
-          ` : "";
-
-          return `
-            <div class="bg-white dark:bg-[#121826] rounded-2xl p-4 border border-slate-200/80 dark:border-white/[0.08] shadow-soft">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                    <span class="px-2 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-[10px] font-bold">${escapeHTML(t.subject)}</span>
-                    ${statusPill}
-                  </div>
-                  <h4 class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(t.name)}</h4>
-                </div>
-                <div class="text-base font-extrabold text-slate-900 dark:text-white tabular-nums shrink-0">${formatINR(fee)}</div>
-              </div>
-              ${partialRow}
-              <div class="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                <div class="flex-1 flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#0b0f19] border border-slate-200/60 dark:border-white/[0.06]">
-                  ${segBtn("unpaid", "Due")}
-                  ${segBtn("partial", "Partial")}
-                  ${segBtn("paid", "Paid ✓")}
-                </div>
-                <button data-action="set-reminder" data-id="${t.id}" class="px-3 py-2 rounded-xl text-[11px] font-bold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-cyan-300 flex items-center justify-center gap-1.5 transition-all shrink-0">
-                  <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
-                  <span>${t.reminderSet ? "Reminder ✓" : "Remind"}</span>
-                </button>
-              </div>
-            </div>
-          `;
-        }).join("");
-
         detailEl.innerHTML = `
           <div class="flex items-center justify-between gap-2 px-1">
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Due on ${dateTitle}</h3>
-            <button data-action="add-tutor-day" data-day="${selectedCalDay}" class="text-xs font-bold text-indigo-600 dark:text-cyan-400 hover:underline">+ Add for this day</button>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Due on ${dayTitle}</h3>
+            <button type="button" data-action="add-tutor-day" data-day="${selectedCalDay}" class="text-xs font-bold text-indigo-600 dark:text-cyan-400 hover:underline">+ Add for this day</button>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${cardsHtml}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${dayItems.map(({ tutor }) => buildTutorCardHTML(tutor)).join("")}
+          </div>
         `;
       }
 
-      // Render Chronological Month Due Schedule
-      const scheduleEl = document.getElementById("calendar-month-schedule");
+      // Chronological Monthly Due Schedule
+      const schedEl = document.getElementById("calendar-month-schedule");
       document.getElementById("cal-schedule-count").textContent = `${state.tutors.length} ${state.tutors.length === 1 ? "tutor" : "tutors"}`;
 
       if (state.tutors.length === 0) {
-        scheduleEl.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400 py-3 text-center">Add tutors to populate your monthly due schedule.</p>`;
+        schedEl.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400 py-3 text-center">Add tutors to view your chronological monthly due schedule.</p>`;
       } else {
-        const sorted = [...state.tutors].sort((a, b) => clampDayToMonth(currentYear, currentMonth, a.dueDay || 5) - clampDayToMonth(currentYear, currentMonth, b.dueDay || 5));
-        scheduleEl.innerHTML = sorted.map((t) => {
-          const day = clampDayToMonth(currentYear, currentMonth, t.dueDay || 5);
-          const rec = getRecord(currentYear, currentMonth, t.id);
-          const dueInfo = getDueInfo(t, rec);
-          const dotColor = rec.status === "paid" ? "bg-emerald-500" : dueInfo.isOverdue ? "bg-rose-500" : rec.status === "partial" ? "bg-amber-500" : "bg-cyan-400";
-
+        const sorted = [...state.tutors].sort((a, b) => clampDay(currentYear, currentMonth, a.dueDay) - clampDay(currentYear, currentMonth, b.dueDay));
+        schedEl.innerHTML = sorted.map((t) => {
+          const day = clampDay(currentYear, currentMonth, t.dueDay);
+          const pay = getPayment(currentYear, currentMonth, t.id);
+          const info = getDueInfo(t, pay);
+          const dotCls = pay.status === "paid" ? "dot-emerald" : info.isOverdue ? "dot-rose" : pay.status === "partial" ? "dot-amber" : "dot-cyan";
           return `
-            <button data-cal-day="${day}" class="w-full p-3 rounded-2xl bg-slate-50/80 hover:bg-slate-100 dark:bg-white/[0.03] dark:hover:bg-white/[0.07] border border-slate-200/60 dark:border-white/[0.06] flex items-center justify-between gap-3 text-left transition-all">
+            <button type="button" data-cal-day="${day}" class="w-full p-3 rounded-2xl bg-slate-100/70 hover:bg-slate-200/70 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-slate-200/60 dark:border-white/[0.06] flex items-center justify-between gap-3 text-left transition-all">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-cyan-300 flex flex-col items-center justify-center shrink-0">
                   <span class="text-[9px] font-bold uppercase leading-none">${MONTHS_SHORT[currentMonth]}</span>
-                  <span class="text-sm font-extrabold tabular-nums leading-tight">${day}</span>
+                  <span class="font-money text-sm font-extrabold leading-tight">${day}</span>
                 </div>
                 <div class="min-w-0">
                   <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(t.name)}</div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHTML(t.subject)} • ${escapeHTML(dueInfo.label)}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHTML(t.subject)} • ${escapeHTML(info.label)}</div>
                 </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white tabular-nums">${formatINR(t.fee)}</span>
-                <span class="w-2.5 h-2.5 rounded-full ${dotColor}"></span>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="font-money text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">${formatINR(t.fee)}</span>
+                <span class="w-2.5 h-2.5 rounded-full ${dotCls}"></span>
               </div>
             </button>
           `;
         }).join("");
       }
-
-      lucide.createIcons();
     }
 
-    function switchNav(target) {
-      activeNav = target;
-      ["home", "calendar", "reminders", "account"].forEach((v) => {
-        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== target);
-      });
+    // =========================================================
+    // RENDER: REMINDERS TAB
+    // =========================================================
+    function renderReminders() {
+      const currentTime = state.settings.reminderTime || "09:00";
+      document.getElementById("input-custom-time").value = currentTime;
 
-      document.querySelectorAll(".nav-desktop-btn").forEach((btn) => {
-        const active = btn.dataset.nav === target;
+      document.querySelectorAll(".time-preset-btn").forEach((btn) => {
+        const active = btn.dataset.presetTime === currentTime;
         btn.className = active
-          ? "nav-desktop-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm"
-          : "nav-desktop-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+          ? "time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white border border-indigo-500 shadow-glow transition-all"
+          : "time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10 transition-all";
       });
 
-      document.querySelectorAll(".nav-mobile-btn").forEach((btn) => {
-        const active = btn.dataset.nav === target;
-        btn.className = active
-          ? "nav-mobile-btn flex flex-col items-center gap-1 py-1 text-indigo-600 dark:text-cyan-400 transition-colors"
-          : "nav-mobile-btn flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500 transition-colors";
+      const listEl = document.getElementById("reminders-list");
+      if (state.tutors.length === 0) {
+        listEl.innerHTML = `
+          <div class="glass-card rounded-3xl p-8 text-center border-dashed">
+            <p class="text-sm font-bold text-slate-600 dark:text-slate-300">No tutors yet</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tap the + button below to add tutors and set monthly reminders.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const sorted = [...state.tutors].sort((a, b) => (a.dueDay || 5) - (b.dueDay || 5));
+      listEl.innerHTML = sorted.map((t) => `
+        <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${getSubjectColor(t.subject)}">${escapeHTML(t.subject)}</span>
+              <span class="text-[11px] font-bold text-cyan-600 dark:text-cyan-300">Every ${formatOrdinal(t.dueDay)}</span>
+            </div>
+            <h4 class="text-sm font-extrabold text-slate-900 dark:text-white mt-1 truncate">${escapeHTML(t.name)}</h4>
+            <p class="font-money text-xs font-bold text-slate-500 dark:text-slate-400">${formatINR(t.fee)} / month</p>
+          </div>
+          <button type="button" data-action="set-reminder" data-id="${t.id}" class="px-3.5 py-2.5 rounded-xl text-xs font-bold ${t.reminderSet ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" : "bg-indigo-600 hover:bg-indigo-500 text-white shadow-glow"} transition-all active:scale-95 shrink-0">
+            ${t.reminderSet ? "Reminder Set ✓" : "Add to Google Cal"}
+          </button>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================
+    // NAVIGATION & MASTER RENDER
+    // =========================================================
+    function switchTab(tab) {
+      activeTab = tab;
+      ["home", "calendar", "reminders", "account"].forEach((t) => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
       });
 
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const isAct = btn.dataset.nav === tab;
+        btn.className = isAct
+          ? "nav-btn flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-indigo-600 dark:text-cyan-400 bg-indigo-500/10 dark:bg-cyan-400/10 transition-all"
+          : "nav-btn flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all";
+      });
       render();
     }
 
     function render() {
-      syncDateSelectors();
-      if (activeNav === "home") {
-        renderSummary();
-        renderTutorList();
-      } else if (activeNav === "calendar") {
-        renderCalendarView();
-      } else if (activeNav === "reminders") {
-        renderRemindersHub();
-      }
+      if (activeTab === "home") renderHome();
+      else if (activeTab === "calendar") renderCalendar();
+      else if (activeTab === "reminders") renderReminders();
     }
 
     // =========================================================
@@ -1707,193 +1728,84 @@
       el.classList.remove("flex");
     }
 
-    function openTutorModal(tutor = null, defaultDueDay = 5) {
+    function openTutorModal(tutor = null, presetDay = 5) {
       document.getElementById("modal-tutor-title").textContent = tutor ? "Edit Tutor" : "Add New Tutor";
       document.getElementById("input-tutor-id").value = tutor ? tutor.id : "";
       document.getElementById("input-name").value = tutor ? tutor.name : "";
       document.getElementById("input-subject").value = tutor ? tutor.subject : "";
       document.getElementById("input-fee").value = tutor ? tutor.fee : "";
-      document.getElementById("input-due-day").value = tutor ? (tutor.dueDay || 5) : defaultDueDay;
+      document.getElementById("input-due-day").value = tutor ? (tutor.dueDay || 5) : presetDay;
       document.getElementById("input-note").value = tutor ? (tutor.note || "") : "";
       openModal("modal-tutor");
       setTimeout(() => document.getElementById("input-name").focus(), 100);
     }
 
-    function openConfirmModal(title, message, onConfirm, okLabel = "Confirm") {
+    function openConfirm(title, message, onOk, okText = "Confirm") {
       document.getElementById("confirm-title").textContent = title;
       document.getElementById("confirm-message").textContent = message;
-      document.getElementById("btn-confirm-ok").textContent = okLabel;
-      confirmCallback = onConfirm;
+      document.getElementById("btn-confirm-ok").textContent = okText;
+      confirmCallback = onOk;
       openModal("modal-confirm");
-    }
-
-    function showAuthError(msg) {
-      const box = document.getElementById("auth-error-box");
-      box.textContent = msg;
-      box.classList.remove("hidden");
     }
 
     // =========================================================
     // EVENT BINDINGS
     // =========================================================
     function bindEvents() {
-      // Theme Toggle
+      // Theme
       document.getElementById("btn-theme").addEventListener("click", () => {
         applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
       });
 
-      // Sync Pill
+      // Sync Pill & Header Account
       document.getElementById("btn-sync-pill").addEventListener("click", () => {
         if (lastSyncError) {
-          openConfirmModal("Cloud Sync Error", lastSyncError, null, "Got it");
+          openConfirm("Cloud Sync Info", lastSyncError, null, "Got it");
         } else if (!currentUser) {
           document.getElementById("auth-error-box").classList.add("hidden");
           openModal("modal-auth");
         } else {
-          showToast("Synced live with Firebase Cloud ✓");
+          showToast("Synced live with Cloud ✓");
         }
       });
 
-      // Header Account Button
       document.getElementById("btn-header-account").addEventListener("click", () => {
-        if (currentUser) {
-          switchNav("account");
-        } else {
+        if (currentUser) switchTab("account");
+        else {
           document.getElementById("auth-error-box").classList.add("hidden");
           openModal("modal-auth");
         }
       });
 
-      // Navigation (Desktop & Mobile)
-      document.querySelectorAll("[data-nav]").forEach((btn) => {
-        btn.addEventListener("click", () => switchNav(btn.dataset.nav));
-      });
-      document.getElementById("btn-banner-calendar").addEventListener("click", () => switchNav("calendar"));
-
-      // Auth Modal
-      document.getElementById("close-modal-auth").addEventListener("click", () => closeModal("modal-auth"));
-      document.getElementById("btn-continue-guest").addEventListener("click", () => {
-        closeModal("modal-auth");
-        showToast("Using Guest Mode");
-      });
-      document.getElementById("btn-acct-signin").addEventListener("click", () => {
-        document.getElementById("auth-error-box").classList.add("hidden");
-        openModal("modal-auth");
-      });
-      document.getElementById("btn-acct-signout").addEventListener("click", async () => {
-        await signOut(auth);
-        showToast("Signed out");
+      // Bottom Dock Navigation
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.nav));
       });
 
-      const tabSignIn = document.getElementById("auth-tab-signin");
-      const tabSignUp = document.getElementById("auth-tab-signup");
-      const nameField = document.getElementById("auth-name-field");
-      const submitBtn = document.getElementById("btn-auth-submit");
-
-      tabSignIn.addEventListener("click", () => {
-        authMode = "signin";
-        tabSignIn.className = "py-2 rounded-xl text-xs font-bold bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition-all";
-        tabSignUp.className = "py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 transition-all";
-        nameField.classList.add("hidden");
-        submitBtn.textContent = "Sign In";
-        document.getElementById("auth-error-box").classList.add("hidden");
-      });
-
-      tabSignUp.addEventListener("click", () => {
-        authMode = "signup";
-        tabSignUp.className = "py-2 rounded-xl text-xs font-bold bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition-all";
-        tabSignIn.className = "py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 transition-all";
-        nameField.classList.remove("hidden");
-        submitBtn.textContent = "Create Account";
-        document.getElementById("auth-error-box").classList.add("hidden");
-      });
-
-      document.getElementById("btn-google-signin").addEventListener("click", async () => {
-        document.getElementById("auth-error-box").classList.add("hidden");
-        try {
-          await signInWithPopup(auth, googleProvider);
-          closeModal("modal-auth");
-          showToast("Signed in with Google ✓");
-        } catch (err) {
-          showAuthError(formatAuthError(err));
-        }
-      });
-
-      document.getElementById("form-auth").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = document.getElementById("auth-email").value.trim();
-        const password = document.getElementById("auth-password").value;
-        const name = document.getElementById("auth-name").value.trim();
-        document.getElementById("auth-error-box").classList.add("hidden");
-        submitBtn.disabled = true;
-
-        try {
-          if (authMode === "signup") {
-            const cred = await createUserWithEmailAndPassword(auth, email, password);
-            if (name) await updateProfile(cred.user, { displayName: name });
-            closeModal("modal-auth");
-            showToast("Account created & synced ✓");
-          } else {
-            await signInWithEmailAndPassword(auth, email, password);
-            closeModal("modal-auth");
-            showToast("Signed in ✓");
-          }
-        } catch (err) {
-          showAuthError(formatAuthError(err));
-        } finally {
-          submitBtn.disabled = false;
-        }
-      });
-
-      // Month/Year Switchers
-      document.getElementById("select-month").addEventListener("change", (e) => {
-        currentMonth = Number(e.target.value);
+      // Add Tutor Triggers
+      document.getElementById("btn-fab-add").addEventListener("click", () => openTutorModal(null, activeTab === "calendar" ? selectedCalDay : 5));
+      document.getElementById("btn-add-tutor-top").addEventListener("click", () => openTutorModal());
+      document.getElementById("btn-empty-add").addEventListener("click", () => openTutorModal());
+      document.getElementById("btn-load-samples").addEventListener("click", () => {
+        state.tutors = [
+          { id: "t_1", name: "S. Sen Sir", subject: "Physics", fee: 1500, dueDay: 5, note: "senphysics@upi", reminderSet: false },
+          { id: "t_2", name: "R. Das Ma'am", subject: "Chemistry", fee: 1200, dueDay: 10, note: "", reminderSet: false },
+          { id: "t_3", name: "A. Roy Sir", subject: "Maths", fee: 1800, dueDay: 15, note: "roymaths@upi", reminderSet: false }
+        ];
+        persistState();
         render();
-      });
-      document.getElementById("select-year").addEventListener("change", (e) => {
-        currentYear = Number(e.target.value);
-        render();
-      });
-      document.getElementById("btn-prev-month").addEventListener("click", () => {
-        if (currentMonth === 0) { currentMonth = 11; currentYear--; } else { currentMonth--; }
-        render();
-      });
-      document.getElementById("btn-next-month").addEventListener("click", () => {
-        if (currentMonth === 11) { currentMonth = 0; currentYear++; } else { currentMonth++; }
-        render();
-      });
-      document.getElementById("btn-today-pill").addEventListener("click", () => {
-        currentYear = now.getFullYear();
-        currentMonth = now.getMonth();
-        selectedCalDay = now.getDate();
-        render();
+        showToast("Sample tutors loaded ✓");
       });
 
-      // Inbuilt Calendar Navigation & Day Selection
-      document.getElementById("btn-cal-prev").addEventListener("click", () => {
-        if (currentMonth === 0) { currentMonth = 11; currentYear--; } else { currentMonth--; }
-        render();
-      });
-      document.getElementById("btn-cal-next").addEventListener("click", () => {
-        if (currentMonth === 11) { currentMonth = 0; currentYear++; } else { currentMonth++; }
-        render();
-      });
-      document.getElementById("btn-cal-today").addEventListener("click", () => {
-        currentYear = now.getFullYear();
-        currentMonth = now.getMonth();
-        selectedCalDay = now.getDate();
-        render();
+      // Quick Subject Chips
+      document.getElementById("subject-chips").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-sub]");
+        if (btn) document.getElementById("input-subject").value = btn.dataset.sub;
       });
 
-      function handleCalDayClick(e) {
-        const dayBtn = e.target.closest("[data-cal-day]");
-        if (!dayBtn) return;
-        selectedCalDay = Number(dayBtn.dataset.calDay);
-        renderCalendarView();
-      }
-      document.getElementById("calendar-grid").addEventListener("click", handleCalDayClick);
-      document.getElementById("calendar-month-schedule").addEventListener("click", handleCalDayClick);
-
+      // Tutor Modal Close & Submit
+      document.getElementById("close-modal-tutor").addEventListener("click", () => closeModal("modal-tutor"));
+      document.getElementById("cancel-modal-tutor").addEventListener("click", () => closeModal("modal-tutor"));
       document.getElementById("form-tutor").addEventListener("submit", (e) => {
         e.preventDefault();
         const id = document.getElementById("input-tutor-id").value;
@@ -1904,41 +1816,67 @@
         const note = document.getElementById("input-note").value.trim();
 
         if (!name || !subject || !fee || fee <= 0) {
-          showToast("Enter valid name, subject & fee", "error");
+          showToast("Please enter valid tutor details", "error");
           return;
         }
 
         if (id) {
           const idx = state.tutors.findIndex((t) => t.id === id);
-          if (idx !== -1) {
-            state.tutors[idx] = { ...state.tutors[idx], name, subject, fee, dueDay, note };
-          }
+          if (idx !== -1) state.tutors[idx] = { ...state.tutors[idx], name, subject, fee, dueDay, note };
           showToast(`Updated ${name}`);
         } else {
           state.tutors.push({ id: "t_" + Date.now(), name, subject, fee, dueDay, note, reminderSet: false });
           showToast(`Added ${name} ✓`);
         }
-
         persistState();
         closeModal("modal-tutor");
         render();
       });
+
+      // Month Navigation (Home & Calendar)
+      const prevMonth = () => { if (currentMonth === 0) { currentMonth = 11; currentYear--; } else currentMonth--; render(); };
+      const nextMonth = () => { if (currentMonth === 11) { currentMonth = 0; currentYear++; } else currentMonth++; render(); };
+      const jumpToday = () => { currentYear = now.getFullYear(); currentMonth = now.getMonth(); selectedCalDay = now.getDate(); render(); };
+
+      document.getElementById("btn-prev-month").addEventListener("click", prevMonth);
+      document.getElementById("btn-next-month").addEventListener("click", nextMonth);
+      document.getElementById("btn-jump-today").addEventListener("click", jumpToday);
+      document.getElementById("btn-cal-prev").addEventListener("click", prevMonth);
+      document.getElementById("btn-cal-next").addEventListener("click", nextMonth);
+      document.getElementById("btn-cal-today").addEventListener("click", jumpToday);
+
+      document.getElementById("btn-banner-review").addEventListener("click", () => switchTab("calendar"));
+
+      // Calendar Day Click
+      const onCalDayClick = (e) => {
+        const btn = e.target.closest("[data-cal-day]");
+        if (!btn) return;
+        selectedCalDay = Number(btn.dataset.calDay);
+        renderCalendar();
+      };
+      document.getElementById("calendar-grid").addEventListener("click", onCalDayClick);
+      document.getElementById("calendar-month-schedule").addEventListener("click", onCalDayClick);
 
       // Filter Chips & Search
       document.getElementById("filter-chips").addEventListener("click", (e) => {
         const btn = e.target.closest(".filter-chip");
         if (!btn) return;
         activeFilter = btn.dataset.filter;
-        document.querySelectorAll(".filter-chip").forEach((chip) => {
-          chip.className = chip.dataset.filter === activeFilter
-            ? "filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-sm"
-            : "filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-white dark:bg-[#121826] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.08]";
+        document.querySelectorAll(".filter-chip").forEach((c) => {
+          c.className = c.dataset.filter === activeFilter
+            ? "filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-glow"
+            : "filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all glass-card text-slate-600 dark:text-slate-300";
         });
-        renderTutorList();
+        renderHome();
       });
 
-      // Delegated Actions on Tutor Cards, Calendar Day Panel & Reminders List
-      function handleCardAction(e) {
+      document.getElementById("search-input").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderHome();
+      });
+
+      // Delegated Card Actions (Home, Calendar Day Detail, Reminders)
+      const onCardAction = (e) => {
         const btn = e.target.closest("[data-action]");
         if (!btn) return;
         const action = btn.dataset.action;
@@ -1954,16 +1892,16 @@
 
         if (action === "set-status") {
           const next = btn.dataset.status;
-          const prev = getRecord(currentYear, currentMonth, id);
+          const prev = getPayment(currentYear, currentMonth, id);
           if (next === "paid") {
-            setRecord(id, { status: "paid", paidAmount: Number(tutor.fee), paidDate: getTodayISO() });
-            showToast(`${tutor.name} marked Paid ✓`);
-          } else if (next === "unpaid") {
-            setRecord(id, { status: "unpaid", paidAmount: 0, paidDate: "" });
+            setPayment(id, { status: "paid", paidAmount: Number(tutor.fee), paidAt: getTodayISO() });
+            showToast(`Marked Paid ✓`);
+          } else if (next === "due") {
+            setPayment(id, { status: "due", paidAmount: 0, paidAt: "" });
             showToast(`${tutor.name} marked Due`);
           } else if (next === "partial") {
             const amt = prev.status === "partial" && prev.paidAmount ? prev.paidAmount : Math.floor(Number(tutor.fee) / 2);
-            setRecord(id, { status: "partial", paidAmount: amt, paidDate: getTodayISO() });
+            setPayment(id, { status: "partial", paidAmount: amt, paidAt: getTodayISO() });
           }
           render();
         } else if (action === "set-reminder") {
@@ -1971,13 +1909,13 @@
         } else if (action === "edit-tutor") {
           openTutorModal(tutor);
         } else if (action === "delete-tutor") {
-          openConfirmModal(
+          openConfirm(
             "Delete Tutor?",
-            `Remove "${tutor.name}" and all their payment records?`,
+            `Remove "${tutor.name}" and all their payment history?`,
             () => {
               state.tutors = state.tutors.filter((t) => t.id !== id);
-              Object.keys(state.records).forEach((k) => {
-                if (state.records[k]?.[id]) delete state.records[k][id];
+              Object.keys(state.payments).forEach((k) => {
+                if (state.payments[k]?.[id]) delete state.payments[k][id];
               });
               persistState();
               render();
@@ -1986,61 +1924,53 @@
             "Delete"
           );
         }
-      }
+      };
 
-      document.getElementById("tutor-list").addEventListener("click", handleCardAction);
-      document.getElementById("reminders-list").addEventListener("click", handleCardAction);
-      document.getElementById("calendar-day-detail").addEventListener("click", handleCardAction);
+      document.getElementById("tutor-list").addEventListener("click", onCardAction);
+      document.getElementById("calendar-day-detail").addEventListener("click", onCardAction);
+      document.getElementById("reminders-list").addEventListener("click", onCardAction);
 
-      // Inline Partial Payment Input (Home & Calendar Day Panel)
-      function handlePartialChange(e) {
-        const input = e.target.closest('[data-action="partial-input"]');
-        if (!input) return;
-        const id = input.dataset.id;
+      // Inline Partial Payment Input
+      const onPartialChange = (e) => {
+        const inp = e.target.closest('[data-action="partial-input"]');
+        if (!inp) return;
+        const id = inp.dataset.id;
         const tutor = state.tutors.find((t) => t.id === id);
         if (!tutor) return;
         const fee = Number(tutor.fee || 0);
-        const val = Math.max(0, Number(input.value || 0));
-
+        const val = Math.max(0, Number(inp.value || 0));
         if (val >= fee) {
-          setRecord(id, { status: "paid", paidAmount: fee, paidDate: getTodayISO() });
-          showToast(`Full fee paid for ${tutor.name} ✓`);
+          setPayment(id, { status: "paid", paidAmount: fee, paidAt: getTodayISO() });
+          showToast(`Full fee paid ✓`);
         } else {
-          setRecord(id, { status: "partial", paidAmount: val, paidDate: getTodayISO() });
+          setPayment(id, { status: "partial", paidAmount: val, paidAt: getTodayISO() });
           showToast(`Saved partial (${formatINR(val)})`);
         }
         render();
-      }
-      document.getElementById("tutor-list").addEventListener("change", handlePartialChange);
-      document.getElementById("calendar-day-detail").addEventListener("change", handlePartialChange);
+      };
+      document.getElementById("tutor-list").addEventListener("change", onPartialChange);
+      document.getElementById("calendar-day-detail").addEventListener("change", onPartialChange);
+
+      // Reminders Time & .ics Export
+      document.querySelectorAll(".time-preset-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.reminderTime = btn.dataset.presetTime;
+          state.settings.reminderTime = btn.dataset.presetTime;
           persistState();
-          renderRemindersHub();
-          showToast(`Default reminder time set to ${state.reminderTime}`);
+          renderReminders();
+          showToast(`Reminder time set to ${state.settings.reminderTime}`);
         });
       });
-
       document.getElementById("input-custom-time").addEventListener("change", (e) => {
         if (e.target.value) {
-          state.reminderTime = e.target.value;
+          state.settings.reminderTime = e.target.value;
           persistState();
-          renderRemindersHub();
-          showToast(`Default reminder time set to ${state.reminderTime}`);
+          renderReminders();
+          showToast(`Reminder time set to ${state.settings.reminderTime}`);
         }
       });
-
       document.getElementById("btn-download-ics").addEventListener("click", downloadAllRemindersICS);
 
-      // Annual Matrix Jump to Month
-      document.getElementById("view-overview").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-jump-month]");
-        if (!btn) return;
-        currentMonth = Number(btn.dataset.jumpMonth);
-        switchNav("home");
-      });
-
-      // JSON Backup & Restore
+      // JSON Export & Restore
       document.getElementById("btn-export-json").addEventListener("click", () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
@@ -2049,7 +1979,7 @@
         a.download = `tuition-tracker-backup-${getTodayISO()}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        showToast("Backup downloaded ✓");
+        showToast("Backup exported ✓");
       });
 
       document.getElementById("input-import-json").addEventListener("change", (e) => {
@@ -2058,9 +1988,9 @@
         const reader = new FileReader();
         reader.onload = (ev) => {
           try {
-            const imported = JSON.parse(ev.target.result);
-            if (Array.isArray(imported.tutors)) {
-              state = normalizeData(imported);
+            const parsed = JSON.parse(ev.target.result);
+            if (Array.isArray(parsed.tutors)) {
+              state = normalizeState(parsed);
               persistState();
               render();
               showToast("Backup restored ✓");
@@ -2068,11 +1998,110 @@
               showToast("Invalid backup file", "error");
             }
           } catch {
-            showToast("Could not read file", "error");
+            showToast("Could not read JSON file", "error");
           }
         };
         reader.readAsText(file);
         e.target.value = "";
+      });
+
+      // Auth Modal & API Key Auto-Recovery
+      document.getElementById("close-modal-auth").addEventListener("click", () => closeModal("modal-auth"));
+      document.getElementById("btn-continue-guest").addEventListener("click", () => {
+        closeModal("modal-auth");
+        showToast("Using Guest Mode");
+      });
+      document.getElementById("btn-acct-signin").addEventListener("click", () => {
+        document.getElementById("auth-error-box").classList.add("hidden");
+        openModal("modal-auth");
+      });
+      document.getElementById("btn-acct-signout").addEventListener("click", async () => {
+        if (auth) await signOut(auth);
+        showToast("Signed out");
+      });
+
+      const saveCustomApiKey = async (rawKey) => {
+        const key = (rawKey || "").trim();
+        if (!key) {
+          showToast("Please paste a valid API key", "error");
+          return;
+        }
+        try { localStorage.setItem(STORAGE_KEY_APIKEY, key); } catch {}
+        document.getElementById("auth-error-box").classList.add("hidden");
+        document.getElementById("auth-apikey-recovery").classList.add("hidden");
+        document.getElementById("acct-apikey-box").classList.add("hidden");
+        await initFirebase();
+        showToast("API key saved & reconnected ✓");
+      };
+
+      document.getElementById("btn-save-modal-apikey").addEventListener("click", () => {
+        saveCustomApiKey(document.getElementById("input-modal-apikey").value);
+      });
+      document.getElementById("btn-toggle-apikey-box").addEventListener("click", () => {
+        document.getElementById("acct-apikey-box").classList.toggle("hidden");
+      });
+      document.getElementById("btn-save-acct-apikey").addEventListener("click", () => {
+        saveCustomApiKey(document.getElementById("input-acct-apikey").value);
+      });
+
+      const tabIn = document.getElementById("auth-tab-signin");
+      const tabUp = document.getElementById("auth-tab-signup");
+      const nameFld = document.getElementById("auth-name-field");
+      const subBtn = document.getElementById("btn-auth-submit");
+
+      tabIn.addEventListener("click", () => {
+        authMode = "signin";
+        tabIn.className = "py-2 rounded-xl text-xs font-bold bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition-all";
+        tabUp.className = "py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 transition-all";
+        nameFld.classList.add("hidden");
+        subBtn.textContent = "Sign In";
+        document.getElementById("auth-error-box").classList.add("hidden");
+      });
+      tabUp.addEventListener("click", () => {
+        authMode = "signup";
+        tabUp.className = "py-2 rounded-xl text-xs font-bold bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition-all";
+        tabIn.className = "py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 transition-all";
+        nameFld.classList.remove("hidden");
+        subBtn.textContent = "Create Account";
+        document.getElementById("auth-error-box").classList.add("hidden");
+      });
+
+      document.getElementById("btn-google-signin").addEventListener("click", async () => {
+        document.getElementById("auth-error-box").classList.add("hidden");
+        if (!auth) { showToast("Firebase offline — using Guest Mode", "error"); return; }
+        try {
+          await signInWithPopup(auth, googleProvider);
+          closeModal("modal-auth");
+          showToast("Signed in with Google ✓");
+        } catch (err) {
+          handleAuthError(err);
+        }
+      });
+
+      document.getElementById("form-auth").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!auth) { showToast("Firebase offline — using Guest Mode", "error"); return; }
+        const email = document.getElementById("auth-email").value.trim();
+        const password = document.getElementById("auth-password").value;
+        const name = document.getElementById("auth-name").value.trim();
+        document.getElementById("auth-error-box").classList.add("hidden");
+        subBtn.disabled = true;
+        try {
+          if (authMode === "signup") {
+            const cred = await createUserWithEmailAndPassword(auth, email, password);
+            if (name) await updateProfile(cred.user, { displayName: name });
+            closeModal("modal-auth");
+            showToast("Account created & synced ✓");
+          } else {
+            await signInWithEmailAndPassword(auth, email, password);
+            closeModal("modal-auth");
+            showToast("Signed in ✓");
+          }
+        } catch (err) {
+          handleAuthError(err);
+        } finally {
+          subBtn.disabled = false;
+        }
       });
 
       // Confirm Modal
@@ -2087,12 +2116,12 @@
       });
     }
 
-    // Boot Application
+    // Boot App
     initTheme();
-    initDateSelectors();
+    state = loadLocalState();
     bindEvents();
-    lucide.createIcons();
-    initFirebaseAuth();
+    render();
+    initFirebase();
   </script>
 </body>
 </html>
