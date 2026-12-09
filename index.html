@@ -196,13 +196,13 @@
     <section class="hidden md:flex items-center justify-between gap-3">
       <div class="inline-flex p-1 rounded-2xl bg-slate-200/70 dark:bg-[#121826] border border-slate-200 dark:border-white/[0.08]">
         <button data-nav="home" class="nav-desktop-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm">
-          Home
+          Dashboard
+        </button>
+        <button data-nav="calendar" class="nav-desktop-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          Calendar
         </button>
         <button data-nav="reminders" class="nav-desktop-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
           Reminders
-        </button>
-        <button data-nav="overview" class="nav-desktop-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-          Annual Overview
         </button>
         <button data-nav="account" class="nav-desktop-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
           Account & Backup
@@ -257,8 +257,8 @@
             <p id="smart-due-subtitle" class="text-[11px] sm:text-xs opacity-85 truncate"></p>
           </div>
         </div>
-        <button id="btn-banner-reminders" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white/20 hover:bg-white/30 dark:bg-white/10 dark:hover:bg-white/20 shrink-0 transition-colors">
-          View
+        <button id="btn-banner-calendar" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white/20 hover:bg-white/30 dark:bg-white/10 dark:hover:bg-white/20 shrink-0 transition-colors">
+          Calendar
         </button>
       </div>
 
@@ -389,7 +389,71 @@
     </div>
 
     <!-- =========================================================
-         VIEW 2: REMINDERS HUB (1-TAP GOOGLE CALENDAR + .ICS)
+         VIEW 2: INBUILT INTERACTIVE DUE-DATE CALENDAR
+    ========================================================== -->
+    <div id="view-calendar" class="hidden space-y-4">
+      <!-- Calendar Card -->
+      <section class="bg-white dark:bg-[#121826] rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-white/[0.08] shadow-soft space-y-4">
+        <!-- Calendar Header: Month Switcher + Summary Chip -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center justify-between sm:justify-start gap-2">
+            <div class="flex items-center gap-1 bg-slate-100 dark:bg-[#0b0f19] p-1 rounded-2xl border border-slate-200/70 dark:border-white/[0.08]">
+              <button id="btn-cal-prev" title="Previous Month" class="w-8 h-8 rounded-xl hover:bg-white dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <span id="cal-month-title" class="px-2.5 text-sm sm:text-base font-extrabold text-slate-900 dark:text-white min-w-[130px] text-center">December 2026</span>
+              <button id="btn-cal-next" title="Next Month" class="w-8 h-8 rounded-xl hover:bg-white dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <button id="btn-cal-today" class="px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-cyan-300 text-xs font-bold transition-colors">
+              Today
+            </button>
+          </div>
+
+          <div id="cal-summary-chip" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] text-xs font-bold text-slate-700 dark:text-slate-200 tabular-nums self-start sm:self-auto">
+            0 due dates • ₹0 pending
+          </div>
+        </div>
+
+        <!-- Compact Color Legend -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Paid</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Partial</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Overdue</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>Upcoming Due</span>
+        </div>
+
+        <!-- Weekday Headers (Sun - Sat) -->
+        <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 pt-1">
+          <div>Sun</div>
+          <div>Mon</div>
+          <div>Tue</div>
+          <div>Wed</div>
+          <div>Thu</div>
+          <div>Fri</div>
+          <div>Sat</div>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
+      </section>
+
+      <!-- Selected Day Detail Panel -->
+      <section id="calendar-day-detail" class="space-y-3"></section>
+
+      <!-- Chronological Month Due Schedule -->
+      <section class="bg-white dark:bg-[#121826] rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-white/[0.08] shadow-soft space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Month Due Schedule</h3>
+          <span id="cal-schedule-count" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums">0 tutors</span>
+        </div>
+        <div id="calendar-month-schedule" class="space-y-2"></div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         VIEW 3: REMINDERS HUB (1-TAP GOOGLE CALENDAR + .ICS)
     ========================================================== -->
     <div id="view-reminders" class="hidden space-y-4">
       <!-- Reminder Time & Bulk Export Card -->
@@ -427,59 +491,6 @@
 
       <!-- Chronological Tutor Reminder List -->
       <section id="reminders-list" class="space-y-2.5"></section>
-    </div>
-
-    <!-- =========================================================
-         VIEW 3: ANNUAL 12-MONTH OVERVIEW
-    ========================================================== -->
-    <div id="view-overview" class="hidden space-y-4">
-      <section class="grid grid-cols-3 gap-2.5 sm:gap-3.5">
-        <div class="bg-white dark:bg-[#121826] rounded-3xl p-4 border border-slate-200/80 dark:border-white/[0.08] shadow-soft">
-          <p class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Yearly Paid</p>
-          <p id="annual-paid-total" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums mt-1">₹0</p>
-        </div>
-        <div class="bg-white dark:bg-[#121826] rounded-3xl p-4 border border-slate-200/80 dark:border-white/[0.08] shadow-soft">
-          <p class="text-[11px] font-semibold text-rose-600 dark:text-rose-400">Yearly Due</p>
-          <p id="annual-due-total" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums mt-1">₹0</p>
-        </div>
-        <div class="bg-white dark:bg-[#121826] rounded-3xl p-4 border border-slate-200/80 dark:border-white/[0.08] shadow-soft">
-          <p class="text-[11px] font-semibold text-indigo-600 dark:text-cyan-400">Paid Rate</p>
-          <p id="annual-rate" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums mt-1">0%</p>
-        </div>
-      </section>
-
-      <section class="bg-white dark:bg-[#121826] rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-white/[0.08] shadow-soft">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div class="flex items-center gap-2.5">
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Annual Matrix</h2>
-            <div class="inline-flex items-center bg-slate-100 dark:bg-white/[0.07] rounded-xl p-0.5">
-              <button id="btn-prev-year" class="p-1 rounded-lg hover:bg-white dark:hover:bg-white/10 text-slate-600 dark:text-slate-300">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-              </button>
-              <span id="yearly-badge-year" class="px-2 text-xs font-bold tabular-nums text-slate-800 dark:text-slate-100">2026</span>
-              <button id="btn-next-year" class="p-1 rounded-lg hover:bg-white dark:hover:bg-white/10 text-slate-600 dark:text-slate-300">
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Paid</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Partial</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Due</span>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
-          <table class="w-full text-left border-collapse min-w-[720px]">
-            <thead>
-              <tr id="yearly-table-head" class="border-b border-slate-200 dark:border-white/[0.08] text-xs text-slate-500 dark:text-slate-400"></tr>
-            </thead>
-            <tbody id="yearly-table-body" class="divide-y divide-slate-100 dark:divide-white/[0.06] text-sm"></tbody>
-            <tfoot id="yearly-table-foot" class="border-t-2 border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.03] text-[11px] font-bold tabular-nums"></tfoot>
-          </table>
-        </div>
-      </section>
     </div>
 
     <!-- =========================================================
@@ -540,15 +551,15 @@
     <div class="max-w-md mx-auto grid grid-cols-4 items-center">
       <button data-nav="home" class="nav-mobile-btn flex flex-col items-center gap-1 py-1 text-indigo-600 dark:text-cyan-400 transition-colors">
         <i data-lucide="home" class="w-5 h-5"></i>
-        <span class="text-[10px] font-bold">Home</span>
+        <span class="text-[10px] font-bold">Dashboard</span>
+      </button>
+      <button data-nav="calendar" class="nav-mobile-btn flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500 transition-colors">
+        <i data-lucide="calendar-days" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold">Calendar</span>
       </button>
       <button data-nav="reminders" class="nav-mobile-btn flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500 transition-colors">
         <i data-lucide="bell-ring" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold">Reminders</span>
-      </button>
-      <button data-nav="overview" class="nav-mobile-btn flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500 transition-colors">
-        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-        <span class="text-[10px] font-bold">Overview</span>
       </button>
       <button data-nav="account" class="nav-mobile-btn flex flex-col items-center gap-1 py-1 text-slate-400 dark:text-slate-500 transition-colors">
         <i data-lucide="user-circle" class="w-5 h-5"></i>
@@ -807,9 +818,10 @@
 
     let currentYear = now.getFullYear();
     let currentMonth = now.getMonth();
+    let selectedCalDay = now.getDate();
     let activeFilter = "all";
     let searchQuery = "";
-    let activeNav = "home"; // 'home' | 'reminders' | 'overview' | 'account'
+    let activeNav = "home"; // 'home' | 'calendar' | 'reminders' | 'account'
     let authMode = "signin";
     let confirmCallback = null;
 
@@ -1350,12 +1362,12 @@
         banner.className = "rounded-2xl p-3.5 sm:p-4 border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-200 flex items-center justify-between gap-3";
         iconWrap.className = "w-9 h-9 rounded-xl bg-rose-500/20 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0";
         bTitle.textContent = `${overdueCount} tuition ${overdueCount === 1 ? "fee is" : "fees are"} overdue`;
-        bSub.textContent = dueSoonCount > 0 ? `Plus ${dueSoonCount} more due within 3 days.` : "Tap View to set monthly calendar reminders.";
+        bSub.textContent = dueSoonCount > 0 ? `Plus ${dueSoonCount} more due within 3 days.` : "Tap Calendar to inspect all due dates.";
       } else if (dueSoonCount > 0) {
         banner.className = "rounded-2xl p-3.5 sm:p-4 border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-200 flex items-center justify-between gap-3";
         iconWrap.className = "w-9 h-9 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0";
         bTitle.textContent = `${dueSoonCount} tuition ${dueSoonCount === 1 ? "fee" : "fees"} due soon`;
-        bSub.textContent = "Due within the next 3 days. Set a 1-tap reminder so you never miss it.";
+        bSub.textContent = "Due within the next 3 days. Tap Calendar to view.";
       } else {
         banner.className = "hidden";
       }
@@ -1443,211 +1455,211 @@
             </div>
             <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 text-[11px] font-extrabold tabular-nums">
               Remaining: ${formatINR(remaining)}
-            </span>
-          </div>
-        ` : "";
+    function renderCalendarView() {
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const firstWeekday = new Date(currentYear, currentMonth, 1).getDay();
+      if (selectedCalDay > daysInMonth) selectedCalDay = daysInMonth;
 
-        const reminderBtnClass = t.reminderSet
-          ? "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25"
-          : "bg-slate-100 hover:bg-indigo-500/15 dark:bg-white/[0.06] dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/[0.08]";
+      document.getElementById("cal-month-title").textContent = `${MONTHS_FULL[currentMonth]} ${currentYear}`;
 
-        return `
-          <article class="bg-white dark:bg-[#121826] rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-white/[0.08] shadow-soft flex flex-col justify-between transition-all hover:border-indigo-500/40">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                    <span class="px-2.5 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-[11px] font-bold">${escapeHTML(t.subject)}</span>
-                    <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${dueBadgeStyle}">${escapeHTML(dueInfo.label)}</span>
-                  </div>
-                  <h3 class="text-base font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(t.name)}</h3>
-                  ${t.note ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeHTML(t.note)}</p>` : ""}
-                </div>
+      // Map tutors to their clamped due day in this month
+      const tutorsByDay = {};
+      let pendingAmount = 0;
+      const uniqueDueDays = new Set();
 
-                <div class="text-right shrink-0">
-                  <div class="text-lg font-extrabold text-slate-900 dark:text-white tabular-nums">${formatINR(fee)}</div>
-                  <div class="flex items-center justify-end gap-0.5 mt-1">
-                    <button data-action="edit-tutor" data-id="${t.id}" title="Edit Tutor" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-500 hover:bg-indigo-500/10 transition-colors">
-                      <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                    </button>
-                    <button data-action="delete-tutor" data-id="${t.id}" title="Delete Tutor" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors">
-                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    </button>
-                  </div>
-                </div>
-              </div>
-              ${partialInline}
-            </div>
+      state.tutors.forEach((t) => {
+        const clamped = clampDayToMonth(currentYear, currentMonth, t.dueDay || 5);
+        uniqueDueDays.add(clamped);
+        if (!tutorsByDay[clamped]) tutorsByDay[clamped] = [];
+        const rec = getRecord(currentYear, currentMonth, t.id);
+        const dueInfo = getDueInfo(t, rec);
+        tutorsByDay[clamped].push({ tutor: t, rec, dueInfo });
 
-            <!-- Controls: Inline Segmented Status + 1-Tap Reminder Button -->
-            <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-white/[0.06] space-y-2.5">
-              <div class="flex items-center gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-[#0b0f19] border border-slate-200/60 dark:border-white/[0.06]">
-                ${segBtn("unpaid", "Due")}
-                ${segBtn("partial", "Partial")}
-                ${segBtn("paid", "Paid ✓")}
-              </div>
-
-              <button data-action="set-reminder" data-id="${t.id}" class="w-full py-2.5 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] ${reminderBtnClass}">
-                <i data-lucide="${t.reminderSet ? "bell-ring" : "calendar-plus"}" class="w-3.5 h-3.5"></i>
-                <span>${t.reminderSet ? "Reminder ✓ (Tap to update)" : `Set Monthly Reminder (${formatOrdinal(t.dueDay || 5)})`}</span>
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      lucide.createIcons();
-    }
-
-    function renderRemindersHub() {
-      // Sync time presets UI
-      document.getElementById("input-custom-time").value = state.reminderTime || "09:00";
-      document.querySelectorAll(".time-preset-btn").forEach((btn) => {
-        const active = btn.dataset.presetTime === state.reminderTime;
-        btn.className = active
-          ? "time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white border border-indigo-500 shadow-sm transition-all"
-          : "time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 transition-all";
+        const fee = Number(t.fee || 0);
+        if (rec.status === "unpaid") pendingAmount += fee;
+        else if (rec.status === "partial") pendingAmount += Math.max(0, fee - Number(rec.paidAmount || 0));
       });
 
-      const list = document.getElementById("reminders-list");
-      if (state.tutors.length === 0) {
-        list.innerHTML = `
-          <div class="bg-white dark:bg-[#121826] rounded-3xl p-8 text-center border border-dashed border-slate-300 dark:border-white/15">
-            <p class="text-sm font-bold text-slate-700 dark:text-slate-300">No tutors yet</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Add tutors on the Home tab to schedule monthly Google Calendar reminders.</p>
-          </div>
-        `;
-        return;
+      document.getElementById("cal-summary-chip").textContent =
+        `${uniqueDueDays.size} due ${uniqueDueDays.size === 1 ? "date" : "dates"} • ${formatINR(pendingAmount)} pending`;
+
+      // Render Calendar Grid
+      const grid = document.getElementById("calendar-grid");
+      const today = new Date();
+      const isCurrentMonth = currentYear === today.getFullYear() && currentMonth === today.getMonth();
+      let cellsHtml = "";
+
+      for (let i = 0; i < firstWeekday; i++) {
+        cellsHtml += `<div class="h-14 sm:h-16 rounded-2xl"></div>`;
       }
 
-      const sorted = [...state.tutors].sort((a, b) => (Number(a.dueDay) || 5) - (Number(b.dueDay) || 5));
+      for (let d = 1; d <= daysInMonth; d++) {
+        const items = tutorsByDay[d] || [];
+        const isToday = isCurrentMonth && d === today.getDate();
+        const isSelected = d === selectedCalDay;
 
-      list.innerHTML = sorted.map((t) => {
-        const dueDay = Number(t.dueDay) || 5;
-        return `
-          <div class="bg-white dark:bg-[#121826] rounded-2xl p-4 border border-slate-200/80 dark:border-white/[0.08] shadow-soft flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-cyan-300 flex flex-col items-center justify-center shrink-0">
-                <span class="text-[10px] font-bold uppercase leading-none">Day</span>
-                <span class="text-sm font-extrabold tabular-nums leading-tight">${dueDay}</span>
+        let dotsHtml = "";
+        if (items.length > 0) {
+          const dots = items.slice(0, 4).map(({ rec, dueInfo }) => {
+            let dotColor = "bg-cyan-400";
+            if (rec.status === "paid") dotColor = "bg-emerald-500";
+            else if (dueInfo.isOverdue) dotColor = "bg-rose-500";
+            else if (rec.status === "partial") dotColor = "bg-amber-500";
+            return `<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${dotColor}"></span>`;
+          }).join("");
+          const extra = items.length > 4 ? `<span class="text-[9px] font-extrabold text-slate-400">+</span>` : "";
+          dotsHtml = `<div class="flex items-center justify-center gap-0.5 mt-1">${dots}${extra}</div>`;
+        }
+
+        const baseCls = isSelected
+          ? "bg-indigo-600 text-white shadow-glow border-indigo-500"
+          : isToday
+          ? "bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border-cyan-400/70 ring-1 ring-cyan-400/50"
+          : items.length > 0
+          ? "bg-slate-50 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-900 dark:text-white border-slate-200/70 dark:border-white/[0.08]"
+          : "hover:bg-slate-100/70 dark:hover:bg-white/[0.04] text-slate-600 dark:text-slate-400 border-transparent";
+
+        cellsHtml += `
+          <button data-cal-day="${d}" class="h-14 sm:h-16 rounded-2xl border flex flex-col items-center justify-center p-1 transition-all active:scale-95 ${baseCls}">
+            <span class="text-xs sm:text-sm font-extrabold tabular-nums leading-none">${d}</span>
+            ${dotsHtml}
+          </button>
+        `;
+      }
+      grid.innerHTML = cellsHtml;
+
+      // Render Selected Day Detail Panel
+      const selDateObj = new Date(currentYear, currentMonth, selectedCalDay);
+      const weekdayName = selDateObj.toLocaleDateString("en-IN", { weekday: "short" });
+      const dateTitle = `${weekdayName}, ${selectedCalDay} ${MONTHS_SHORT[currentMonth]}`;
+      const dayItems = tutorsByDay[selectedCalDay] || [];
+      const detailEl = document.getElementById("calendar-day-detail");
+
+      if (dayItems.length === 0) {
+        detailEl.innerHTML = `
+          <div class="bg-white dark:bg-[#121826] rounded-3xl p-5 border border-dashed border-slate-300 dark:border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Due on ${dateTitle}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">No tuition fees are scheduled for this date.</p>
+            </div>
+            <button data-action="add-tutor-day" data-day="${selectedCalDay}" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-xs font-bold shadow-glow active:scale-95 transition-all shrink-0">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add Tutor Due on ${formatOrdinal(selectedCalDay)}</span>
+            </button>
+          </div>
+        `;
+      } else {
+        const cardsHtml = dayItems.map(({ tutor: t, rec, dueInfo }) => {
+          const fee = Number(t.fee || 0);
+          const paidAmt = Number(rec.paidAmount || 0);
+          const remaining = Math.max(0, fee - paidAmt);
+
+          const statusPill =
+            rec.status === "paid"
+              ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 text-[10px] font-bold">Paid ✓</span>`
+              : dueInfo.isOverdue
+              ? `<span class="px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-300 text-[10px] font-bold">${escapeHTML(dueInfo.label)}</span>`
+              : rec.status === "partial"
+              ? `<span class="px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold">Partial</span>`
+              : `<span class="px-2 py-0.5 rounded-lg bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-[10px] font-bold">${escapeHTML(dueInfo.label)}</span>`;
+
+          const segBtn = (val, label) => {
+            const active = rec.status === val;
+            let cls = "text-slate-500 dark:text-slate-400";
+            if (active && val === "unpaid") cls = "bg-rose-600 text-white shadow-sm";
+            if (active && val === "partial") cls = "bg-amber-500 text-white shadow-sm";
+            if (active && val === "paid") cls = "bg-emerald-600 text-white shadow-sm";
+            return `<button data-action="set-status" data-status="${val}" data-id="${t.id}" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all ${cls}">${label}</button>`;
+          };
+
+          const partialRow = rec.status === "partial" ? `
+            <div class="mt-2.5 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold text-amber-700 dark:text-amber-300">Paid ₹</span>
+                <input type="number" min="0" max="${fee}" value="${paidAmt}" data-action="partial-input" data-id="${t.id}" class="w-20 px-2 py-1 rounded-lg bg-white dark:bg-[#0b0f19] border border-amber-500/40 text-xs font-extrabold tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
               </div>
-              <div class="min-w-0">
-                <h4 class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(t.name)}</h4>
-                <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
-                  ${escapeHTML(t.subject)} • <span class="font-bold tabular-nums">${formatINR(t.fee)}</span> • Repeats ${formatOrdinal(dueDay)} monthly
-                </p>
+              <span class="text-[11px] font-extrabold text-amber-700 dark:text-amber-200 tabular-nums">Due: ${formatINR(remaining)}</span>
+            </div>
+          ` : "";
+
+          return `
+            <div class="bg-white dark:bg-[#121826] rounded-2xl p-4 border border-slate-200/80 dark:border-white/[0.08] shadow-soft">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-[10px] font-bold">${escapeHTML(t.subject)}</span>
+                    ${statusPill}
+                  </div>
+                  <h4 class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(t.name)}</h4>
+                </div>
+                <div class="text-base font-extrabold text-slate-900 dark:text-white tabular-nums shrink-0">${formatINR(fee)}</div>
+              </div>
+              ${partialRow}
+              <div class="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <div class="flex-1 flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#0b0f19] border border-slate-200/60 dark:border-white/[0.06]">
+                  ${segBtn("unpaid", "Due")}
+                  ${segBtn("partial", "Partial")}
+                  ${segBtn("paid", "Paid ✓")}
+                </div>
+                <button data-action="set-reminder" data-id="${t.id}" class="px-3 py-2 rounded-xl text-[11px] font-bold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-cyan-300 flex items-center justify-center gap-1.5 transition-all shrink-0">
+                  <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                  <span>${t.reminderSet ? "Reminder ✓" : "Remind"}</span>
+                </button>
               </div>
             </div>
+          `;
+        }).join("");
 
-            <button data-action="set-reminder" data-id="${t.id}" class="px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shrink-0 transition-all active:scale-95 ${
-              t.reminderSet
-                ? "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30"
-                : "bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm"
-            }">
-              <i data-lucide="${t.reminderSet ? "check" : "calendar-plus"}" class="w-3.5 h-3.5"></i>
-              <span>${t.reminderSet ? "Reminder ✓" : "Set"}</span>
-            </button>
+        detailEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2 px-1">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Due on ${dateTitle}</h3>
+            <button data-action="add-tutor-day" data-day="${selectedCalDay}" class="text-xs font-bold text-indigo-600 dark:text-cyan-400 hover:underline">+ Add for this day</button>
           </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${cardsHtml}</div>
         `;
-      }).join("");
-
-      lucide.createIcons();
-    }
-
-    function renderYearlyMatrix() {
-      document.getElementById("yearly-badge-year").textContent = currentYear;
-      const thead = document.getElementById("yearly-table-head");
-      const tbody = document.getElementById("yearly-table-body");
-      const tfoot = document.getElementById("yearly-table-foot");
-
-      thead.innerHTML = `
-        <th class="py-2.5 pr-3 font-bold sticky left-0 bg-white dark:bg-[#121826] z-10">Tutor</th>
-        ${MONTHS_SHORT.map((m, idx) => `
-          <th class="py-2.5 px-1.5 text-center font-bold">
-            <button data-jump-month="${idx}" class="px-2 py-1 rounded-lg hover:bg-indigo-500/15 hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors ${idx === currentMonth ? "bg-indigo-500/15 text-indigo-600 dark:text-cyan-300" : ""}">
-              ${m}
-            </button>
-          </th>
-        `).join("")}
-      `;
-
-      if (state.tutors.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="13" class="py-10 text-center text-xs text-slate-500 dark:text-slate-400">Add tutors on Home to see your 12-month overview.</td></tr>`;
-        tfoot.innerHTML = "";
-        document.getElementById("annual-paid-total").textContent = "₹0";
-        document.getElementById("annual-due-total").textContent = "₹0";
-        document.getElementById("annual-rate").textContent = "0%";
-        return;
       }
 
-      const monthlyPaid = Array(12).fill(0);
-      const monthlyTotal = Array(12).fill(0);
-      let yearPaid = 0;
-      let yearTotal = 0;
+      // Render Chronological Month Due Schedule
+      const scheduleEl = document.getElementById("calendar-month-schedule");
+      document.getElementById("cal-schedule-count").textContent = `${state.tutors.length} ${state.tutors.length === 1 ? "tutor" : "tutors"}`;
 
-      tbody.innerHTML = state.tutors.map((t) => {
-        const fee = Number(t.fee || 0);
-        let cells = "";
-        for (let m = 0; m < 12; m++) {
-          const rec = getRecord(currentYear, m, t.id);
-          let dot = "bg-rose-500/90";
-          let sym = "";
-          monthlyTotal[m] += fee;
-          yearTotal += fee;
+      if (state.tutors.length === 0) {
+        scheduleEl.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400 py-3 text-center">Add tutors to populate your monthly due schedule.</p>`;
+      } else {
+        const sorted = [...state.tutors].sort((a, b) => clampDayToMonth(currentYear, currentMonth, a.dueDay || 5) - clampDayToMonth(currentYear, currentMonth, b.dueDay || 5));
+        scheduleEl.innerHTML = sorted.map((t) => {
+          const day = clampDayToMonth(currentYear, currentMonth, t.dueDay || 5);
+          const rec = getRecord(currentYear, currentMonth, t.id);
+          const dueInfo = getDueInfo(t, rec);
+          const dotColor = rec.status === "paid" ? "bg-emerald-500" : dueInfo.isOverdue ? "bg-rose-500" : rec.status === "partial" ? "bg-amber-500" : "bg-cyan-400";
 
-          if (rec.status === "paid") {
-            dot = "bg-emerald-500";
-            sym = "✓";
-            monthlyPaid[m] += fee;
-            yearPaid += fee;
-          } else if (rec.status === "partial") {
-            const pAmt = Math.min(Number(rec.paidAmount || 0), fee);
-            dot = "bg-amber-500";
-            sym = "½";
-            monthlyPaid[m] += pAmt;
-            yearPaid += pAmt;
-          }
-
-          const ring = m === currentMonth ? "ring-2 ring-cyan-400 ring-offset-2 dark:ring-offset-[#121826]" : "";
-          cells += `
-            <td class="py-3 px-1.5 text-center">
-              <button data-jump-month="${m}" class="w-7 h-7 mx-auto rounded-full ${dot} ${ring} text-white text-[10px] font-extrabold flex items-center justify-center hover:scale-110 transition-transform">
-                ${sym}
-              </button>
-            </td>
+          return `
+            <button data-cal-day="${day}" class="w-full p-3 rounded-2xl bg-slate-50/80 hover:bg-slate-100 dark:bg-white/[0.03] dark:hover:bg-white/[0.07] border border-slate-200/60 dark:border-white/[0.06] flex items-center justify-between gap-3 text-left transition-all">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-cyan-300 flex flex-col items-center justify-center shrink-0">
+                  <span class="text-[9px] font-bold uppercase leading-none">${MONTHS_SHORT[currentMonth]}</span>
+                  <span class="text-sm font-extrabold tabular-nums leading-tight">${day}</span>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(t.name)}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHTML(t.subject)} • ${escapeHTML(dueInfo.label)}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white tabular-nums">${formatINR(t.fee)}</span>
+                <span class="w-2.5 h-2.5 rounded-full ${dotColor}"></span>
+              </div>
+            </button>
           `;
-        }
-        return `
-          <tr class="hover:bg-slate-50 dark:hover:bg-white/[0.03]">
-            <td class="py-3 pr-3 sticky left-0 bg-white dark:bg-[#121826] z-10">
-              <div class="font-bold text-slate-900 dark:text-white truncate max-w-[140px]">${escapeHTML(t.name)}</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">${escapeHTML(t.subject)} • ${formatINR(fee)}</div>
-            </td>
-            ${cells}
-          </tr>
-        `;
-      }).join("");
+        }).join("");
+      }
 
-      document.getElementById("annual-paid-total").textContent = formatINR(yearPaid);
-      document.getElementById("annual-due-total").textContent = formatINR(Math.max(0, yearTotal - yearPaid));
-      document.getElementById("annual-rate").textContent = `${yearTotal > 0 ? Math.round((yearPaid / yearTotal) * 100) : 0}%`;
-
-      tfoot.innerHTML = `
-        <tr>
-          <td class="py-3 pr-3 sticky left-0 bg-slate-50 dark:bg-[#121826] z-10 text-slate-700 dark:text-slate-200">Paid / Total</td>
-          ${monthlyPaid.map((p, m) => `
-            <td class="py-3 px-1 text-center">
-              <div class="text-emerald-500">${formatINR(p)}</div>
-              <div class="text-[10px] text-slate-400">${formatINR(monthlyTotal[m])}</div>
-            </td>
-          `).join("")}
-        </tr>
-      `;
+      lucide.createIcons();
     }
 
     function switchNav(target) {
       activeNav = target;
-      ["home", "reminders", "overview", "account"].forEach((v) => {
+      ["home", "calendar", "reminders", "account"].forEach((v) => {
         document.getElementById(`view-${v}`).classList.toggle("hidden", v !== target);
       });
 
@@ -1673,10 +1685,10 @@
       if (activeNav === "home") {
         renderSummary();
         renderTutorList();
+      } else if (activeNav === "calendar") {
+        renderCalendarView();
       } else if (activeNav === "reminders") {
         renderRemindersHub();
-      } else if (activeNav === "overview") {
-        renderYearlyMatrix();
       }
     }
 
@@ -1695,13 +1707,13 @@
       el.classList.remove("flex");
     }
 
-    function openTutorModal(tutor = null) {
+    function openTutorModal(tutor = null, defaultDueDay = 5) {
       document.getElementById("modal-tutor-title").textContent = tutor ? "Edit Tutor" : "Add New Tutor";
       document.getElementById("input-tutor-id").value = tutor ? tutor.id : "";
       document.getElementById("input-name").value = tutor ? tutor.name : "";
       document.getElementById("input-subject").value = tutor ? tutor.subject : "";
       document.getElementById("input-fee").value = tutor ? tutor.fee : "";
-      document.getElementById("input-due-day").value = tutor ? (tutor.dueDay || 5) : 5;
+      document.getElementById("input-due-day").value = tutor ? (tutor.dueDay || 5) : defaultDueDay;
       document.getElementById("input-note").value = tutor ? (tutor.note || "") : "";
       openModal("modal-tutor");
       setTimeout(() => document.getElementById("input-name").focus(), 100);
@@ -1756,7 +1768,7 @@
       document.querySelectorAll("[data-nav]").forEach((btn) => {
         btn.addEventListener("click", () => switchNav(btn.dataset.nav));
       });
-      document.getElementById("btn-banner-reminders").addEventListener("click", () => switchNav("reminders"));
+      document.getElementById("btn-banner-calendar").addEventListener("click", () => switchNav("calendar"));
 
       // Auth Modal
       document.getElementById("close-modal-auth").addEventListener("click", () => closeModal("modal-auth"));
@@ -1853,34 +1865,34 @@
       document.getElementById("btn-today-pill").addEventListener("click", () => {
         currentYear = now.getFullYear();
         currentMonth = now.getMonth();
+        selectedCalDay = now.getDate();
         render();
       });
-      document.getElementById("btn-prev-year").addEventListener("click", () => { currentYear--; render(); });
-      document.getElementById("btn-next-year").addEventListener("click", () => { currentYear++; render(); });
 
-      // Add/Edit Tutor
-      document.getElementById("btn-add-tutor-desktop").addEventListener("click", () => openTutorModal());
-      document.getElementById("btn-add-tutor-mobile").addEventListener("click", () => openTutorModal());
-      document.getElementById("btn-empty-add").addEventListener("click", () => openTutorModal());
-      document.getElementById("close-modal-tutor").addEventListener("click", () => closeModal("modal-tutor"));
-      document.getElementById("cancel-modal-tutor").addEventListener("click", () => closeModal("modal-tutor"));
-
-      document.getElementById("btn-load-samples").addEventListener("click", () => {
-        const mKey = getMonthKey(currentYear, currentMonth);
-        state.tutors = [
-          { id: "t1", name: "S. Sen Sir", subject: "Physics", fee: 1200, dueDay: 5, note: "sen.physics@upi", reminderSet: false },
-          { id: "t2", name: "A. Roy Sir", subject: "Chemistry", fee: 1000, dueDay: 8, note: "Tue & Thu 5 PM", reminderSet: false },
-          { id: "t3", name: "D. Das Sir", subject: "Mathematics", fee: 1200, dueDay: 12, note: "Morning batch", reminderSet: false }
-        ];
-        state.records[mKey] = {
-          t1: { status: "paid", paidAmount: 1200, paidDate: getTodayISO() },
-          t2: { status: "partial", paidAmount: 500, paidDate: getTodayISO() },
-          t3: { status: "unpaid", paidAmount: 0, paidDate: "" }
-        };
-        persistState();
+      // Inbuilt Calendar Navigation & Day Selection
+      document.getElementById("btn-cal-prev").addEventListener("click", () => {
+        if (currentMonth === 0) { currentMonth = 11; currentYear--; } else { currentMonth--; }
         render();
-        showToast("Sample tutors loaded");
       });
+      document.getElementById("btn-cal-next").addEventListener("click", () => {
+        if (currentMonth === 11) { currentMonth = 0; currentYear++; } else { currentMonth++; }
+        render();
+      });
+      document.getElementById("btn-cal-today").addEventListener("click", () => {
+        currentYear = now.getFullYear();
+        currentMonth = now.getMonth();
+        selectedCalDay = now.getDate();
+        render();
+      });
+
+      function handleCalDayClick(e) {
+        const dayBtn = e.target.closest("[data-cal-day]");
+        if (!dayBtn) return;
+        selectedCalDay = Number(dayBtn.dataset.calDay);
+        renderCalendarView();
+      }
+      document.getElementById("calendar-grid").addEventListener("click", handleCalDayClick);
+      document.getElementById("calendar-month-schedule").addEventListener("click", handleCalDayClick);
 
       document.getElementById("form-tutor").addEventListener("submit", (e) => {
         e.preventDefault();
@@ -1925,16 +1937,17 @@
         renderTutorList();
       });
 
-      document.getElementById("search-input").addEventListener("input", (e) => {
-        searchQuery = e.target.value;
-        renderTutorList();
-      });
-
-      // Delegated Actions on Tutor Cards & Reminders List
+      // Delegated Actions on Tutor Cards, Calendar Day Panel & Reminders List
       function handleCardAction(e) {
         const btn = e.target.closest("[data-action]");
         if (!btn) return;
         const action = btn.dataset.action;
+
+        if (action === "add-tutor-day") {
+          openTutorModal(null, Number(btn.dataset.day) || 5);
+          return;
+        }
+
         const id = btn.dataset.id;
         const tutor = state.tutors.find((t) => t.id === id);
         if (!tutor) return;
@@ -1977,9 +1990,10 @@
 
       document.getElementById("tutor-list").addEventListener("click", handleCardAction);
       document.getElementById("reminders-list").addEventListener("click", handleCardAction);
+      document.getElementById("calendar-day-detail").addEventListener("click", handleCardAction);
 
-      // Inline Partial Payment Input
-      document.getElementById("tutor-list").addEventListener("change", (e) => {
+      // Inline Partial Payment Input (Home & Calendar Day Panel)
+      function handlePartialChange(e) {
         const input = e.target.closest('[data-action="partial-input"]');
         if (!input) return;
         const id = input.dataset.id;
@@ -1996,10 +2010,9 @@
           showToast(`Saved partial (${formatINR(val)})`);
         }
         render();
-      });
-
-      // Reminders Time Presets & Custom Time & .ICS Export
-      document.querySelectorAll(".time-preset-btn").forEach((btn) => {
+      }
+      document.getElementById("tutor-list").addEventListener("change", handlePartialChange);
+      document.getElementById("calendar-day-detail").addEventListener("change", handlePartialChange);
         btn.addEventListener("click", () => {
           state.reminderTime = btn.dataset.presetTime;
           persistState();
