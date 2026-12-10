@@ -2284,4 +2284,202 @@
     initFirebase();
   </script>
 </body>
+  <!-- PAID FEEDBACK ANIMATION (NEO-FINTECH) -->
+<style>
+  #paid-feedback-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 28px;
+    border-radius: 24px;
+    background: rgba(11, 15, 29, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 36px rgba(16, 185, 129, 0.28);
+    animation: pfPopIn 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+  #paid-feedback-overlay.pf-exit {
+    animation: pfFadeOut 0.32s ease-in forwards;
+  }
+  .pf-badge-wrap {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pf-ripple {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 2px solid #10b981;
+    animation: pfRipple 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .pf-circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    animation: pfStroke 0.48s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+  }
+  .pf-check {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: pfStroke 0.32s cubic-bezier(0.65, 0, 0.45, 1) 0.28s forwards;
+  }
+  .pf-title {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #f8fafc;
+  }
+  .pf-sub {
+    font-family: 'JetBrains Mono', system-ui, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: #34d399;
+    margin-top: -6px;
+  }
+  .pf-spark {
+    position: fixed;
+    z-index: 9998;
+    pointer-events: none;
+    border-radius: 9999px;
+    animation: pfSpark 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes pfPopIn {
+    0% { opacity: 0; transform: translate(-50%, -42%) scale(0.78); }
+    70% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  @keyframes pfFadeOut {
+    to { opacity: 0; transform: translate(-50%, -56%) scale(0.92); }
+  }
+  @keyframes pfRipple {
+    0% { transform: scale(0.75); opacity: 0.9; }
+    100% { transform: scale(1.85); opacity: 0; }
+  }
+  @keyframes pfStroke {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes pfSpark {
+    0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.15) rotate(var(--rot)); }
+  }
+</style>
+
+<script>
+  (() => {
+    let lastPaidTrigger = 0;
+    let paidAudioCtx = null;
+
+    function playPaidChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!paidAudioCtx) paidAudioCtx = new AudioCtx();
+        if (paidAudioCtx.state === 'suspended') paidAudioCtx.resume();
+
+        const now = paidAudioCtx.currentTime;
+        [587.33, 880].forEach((freq, i) => {
+          const osc = paidAudioCtx.createOscillator();
+          const gain = paidAudioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.085);
+          gain.gain.setValueAtTime(0.001, now + i * 0.085);
+          gain.gain.linearRampToValueAtTime(0.07, now + i * 0.085 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.085 + 0.28);
+          osc.connect(gain);
+          gain.connect(paidAudioCtx.destination);
+          osc.start(now + i * 0.085);
+          osc.stop(now + i * 0.085 + 0.3);
+        });
+      } catch (_) {}
+    }
+
+    function spawnPaidSparks(x, y) {
+      const colors = ['#10b981', '#34d399', '#06b6d4', '#8b5cf6', '#ffffff'];
+      for (let i = 0; i < 16; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'pf-spark';
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.35;
+        const dist = 42 + Math.random() * 68;
+        const size = 4 + Math.random() * 5;
+        spark.style.width = size + 'px';
+        spark.style.height = (i % 3 === 0 ? size * 1.6 : size) + 'px';
+        spark.style.left = x + 'px';
+        spark.style.top = y + 'px';
+        spark.style.background = colors[i % colors.length];
+        spark.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+        spark.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty('--ty', `${Math.sin(angle) * dist - 18}px`);
+        spark.style.setProperty('--rot', `${Math.round(Math.random() * 240 - 120)}deg`);
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 750);
+      }
+    }
+
+    function showPaidOverlay(subText) {
+      const existing = document.getElementById('paid-feedback-overlay');
+      if (existing) existing.remove();
+
+      const overlay = document.createElement('div');
+      overlay.id = 'paid-feedback-overlay';
+      overlay.innerHTML = `
+        <div class="pf-badge-wrap">
+          <span class="pf-ripple"></span>
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="pfGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="26" fill="rgba(16, 185, 129, 0.14)"/>
+            <circle class="pf-circle" cx="32" cy="32" r="26" stroke="url(#pfGrad)" stroke-width="3.5" stroke-linecap="round"/>
+            <path class="pf-check" d="M20 33 L28.5 41.5 L45 24" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="pf-title">Payment Settled</div>
+        <div class="pf-sub">${subText}</div>
+      `;
+      document.body.appendChild(overlay);
+
+      setTimeout(() => overlay.classList.add('pf-exit'), 1250);
+      setTimeout(() => overlay.remove(), 1600);
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+
+      const txt = (btn.textContent || '').replace(/\s+/g, ' ').trim();
+      if (/\d/.test(txt)) return; // Skip filter pills like "Paid 0"
+      if (!/^(mark\s+)?paid(\s*[✓✔])?$/i.test(txt)) return;
+
+      const now = Date.now();
+      if (now - lastPaidTrigger < 600) return;
+      lastPaidTrigger = now;
+
+      const card = btn.closest('article, li, [class*="rounded-2xl"], [class*="rounded-3xl"]');
+      const amtMatch = card && card.textContent.length < 450 ? card.textContent.match(/₹\s?[\d,]+/) : null;
+      const subText = amtMatch ? `${amtMatch[0]} • Marked Paid` : 'Synced to tracker';
+
+      const rect = btn.getBoundingClientRect();
+      if (navigator.vibrate) navigator.vibrate([18, 40, 28]);
+      playPaidChime();
+      spawnPaidSparks(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      showPaidOverlay(subText);
+    }, true);
+  })();
+</script>
+  
 </html>
