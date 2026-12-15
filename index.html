@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#070913" id="meta-theme-color" />
+  <meta name="theme-color" content="#09090B" id="meta-theme-color" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Tuition Tracker" />
-  <title>Tuition Fee Tracker — Neo-Fintech Cloud Edition</title>
+  <title>Tuition Fee Tracker — Dark Luxury Edition</title>
 
   <!-- App Logo Favicon, Home Screen Icon & PWA Manifest -->
   <link rel="icon" type="image/png" href="logo.png" />
@@ -31,10 +31,17 @@
             sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
-          boxShadow: {
-            'glow': '0 10px 30px -6px rgba(99, 102, 241, 0.45)',
-            'glow-cyan': '0 10px 30px -6px rgba(34, 211, 238, 0.35)',
-            'glass-dark': '0 10px 32px -6px rgba(0, 0, 0, 0.5)',
+          colors: {
+            lux: {
+              bg: '#09090B',
+              card: '#121216',
+              elevated: '#18181E',
+              border: '#272730',
+              gold: '#E2C799',
+              goldDeep: '#D4AF37',
+              text: '#F5F5F7',
+              muted: '#8E8E98',
+            }
           }
         }
       }
@@ -44,11 +51,13 @@
   <style>
     :root { color-scheme: dark; }
     html.light { color-scheme: light; }
+
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
+
     .font-money {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-variant-numeric: tabular-nums;
@@ -58,156 +67,207 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Frosted Glass Surface */
-    .glass-card {
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 8px 28px -6px rgba(15, 23, 42, 0.07);
+    /* =========================================================
+       CRED-STYLE DARK LUXURY & IVORY LIGHT SURFACES (ZERO-LAG)
+    ========================================================== */
+    .lux-card {
+      background-color: #FFFFFF;
+      border: 1px solid #D6D3CD;
+      box-shadow: 0 3px 0 #E5E2DC;
     }
-    .dark .glass-card {
-      background: rgba(15, 21, 38, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 10px 32px -6px rgba(0, 0, 0, 0.5);
-    }
-    .glass-hover {
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
-    }
-    .glass-hover:hover {
-      transform: translateY(-2px);
-      border-color: rgba(99, 102, 241, 0.38);
+    .dark .lux-card {
+      background-color: #121216;
+      border: 1px solid #272730;
+      box-shadow: 0 3px 0 #050507;
     }
 
-    /* Ambient Aurora Orbs */
-    .aurora-orb {
-      position: fixed;
-      border-radius: 9999px;
-      filter: blur(95px);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.26;
-      transition: opacity 0.3s ease;
+    .lux-elevated {
+      background-color: #F4F3EF;
+      border: 1px solid #DDDAD3;
     }
-    html.light .aurora-orb { opacity: 0.13; }
-
-    /* Animated SVG Progress Ring */
-    .progress-ring-circle {
-      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      transform: rotate(-90deg);
-      transform-origin: 50% 50%;
+    .dark .lux-elevated {
+      background-color: #18181E;
+      border: 1px solid #272730;
     }
 
-    /* Slide-Up Bottom Sheet / Scale Modal */
-    @keyframes sheetUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Engraved Metallic Black-Card Hero Banner */
+    .metal-hero-card {
+      background: linear-gradient(135deg, #1E1E24 0%, #121216 45%, #1A1815 100%);
+      border: 1px solid rgba(226, 199, 153, 0.28);
+      box-shadow: 0 6px 0 #050507, inset 0 1px 0 rgba(226, 199, 153, 0.16);
     }
-    @keyframes modalScale {
-      from { opacity: 0; transform: scale(0.95) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .modal-panel { animation: sheetUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    @media (min-width: 640px) {
-      .modal-panel { animation: modalScale 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    html.light .metal-hero-card {
+      background: linear-gradient(135deg, #1C1B1A 0%, #111114 55%, #1E1B16 100%);
+      border: 1px solid #2A2825;
+      box-shadow: 0 6px 0 #C8C4BC, inset 0 1px 0 rgba(226, 199, 153, 0.2);
     }
 
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    /* Tactile NeoPop Physical-Key Buttons */
+    .neopop-emerald {
+      background-color: #10B981;
+      color: #04130D;
+      border: 1px solid #34D399;
+      box-shadow: 0 4px 0 #059669;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
     }
-    .animate-toast { animation: toastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
-    /* Glowing Calendar Status Dots */
-    .dot-emerald { background: #10B981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.75); }
-    .dot-amber { background: #F59E0B; box-shadow: 0 0 8px rgba(245, 158, 11, 0.75); }
-    .dot-rose { background: #F43F5E; box-shadow: 0 0 8px rgba(244, 63, 94, 0.8); }
-    .dot-cyan { background: #22D3EE; box-shadow: 0 0 8px rgba(34, 211, 238, 0.75); }
-    .dot-slate { background: #64748B; }
-
-    /* Animated Header SVG Logo */
-    .anim-cap {
-      transform-origin: 50px 32px;
-      animation: capEntrance 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-    }
-    .logo-animated-wrapper:hover .anim-cap,
-    .logo-animated-wrapper:active .anim-cap {
-      animation: capTilt 0.6s ease-in-out infinite alternate;
-    }
-    .anim-tassel {
-      transform-origin: 27px 35px;
-      animation: tasselSway 3.5s ease-in-out infinite;
-    }
-    .logo-animated-wrapper:hover .anim-tassel,
-    .logo-animated-wrapper:active .anim-tassel {
-      animation: tasselSwayFast 0.8s ease-in-out infinite alternate;
-    }
-    .anim-ring {
-      transform-origin: 50px 65px;
-      animation: ringBreathe 4s ease-in-out infinite;
-    }
-    .logo-animated-wrapper:hover .anim-ring,
-    .logo-animated-wrapper:active .anim-ring {
-      transform: scale(1.03);
-      filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.6));
-    }
-    .anim-orbit {
-      transform-origin: 50px 65px;
-      animation: orbitSpin 22s linear infinite;
-    }
-    .anim-arrow {
-      transform-origin: 32px 75px;
-      animation: arrowPulse 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
-    .logo-animated-wrapper:hover .anim-arrow,
-    .logo-animated-wrapper:active .anim-arrow {
-      animation: arrowSurge 0.7s cubic-bezier(0.25, 1, 0.5, 1) infinite alternate;
-    }
-    .anim-rupee {
-      transform-origin: 50px 63px;
-      animation: rupeeFloat 4s ease-in-out infinite;
+    .neopop-emerald:hover { background-color: #14C88B; }
+    .neopop-emerald:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #059669;
     }
 
-    @keyframes capEntrance {
-      0% { transform: scale(0) rotate(-15deg); opacity: 0; }
-      70% { transform: scale(1.1) rotate(3deg); }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    .neopop-gold {
+      background-color: #E2C799;
+      color: #09090B;
+      border: 1px solid #F3E0BC;
+      box-shadow: 0 4px 0 #9E7F47;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
     }
-    @keyframes capTilt {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(-3.5deg) translateY(-1px); }
+    .neopop-gold:hover { background-color: #EBD4AC; }
+    .neopop-gold:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #9E7F47;
     }
-    @keyframes tasselSway {
+
+    .neopop-dark {
+      background-color: #18181E;
+      color: #F5F5F7;
+      border: 1px solid #32323D;
+      box-shadow: 0 3px 0 #050507;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .neopop-dark:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #050507;
+    }
+    html.light .neopop-dark {
+      background-color: #FFFFFF;
+      color: #18181B;
+      border: 1px solid #CFCBC2;
+      box-shadow: 0 3px 0 #D6D3CD;
+    }
+    html.light .neopop-dark:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #D6D3CD;
+    }
+
+    .neopop-rose {
+      background-color: #F43F5E;
+      color: #FFFFFF;
+      border: 1px solid #FB7185;
+      box-shadow: 0 4px 0 #BE123C;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .neopop-rose:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #BE123C;
+    }
+
+    /* Bank-Receipt Card Styling */
+    .receipt-card {
+      background-color: #FFFFFF;
+      border: 1px solid #D6D3CD;
+      box-shadow: 0 4px 0 #E0DDD6;
+      position: relative;
+      overflow: hidden;
+    }
+    .dark .receipt-card {
+      background-color: #121216;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 4px 0 #050507;
+    }
+    .receipt-top-bar {
+      height: 3px;
+      background: linear-gradient(90deg, #10B981 0%, #E2C799 55%, #10B981 100%);
+    }
+    .receipt-perforation {
+      border-top: 1.5px dashed #D6D3CD;
+    }
+    .dark .receipt-perforation {
+      border-top: 1.5px dashed #2A2A35;
+    }
+
+    /* Strict Paint Containment for Silky Mobile Scrolling */
+    #tutor-list article,
+    #records-list article {
+      contain: layout style paint;
+    }
+
+    /* Status Dots */
+    .dot-emerald { background-color: #10B981; }
+    .dot-amber { background-color: #F59E0B; }
+    .dot-rose { background-color: #F43F5E; }
+    .dot-sky { background-color: #38BDF8; }
+    .dot-muted { background-color: #6B6B76; }
+
+    /* GPU-Only Animated Inline SVG Logo (Zero Filter Repaints) */
+    .cred-tassel {
+      transform-origin: 26px 34px;
+      animation: credTasselSway 3.4s ease-in-out infinite;
+    }
+    .cred-ring {
+      transform-origin: 50px 64px;
+      animation: credRingBreathe 4s ease-in-out infinite;
+    }
+    .cred-orbit {
+      transform-origin: 50px 64px;
+      animation: credOrbitSpin 18s linear infinite;
+    }
+    .cred-arrow {
+      transform-origin: 32px 74px;
+      animation: credArrowPulse 2.8s ease-in-out infinite;
+    }
+    .cred-cap { transform-origin: 50px 30px; }
+    .cred-logo-wrap:hover .cred-cap,
+    .cred-logo-wrap:active .cred-cap {
+      animation: credCapTilt 0.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes credTasselSway {
       0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-8deg); }
-      75% { transform: rotate(6deg); }
+      30% { transform: rotate(-9deg); }
+      70% { transform: rotate(7deg); }
     }
-    @keyframes tasselSwayFast {
-      0% { transform: rotate(-6deg); }
-      100% { transform: rotate(12deg); }
+    @keyframes credRingBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.88; }
+      50% { transform: scale(1.03); opacity: 1; }
     }
-    @keyframes ringBreathe {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(99, 102, 241, 0.2)); }
-      50% { transform: scale(1.02); filter: drop-shadow(0 0 5px rgba(6, 182, 212, 0.45)); }
-    }
-    @keyframes orbitSpin {
+    @keyframes credOrbitSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    @keyframes arrowPulse {
+    @keyframes credArrowPulse {
       0%, 100% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(1.5px, -1.5px) scale(1.04); }
     }
-    @keyframes arrowSurge {
-      0% { transform: translate(0, 0); }
-      100% { transform: translate(3px, -3px) scale(1.08); filter: drop-shadow(0 0 4px #00F2FE); }
-    }
-    @keyframes rupeeFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-1px); }
+    @keyframes credCapTilt {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-4deg) translateY(-1px); }
     }
 
-    /* Neo-Fintech Paid Feedback Animation */
+    /* Modals & Toasts (Transform + Opacity Only) */
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-panel { animation: sheetUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @media (min-width: 640px) {
+      .modal-panel { animation: modalPop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-toast { animation: toastIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* =========================================================
+       PAID FEEDBACK ANIMATION OVERLAY (OBSIDIAN + EMERALD/GOLD)
+    ========================================================== */
     #paid-feedback-overlay {
       position: fixed;
       top: 50%;
@@ -219,22 +279,20 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      padding: 20px 28px;
-      border-radius: 24px;
-      background: rgba(11, 15, 29, 0.9);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 36px rgba(16, 185, 129, 0.28);
-      animation: pfPopIn 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      padding: 24px 32px;
+      border-radius: 20px;
+      background: #121216;
+      border: 1.5px solid #E2C799;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82), 0 6px 0 #050507;
+      animation: pfPopIn 0.34s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     }
     #paid-feedback-overlay.pf-exit {
-      animation: pfFadeOut 0.32s ease-in forwards;
+      animation: pfFadeOut 0.28s ease-in forwards;
     }
     .pf-badge-wrap {
       position: relative;
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -243,190 +301,113 @@
       position: absolute;
       inset: 0;
       border-radius: 9999px;
-      border: 2px solid #10b981;
-      animation: pfRipple 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      border: 2px solid #10B981;
+      animation: pfRipple 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .pf-circle {
       stroke-dasharray: 166;
       stroke-dashoffset: 166;
-      animation: pfStroke 0.48s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+      animation: pfStroke 0.44s cubic-bezier(0.65, 0, 0.45, 1) forwards;
     }
     .pf-check {
       stroke-dasharray: 48;
       stroke-dashoffset: 48;
-      animation: pfStroke 0.32s cubic-bezier(0.65, 0, 0.45, 1) 0.28s forwards;
-    }
-    .pf-title {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      color: #f8fafc;
-    }
-    .pf-sub {
-      font-family: 'JetBrains Mono', system-ui, monospace;
-      font-size: 12px;
-      font-weight: 600;
-      color: #34d399;
-      margin-top: -6px;
-      text-align: center;
+      animation: pfStroke 0.28s cubic-bezier(0.65, 0, 0.45, 1) 0.24s forwards;
     }
     .pf-spark {
       position: fixed;
       z-index: 9998;
       pointer-events: none;
       border-radius: 9999px;
-      animation: pfSpark 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: pfSpark 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes pfPopIn {
-      0% { opacity: 0; transform: translate(-50%, -42%) scale(0.78); }
+      0% { opacity: 0; transform: translate(-50%, -44%) scale(0.82); }
       70% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
       100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     }
     @keyframes pfFadeOut {
-      to { opacity: 0; transform: translate(-50%, -56%) scale(0.92); }
+      to { opacity: 0; transform: translate(-50%, -55%) scale(0.92); }
     }
     @keyframes pfRipple {
-      0% { transform: scale(0.75); opacity: 0.9; }
-      100% { transform: scale(1.85); opacity: 0; }
+      0% { transform: scale(0.75); opacity: 0.95; }
+      100% { transform: scale(1.9); opacity: 0; }
     }
-    @keyframes pfStroke {
-      to { stroke-dashoffset: 0; }
-    }
+    @keyframes pfStroke { to { stroke-dashoffset: 0; } }
     @keyframes pfSpark {
       0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
       100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.15) rotate(var(--rot)); }
     }
   </style>
 </head>
-  <!-- MOBILE PERFORMANCE BOOST -->
-<style>
-  /* 1. Replace heavy 95px GPU blur orbs with lightweight radial gradients */
-  .aurora-orb {
-    filter: none !important;
-    opacity: 0.9 !important;
-    width: 340px !important;
-    height: 340px !important;
-  }
-  .aurora-orb.bg-indigo-600 { background: radial-gradient(circle, rgba(79, 70, 229, 0.24) 0%, transparent 70%) !important; }
-  .aurora-orb.bg-cyan-500 { background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, transparent 70%) !important; }
-  .aurora-orb.bg-violet-600 { background: radial-gradient(circle, rgba(124, 58, 237, 0.22) 0%, transparent 70%) !important; }
-
-  /* 2. Remove stacked 20px backdrop-filter blur from scrolling cards */
-  .glass-card {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    background: rgba(255, 255, 255, 0.96) !important;
-    box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.08) !important;
-  }
-  .dark .glass-card {
-    background: rgba(15, 21, 38, 0.94) !important;
-    box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.45) !important;
-  }
-  header.sticky {
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-  }
-
-  /* 3. Stop continuous drop-shadow repaints in the animated header logo */
-  header .logo-animated-wrapper .blur-md { display: none !important; }
-  header .anim-ring {
-    filter: none !important;
-    animation: smoothRingBreathe 4s ease-in-out infinite !important;
-  }
-  @keyframes smoothRingBreathe {
-    0%, 100% { transform: scale(1); opacity: 0.9; }
-    50% { transform: scale(1.03); opacity: 1; }
-  }
-
-  /* 4. Isolate card painting for smoother scrolling */
-  #tutor-list article {
-    contain: layout style paint;
-  }
-</style>
-
-<body class="bg-slate-50 text-slate-900 dark:bg-[#070913] dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500/30 selection:text-cyan-300 relative">
-
-  <!-- Ambient Aurora Background Glows -->
-  <div class="aurora-orb w-80 h-80 bg-indigo-600 -top-24 -left-24"></div>
-  <div class="aurora-orb w-72 h-72 bg-cyan-500 top-1/3 -right-24"></div>
-  <div class="aurora-orb w-80 h-80 bg-violet-600 -bottom-24 left-1/4"></div>
+<body class="bg-[#F4F3EF] text-zinc-950 dark:bg-[#09090B] dark:text-[#F5F5F7] min-h-screen transition-colors duration-150 selection:bg-emerald-500/25 selection:text-emerald-400">
 
   <!-- =========================================================
-       STICKY FROSTED GLASS TOP HEADER
+       STICKY LUXURY TOP HEADER (MAX-W-5XL CENTERED)
   ========================================================== -->
-  <header class="sticky top-0 z-30 bg-white/80 dark:bg-[#070913]/80 backdrop-blur-2xl border-b border-slate-200/80 dark:border-white/[0.08]">
+  <header class="sticky top-0 z-30 bg-[#F4F3EF] dark:bg-[#09090B] border-b border-[#DDDAD3] dark:border-[#272730]">
     <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <!-- Brand Logo + Live Sync Status Pill -->
+      <!-- Animated SVG Logo + Title + Live Sync Pill -->
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 p-[1.5px] shadow-glow shrink-0">
-          <div class="w-full h-full rounded-[14px] bg-[#070913] flex items-center justify-center overflow-hidden">
-            <!-- Animated SVG Logo (Unique Gradient IDs: logoCapGrad, logoRingGrad) -->
-            <div class="logo-animated-wrapper group relative flex items-center justify-center w-10 h-10 cursor-pointer">
-              <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-violet-600/30 to-cyan-500/30 blur-md opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500 animate-pulse"></div>
-              <svg class="relative w-9 h-9 select-none overflow-visible" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="logoCapGrad" x1="20" y1="20" x2="80" y2="45" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#8B5CF6"/>
-                    <stop offset="50%" stop-color="#3B82F6"/>
-                    <stop offset="100%" stop-color="#06B6D4"/>
-                  </linearGradient>
-                  <linearGradient id="logoRingGrad" x1="20" y1="50" x2="80" y2="85" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#7C3AED"/>
-                    <stop offset="60%" stop-color="#2563EB"/>
-                    <stop offset="100%" stop-color="#00F2FE"/>
-                  </linearGradient>
-                </defs>
-                <!-- Outer Ring & Orbit -->
-                <g class="anim-ring">
-                  <circle cx="50" cy="65" r="21" stroke="url(#logoRingGrad)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="115 15" fill="none" opacity="0.95"/>
-                  <circle class="anim-orbit" cx="50" cy="65" r="21" stroke="#00F2FE" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 12" fill="none" opacity="0.65"/>
-                </g>
-                <!-- Indian Rupee (₹) Symbol -->
-                <g class="anim-rupee">
-                  <path d="M43 53 H56 M43 57.5 H54 M44 53 C49 53, 55 55, 55 59.5 C55 64, 49 66, 45 66 M43 66 L55 76" stroke="url(#logoRingGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                </g>
-                <!-- Upward Growth Arrow -->
-                <g class="anim-arrow">
-                  <path d="M32 75 L45 65 L60 70 L76 50" stroke="url(#logoCapGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M68 50 H76 V58" stroke="url(#logoCapGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </g>
-                <!-- Graduation Mortarboard Cap -->
-                <g class="anim-cap">
-                  <path d="M35 34 C35 38, 65 38, 65 34 L62 41 C62 44, 38 44, 38 41 Z" fill="url(#logoCapGrad)" opacity="0.9"/>
-                  <path d="M35 34 C35 38, 65 38, 65 34" stroke="#00F2FE" stroke-width="1.5" opacity="0.6"/>
-                  <polygon points="50,18 78,31 50,44 22,31" fill="url(#logoCapGrad)" stroke="#00F2FE" stroke-width="1.5" stroke-linejoin="round"/>
-                  <g class="anim-tassel">
-                    <path d="M27 33 L26 36 L27 46" stroke="#8B5CF6" stroke-width="1.5" stroke-linecap="round"/>
-                    <path d="M25.5 45 C25.5 45, 24 51, 27 51 C30 51, 28.5 45, 28.5 45 Z" fill="#00F2FE"/>
-                  </g>
-                </g>
-              </svg>
-            </div>
-          </div>
+        <div class="cred-logo-wrap w-10 h-10 rounded-xl bg-[#121216] border border-[#E2C799]/40 flex items-center justify-center shrink-0 cursor-pointer shadow-[0_2px_0_#000]">
+          <svg class="w-8 h-8 select-none overflow-visible" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="credCapGrad" x1="18" y1="18" x2="82" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E2C799"/>
+                <stop offset="55%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#10B981"/>
+              </linearGradient>
+              <linearGradient id="credRingGrad" x1="20" y1="45" x2="80" y2="88" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#10B981"/>
+                <stop offset="60%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#E2C799"/>
+              </linearGradient>
+            </defs>
+            <!-- Outer Ring + Slow Orbit -->
+            <g class="cred-ring">
+              <circle cx="50" cy="64" r="21" stroke="url(#credRingGrad)" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="114 18" fill="none"/>
+              <circle class="cred-orbit" cx="50" cy="64" r="21" stroke="#E2C799" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 12" fill="none" opacity="0.65"/>
+            </g>
+            <!-- Rupee Symbol -->
+            <path d="M43 52 H56 M43 57 H54 M44 52 C49 52, 55 54, 55 59 C55 63.5, 49 65.5, 45 65.5 M43.5 65.5 L55 75.5" stroke="#F5F5F7" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Upward Growth Arrow -->
+            <g class="cred-arrow">
+              <path d="M32 74 L44 65 L59 69 L75 50" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M67 50 H75 V58" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- Graduation Cap + Swaying Tassel -->
+            <g class="cred-cap">
+              <path d="M36 34 C36 38, 64 38, 64 34 L61 40 C61 43, 39 43, 39 40 Z" fill="url(#credCapGrad)" opacity="0.9"/>
+              <polygon points="50,16 78,30 50,43 22,30" fill="url(#credCapGrad)" stroke="#F5F5F7" stroke-width="1.2" stroke-linejoin="round"/>
+              <g class="cred-tassel">
+                <path d="M26 32 L25 44" stroke="#E2C799" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="25" cy="46.5" r="2.5" fill="#10B981"/>
+              </g>
+            </g>
+          </svg>
         </div>
 
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white leading-none truncate">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-zinc-950 dark:text-[#F5F5F7] leading-none truncate">
             Tuition Fee Tracker
           </h1>
-          <button id="btn-sync-pill" type="button" class="mt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors">
-            <span id="sync-dot" class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            <span id="sync-text">Restoring session...</span>
+          <button id="btn-sync-pill" type="button" class="mt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500 dark:text-[#8E8E98] hover:text-emerald-500 transition-colors">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+            <span id="sync-text" class="truncate">Restoring session...</span>
           </button>
         </div>
       </div>
 
       <!-- Right Controls: Theme Toggle + Account Pill -->
       <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-theme" type="button" title="Toggle Light / Dark Mode" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-200 flex items-center justify-center transition-all active:scale-95">
-          <svg id="icon-sun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <button id="btn-theme" type="button" title="Toggle Light / Dark Luxury Theme" class="neopop-dark w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center">
+          <svg id="icon-sun" class="w-4 h-4 text-[#E2C799]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="icon-moon" class="w-4 h-4 hidden text-zinc-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
 
-        <button id="btn-header-account" type="button" class="flex items-center gap-2 px-3 sm:px-3.5 h-9 sm:h-10 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-glow transition-all active:scale-95">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-          <span id="header-account-text" class="max-w-[96px] truncate">Restoring...</span>
+        <button id="btn-header-account" type="button" class="neopop-gold h-9 sm:h-10 px-3 sm:px-3.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span id="header-account-text" class="max-w-[92px] truncate">Restoring...</span>
         </button>
       </div>
     </div>
@@ -435,169 +416,160 @@
   <!-- =========================================================
        MAIN WORKSPACE CONTAINER
   ========================================================== -->
-  <main class="relative z-10 max-w-5xl mx-auto px-4 pt-5 pb-32 md:pb-24 space-y-5">
+  <main class="max-w-5xl mx-auto px-4 pt-5 pb-32 space-y-5">
 
     <!-- =========================================================
-         VIEW 1: HOME (BENTO HERO DASHBOARD & TUTORS)
+         TAB 1: HOME (ENGRAVED METAL-CARD HERO & TUTOR LEDGER)
     ========================================================== -->
     <section id="view-home" class="space-y-4">
 
-      <!-- Month Switcher & + Add Tutor CTA -->
+      <!-- Month Switcher + Desktop Add Tutor CTA -->
       <div class="flex items-center justify-between gap-2.5 flex-wrap">
-        <div class="flex items-center justify-between gap-1 glass-card p-1.5 rounded-2xl w-full sm:w-auto">
-          <button id="btn-prev-month" type="button" title="Previous Month" class="w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <div class="lux-card p-1.5 rounded-2xl flex items-center justify-between gap-1 w-full sm:w-auto">
+          <button id="btn-prev-month" type="button" title="Previous Month" class="w-9 h-9 rounded-xl hover:bg-zinc-100 dark:hover:bg-[#18181E] text-zinc-600 dark:text-[#F5F5F7] flex items-center justify-center active:scale-95 transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           </button>
 
-          <div class="flex items-center gap-2 px-2">
-            <span id="home-month-label" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">December 2026</span>
-            <button id="btn-jump-today" type="button" class="hidden px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 text-[11px] font-bold hover:bg-cyan-500/25 transition-colors">
+          <div class="flex items-center gap-2 px-3">
+            <span id="home-month-label" class="text-sm sm:text-base font-extrabold tracking-tight text-zinc-950 dark:text-[#F5F5F7]">December 2026</span>
+            <button id="btn-jump-today" type="button" class="hidden px-2.5 py-0.5 rounded-md bg-[#E2C799]/20 text-[#9E7F47] dark:text-[#E2C799] text-[10px] font-mono font-bold uppercase tracking-wider hover:bg-[#E2C799]/30 transition-colors">
               Today
             </button>
           </div>
 
-          <button id="btn-next-month" type="button" title="Next Month" class="w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          <button id="btn-next-month" type="button" title="Next Month" class="w-9 h-9 rounded-xl hover:bg-zinc-100 dark:hover:bg-[#18181E] text-zinc-600 dark:text-[#F5F5F7] flex items-center justify-center active:scale-95 transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
           </button>
         </div>
 
-        <button id="btn-add-tutor-top" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 h-12 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 hover:opacity-95 text-white font-bold text-sm shadow-glow transition-all active:scale-95">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>
+        <button id="btn-add-tutor-top" type="button" class="hidden sm:inline-flex neopop-emerald items-center gap-1.5 px-4 h-11 rounded-xl font-extrabold text-xs uppercase tracking-wider">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>
           <span>Add Tutor</span>
         </button>
       </div>
 
-      <!-- Smart Overdue / Due-Soon Alert Banner -->
+      <!-- Smart Overdue / Due-Soon Alert Strip -->
       <div id="smart-due-banner" class="hidden rounded-2xl p-3.5 sm:p-4 border flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <div id="smart-due-icon-wrap" class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
           </div>
           <div class="min-w-0">
             <p id="smart-due-title" class="text-xs sm:text-sm font-extrabold truncate"></p>
-            <p id="smart-due-sub" class="text-[11px] sm:text-xs opacity-85 truncate"></p>
+            <p id="smart-due-sub" class="text-[11px] opacity-85 truncate"></p>
           </div>
         </div>
-        <button id="btn-banner-review" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/25 hover:bg-white/35 dark:bg-white/10 dark:hover:bg-white/20 shrink-0 transition-colors">
+        <button id="btn-banner-review" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-black/15 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/15 shrink-0 transition-colors">
           Review
         </button>
       </div>
 
-      <!-- Bento Dashboard -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-        <!-- Hero Progress Ring Card -->
-        <div class="lg:col-span-6 glass-card rounded-3xl p-5 flex items-center justify-between gap-4 relative overflow-hidden">
-          <div class="absolute -right-12 -top-12 w-44 h-44 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="space-y-1.5 min-w-0 z-10">
-            <span id="hero-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-cyan-300 text-[11px] font-bold">
-              Monthly Progress
-            </span>
-            <div class="flex items-baseline gap-1.5 flex-wrap pt-1">
-              <span id="stat-paid-hero" class="font-money text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">₹0</span>
-              <span id="stat-total-hero" class="font-money text-sm font-semibold text-slate-400 dark:text-slate-500">/ ₹0</span>
-            </div>
-            <p id="stat-paid-sub" class="text-xs font-medium text-slate-500 dark:text-slate-400">
-              0 of 0 tutors settled
-            </p>
-          </div>
-
-          <!-- Animated SVG Circular Progress Ring (Unique Gradient ID: heroRingGrad) -->
-          <div class="relative w-24 h-24 shrink-0 z-10">
-            <svg class="w-full h-full drop-shadow-[0_0_12px_rgba(99,102,241,0.45)]" viewBox="0 0 96 96">
-              <defs>
-                <linearGradient id="heroRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#818CF8" />
-                  <stop offset="50%" stop-color="#6366F1" />
-                  <stop offset="100%" stop-color="#22D3EE" />
-                </linearGradient>
-              </defs>
-              <circle cx="48" cy="48" r="38" fill="none" stroke-width="8" class="stroke-slate-200/80 dark:stroke-white/[0.08]" />
-              <circle id="progress-ring-circle" cx="48" cy="48" r="38" fill="none" stroke="url(#heroRingGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="238.761" stroke-dashoffset="238.761" class="progress-ring-circle" />
-            </svg>
-            <div class="absolute inset-0 flex items-center justify-center">
-              <span id="stat-percent" class="font-money text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">0%</span>
-            </div>
-          </div>
+      <!-- CRED Engraved Metallic Black-Card Monthly Hero Banner -->
+      <div class="metal-hero-card rounded-2xl p-5 sm:p-6 text-[#F5F5F7] relative overflow-hidden">
+        <!-- Embossed Metallic Corner Detail -->
+        <div class="absolute top-3.5 right-4 flex items-center gap-1.5 opacity-60 pointer-events-none">
+          <span class="w-6 h-4 rounded-sm border border-[#E2C799]/50 bg-[#E2C799]/10 inline-block"></span>
+          <span class="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#E2C799]">LEDGER</span>
         </div>
 
-        <!-- 3 Glass Stat Tiles -->
-        <div class="lg:col-span-6 grid grid-cols-3 gap-2.5 sm:gap-3.5">
-          <div class="glass-card rounded-3xl p-3.5 sm:p-4 flex flex-col justify-between">
-            <div class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 flex items-center justify-center mb-3">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        <div class="space-y-5">
+          <!-- Top Row: Month Label + Rupee Counter + Percentage Badge -->
+          <div class="flex flex-wrap items-end justify-between gap-4 pr-20 sm:pr-24">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span id="hero-month-pill" class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#E2C799]">MONTHLY LEDGER • DEC 2026</span>
+              </div>
+              <div class="flex items-baseline gap-2 flex-wrap">
+                <span id="stat-paid-hero" class="font-money text-3xl sm:text-4xl font-extrabold text-white">₹0</span>
+                <span id="stat-total-hero" class="font-money text-sm sm:text-base font-semibold text-[#8E8E98]">/ ₹0</span>
+              </div>
+              <p id="stat-paid-sub" class="text-xs font-semibold text-[#8E8E98]">0 of 0 tutors settled</p>
             </div>
-            <div>
-              <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Total Fees</p>
-              <p id="stat-total" class="font-money text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white mt-0.5 truncate">₹0</p>
+
+            <div class="flex items-center gap-2">
+              <span id="stat-percent" class="font-money px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-sm font-extrabold">0%</span>
             </div>
           </div>
 
-          <div class="glass-card rounded-3xl p-3.5 sm:p-4 flex flex-col justify-between border-emerald-500/20">
-            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          <!-- Precision Metallic Progress Bar -->
+          <div class="space-y-2">
+            <div class="h-2.5 w-full rounded-full bg-[#09090B] border border-white/10 overflow-hidden flex">
+              <div id="bar-paid" class="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+              <div id="bar-partial" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%"></div>
             </div>
-            <div>
-              <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">Paid</p>
-              <p id="stat-paid" class="font-money text-sm sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5 truncate">₹0</p>
+            <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#8E8E98]">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Cleared</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Partial</span>
+              </div>
+              <button id="btn-hero-records" type="button" class="font-bold text-[#E2C799] hover:underline">
+                Receipts Ledger →
+              </button>
             </div>
           </div>
 
-          <div class="glass-card rounded-3xl p-3.5 sm:p-4 flex flex-col justify-between border-rose-500/20">
-            <div class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-3">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <!-- 3 Crisp Inlaid Stat Blocks -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+            <div class="rounded-xl bg-[#09090B]/70 border border-white/[0.08] p-3">
+              <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#8E8E98]">Total Fees</p>
+              <p id="stat-total" class="font-money text-sm sm:text-lg font-extrabold text-white mt-1 truncate">₹0</p>
             </div>
-            <div>
-              <p class="text-[11px] font-semibold text-rose-700 dark:text-rose-400">Remaining</p>
-              <p id="stat-due" class="font-money text-sm sm:text-lg font-extrabold text-rose-700 dark:text-rose-300 mt-0.5 truncate">₹0</p>
+            <div class="rounded-xl bg-[#09090B]/70 border border-emerald-500/25 p-3">
+              <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-400">Cleared</p>
+              <p id="stat-paid" class="font-money text-sm sm:text-lg font-extrabold text-emerald-400 mt-1 truncate">₹0</p>
+            </div>
+            <div class="rounded-xl bg-[#09090B]/70 border border-rose-500/25 p-3">
+              <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-rose-400">Remaining</p>
+              <p id="stat-due" class="font-money text-sm sm:text-lg font-extrabold text-rose-400 mt-1 truncate">₹0</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Filter Pills & Search Bar -->
+      <!-- Filter Pills & Search Input -->
       <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         <div id="filter-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-          <button data-filter="all" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-glow">
-            <span>All</span><span id="badge-all" class="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 tabular-nums">0</span>
+          <button data-filter="all" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-colors bg-[#E2C799] text-[#09090B] border border-[#E2C799]">
+            <span>All</span><span id="badge-all" class="font-money px-1.5 py-0.5 rounded-md text-[10px] bg-black/15">0</span>
           </button>
-          <button data-filter="due" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all glass-card text-slate-600 dark:text-slate-300">
-            <span>Due</span><span id="badge-due" class="px-1.5 py-0.5 rounded-full text-[10px] bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 tabular-nums">0</span>
+          <button data-filter="due" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors lux-card text-zinc-600 dark:text-[#8E8E98]">
+            <span>Due</span><span id="badge-due" class="font-money px-1.5 py-0.5 rounded-md text-[10px] bg-sky-500/15 text-sky-600 dark:text-sky-400">0</span>
           </button>
-          <button data-filter="partial" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all glass-card text-slate-600 dark:text-slate-300">
-            <span>Partial</span><span id="badge-partial" class="px-1.5 py-0.5 rounded-full text-[10px] bg-amber-500/15 text-amber-700 dark:text-amber-300 tabular-nums">0</span>
+          <button data-filter="partial" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors lux-card text-zinc-600 dark:text-[#8E8E98]">
+            <span>Partial</span><span id="badge-partial" class="font-money px-1.5 py-0.5 rounded-md text-[10px] bg-amber-500/15 text-amber-600 dark:text-amber-400">0</span>
           </button>
-          <button data-filter="paid" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all glass-card text-slate-600 dark:text-slate-300">
-            <span>Paid</span><span id="badge-paid" class="px-1.5 py-0.5 rounded-full text-[10px] bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">0</span>
+          <button data-filter="paid" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors lux-card text-zinc-600 dark:text-[#8E8E98]">
+            <span>Paid</span><span id="badge-paid" class="font-money px-1.5 py-0.5 rounded-md text-[10px] bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">0</span>
           </button>
-          <button data-filter="overdue" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all glass-card text-slate-600 dark:text-slate-300">
-            <span>Overdue</span><span id="badge-overdue" class="px-1.5 py-0.5 rounded-full text-[10px] bg-rose-500/15 text-rose-600 dark:text-rose-400 tabular-nums">0</span>
+          <button data-filter="overdue" type="button" class="filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors lux-card text-zinc-600 dark:text-[#8E8E98]">
+            <span>Overdue</span><span id="badge-overdue" class="font-money px-1.5 py-0.5 rounded-md text-[10px] bg-rose-500/15 text-rose-600 dark:text-rose-400">0</span>
           </button>
         </div>
 
         <div class="relative w-full md:w-64 shrink-0">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="search-input" type="text" placeholder="Search tutor or subject..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl glass-card text-xs sm:text-sm font-medium placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/70 transition-all" />
+          <svg class="w-4 h-4 text-zinc-400 dark:text-[#8E8E98] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search-input" type="text" placeholder="Search tutor or subject..." class="w-full h-11 pl-10 pr-4 rounded-xl lux-card text-xs sm:text-sm font-medium placeholder:text-zinc-400 dark:placeholder:text-[#8E8E98] focus:outline-none focus:border-[#E2C799] transition-colors" />
         </div>
       </div>
 
-      <!-- Tutor Cards Grid -->
-      <div id="tutor-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      <!-- Tutor Cards Grid (2-col on tablet/desktop, 1-col on phone) -->
+      <div id="tutor-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
       <!-- Empty State -->
-      <div id="empty-state" class="hidden glass-card rounded-3xl p-8 sm:p-12 text-center border-dashed">
-        <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-500/15 text-indigo-500 dark:text-cyan-400 flex items-center justify-center mb-4">
-          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      <div id="empty-state" class="hidden lux-card rounded-2xl p-8 sm:p-12 text-center border-dashed">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-[#E2C799]/15 border border-[#E2C799]/30 text-[#9E7F47] dark:text-[#E2C799] flex items-center justify-center mb-4">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
         </div>
-        <h3 id="empty-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">No tutors added yet</h3>
-        <p id="empty-desc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 max-w-sm mx-auto">
-          Add your tuition teachers to track monthly fees, partial payments, and set 1-tap monthly calendar reminders.
+        <h3 id="empty-title" class="text-base sm:text-lg font-extrabold text-zinc-950 dark:text-[#F5F5F7]">No tutors added yet</h3>
+        <p id="empty-desc" class="text-xs sm:text-sm text-zinc-500 dark:text-[#8E8E98] mt-1.5 max-w-sm mx-auto">
+          Add your tuition teachers to track monthly fees, lock settled bank-style receipts, and schedule calendar alerts.
         </p>
-        <div id="empty-actions" class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-          <button id="btn-empty-add" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-xs sm:text-sm font-bold shadow-glow active:scale-95 transition-all">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>
+        <div id="empty-actions" class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button id="btn-empty-add" type="button" class="neopop-emerald inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>
             Add First Tutor
           </button>
-          <button id="btn-load-samples" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-200/70 hover:bg-slate-200 dark:bg-white/[0.08] dark:hover:bg-white/[0.14] text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition-all">
+          <button id="btn-load-samples" type="button" class="neopop-dark inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
             Load Sample Tutors
           </button>
         </div>
@@ -605,144 +577,177 @@
     </section>
 
     <!-- =========================================================
-         VIEW 2: INBUILT INTERACTIVE DUE-DATE CALENDAR
+         TAB 2: INTERACTIVE DUE-DATE CALENDAR
     ========================================================== -->
     <section id="view-calendar" class="hidden space-y-4">
-      <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+      <div class="lux-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center justify-between sm:justify-start gap-2">
-            <div class="flex items-center gap-1 bg-slate-100 dark:bg-white/[0.05] p-1 rounded-2xl border border-slate-200/70 dark:border-white/[0.08]">
-              <button id="btn-cal-prev" type="button" class="w-8 h-8 rounded-xl hover:bg-white dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <div class="flex items-center gap-1 lux-elevated p-1 rounded-xl">
+              <button id="btn-cal-prev" type="button" class="w-8 h-8 rounded-lg hover:bg-white dark:hover:bg-[#121216] text-zinc-700 dark:text-[#F5F5F7] flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
               </button>
-              <span id="cal-month-title" class="px-2.5 text-sm sm:text-base font-extrabold text-slate-900 dark:text-white min-w-[132px] text-center">December 2026</span>
-              <button id="btn-cal-next" type="button" class="w-8 h-8 rounded-xl hover:bg-white dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              <span id="cal-month-title" class="px-2.5 text-sm sm:text-base font-extrabold text-zinc-950 dark:text-[#F5F5F7] min-w-[136px] text-center">December 2026</span>
+              <button id="btn-cal-next" type="button" class="w-8 h-8 rounded-lg hover:bg-white dark:hover:bg-[#121216] text-zinc-700 dark:text-[#F5F5F7] flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
               </button>
             </div>
-            <button id="btn-cal-today" type="button" class="px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-600 dark:text-cyan-300 text-xs font-bold transition-colors">
+            <button id="btn-cal-today" type="button" class="px-3 py-2 rounded-xl bg-[#E2C799]/20 text-[#9E7F47] dark:text-[#E2C799] text-xs font-mono font-bold uppercase tracking-wider hover:bg-[#E2C799]/30 transition-colors">
               Today
             </button>
           </div>
 
-          <div id="cal-summary-chip" class="font-money inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] text-xs font-bold text-slate-700 dark:text-slate-200 self-start sm:self-auto">
+          <div id="cal-summary-chip" class="font-money inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg lux-elevated text-xs font-bold text-zinc-700 dark:text-[#E2C799] self-start sm:self-auto">
             0 due dates • ₹0 pending
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full dot-emerald"></span>Paid</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full dot-amber"></span>Partial</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full dot-rose"></span>Overdue</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full dot-cyan"></span>Upcoming Due</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full dot-slate"></span>Not Started</span>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-semibold text-zinc-500 dark:text-[#8E8E98]">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full dot-emerald"></span>Paid (Locked)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full dot-amber"></span>Partial</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full dot-rose"></span>Overdue</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full dot-sky"></span>Upcoming</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full dot-muted"></span>Not Started</span>
         </div>
 
-        <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 pt-1">
+        <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-400 dark:text-[#8E8E98] pt-1">
           <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
         </div>
 
         <div id="calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
       </div>
 
-      <!-- Selected Date Interactive Detail Card -->
+      <!-- Selected Date Detail -->
       <div id="calendar-day-detail" class="space-y-3"></div>
 
       <!-- Chronological Monthly Due Schedule -->
-      <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+      <div class="lux-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h3 id="cal-schedule-heading" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Monthly Due Schedule</h3>
-          <span id="cal-schedule-count" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums">0 tutors</span>
+          <h3 id="cal-schedule-heading" class="text-sm sm:text-base font-extrabold text-zinc-950 dark:text-[#F5F5F7]">Monthly Due Schedule</h3>
+          <span id="cal-schedule-count" class="font-money text-[11px] font-bold text-zinc-500 dark:text-[#8E8E98]">0 tutors</span>
         </div>
         <div id="calendar-month-schedule" class="space-y-2"></div>
       </div>
     </section>
 
     <!-- =========================================================
-         VIEW 3: REMINDERS HUB
+         TAB 3: RECORDS (CLEARED FEE RECEIPT LEDGER)
     ========================================================== -->
-    <section id="view-reminders" class="hidden space-y-4">
-      <div class="glass-card rounded-3xl p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 text-[11px] font-bold">
-              1-Tap Monthly Calendar Alerts
-            </span>
-            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">Monthly Fee Reminders</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Schedule repeating monthly Google Calendar alerts or import all tutors at once via .ics.
-            </p>
-          </div>
-          <button id="btn-download-ics" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-glow transition-all active:scale-95 shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-            <span>Download All Reminders (.ics)</span>
-          </button>
+    <section id="view-records" class="hidden space-y-4">
+      <!-- Luxury Summary Banner -->
+      <div class="metal-hero-card rounded-2xl p-5 sm:p-6 text-[#F5F5F7] space-y-4">
+        <div>
+          <span class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#E2C799]">PERMANENT RECEIPT ARCHIVE</span>
+          <h2 class="text-xl font-extrabold text-white mt-1">Cleared Fee Records</h2>
+          <p class="text-xs text-[#8E8E98] mt-0.5">Every settled and locked tuition payment with verified receipt ID and timestamp.</p>
         </div>
 
-        <!-- Default Reminder Time Selector -->
-        <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Default Reminder Time:</span>
-          <div class="flex flex-wrap items-center gap-2">
-            <button data-preset-time="09:00" type="button" class="time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 transition-all">09:00 AM</button>
-            <button data-preset-time="18:00" type="button" class="time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 transition-all">06:00 PM</button>
-            <input id="input-custom-time" type="time" value="09:00" aria-label="Custom Reminder Time" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.07] border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <div class="rounded-xl bg-[#09090B]/70 border border-emerald-500/30 p-3">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-400">All-Time Cleared</div>
+            <div id="rec-total-cleared" class="font-money text-sm sm:text-lg font-extrabold text-emerald-400 mt-1 truncate">₹0</div>
+          </div>
+          <div class="rounded-xl bg-[#09090B]/70 border border-[#E2C799]/30 p-3">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#E2C799]">Settled Receipts</div>
+            <div id="rec-total-count" class="font-money text-sm sm:text-lg font-extrabold text-white mt-1 truncate">0</div>
+          </div>
+          <div class="rounded-xl bg-[#09090B]/70 border border-white/10 p-3">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#8E8E98]">This Month</div>
+            <div id="rec-current-month-cleared" class="font-money text-sm sm:text-lg font-extrabold text-white mt-1 truncate">₹0</div>
           </div>
         </div>
       </div>
 
-      <!-- Per-Tutor Reminder List -->
-      <div id="reminders-list" class="space-y-2.5"></div>
+      <!-- Search & Month Filter -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-zinc-400 dark:text-[#8E8E98] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="records-search" type="text" placeholder="Search tutor, subject, or receipt ID..." class="w-full h-11 pl-10 pr-4 rounded-xl lux-card text-xs sm:text-sm font-medium placeholder:text-zinc-400 dark:placeholder:text-[#8E8E98] focus:outline-none focus:border-[#E2C799]" />
+        </div>
+        <select id="records-filter-month" class="h-11 sm:w-52 px-3.5 rounded-xl lux-card text-xs sm:text-sm font-bold text-zinc-800 dark:text-[#F5F5F7] focus:outline-none focus:border-[#E2C799]">
+          <option value="all">All Months</option>
+        </select>
+      </div>
+
+      <!-- Chronological Bank-Receipt Cards Grid -->
+      <div id="records-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- =========================================================
-         VIEW 4: ACCOUNT, SESSION PERSISTENCE & BACKUP
+         TAB 4: REMINDERS HUB
+    ========================================================== -->
+    <section id="view-reminders" class="hidden space-y-4">
+      <div class="lux-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#9E7F47] dark:text-[#E2C799]">1-TAP MONTHLY ALERTS</span>
+            <h2 class="text-lg font-extrabold text-zinc-950 dark:text-[#F5F5F7] mt-0.5">Monthly Fee Reminders</h2>
+            <p class="text-xs text-zinc-500 dark:text-[#8E8E98] mt-0.5">Schedule repeating monthly Google Calendar alerts or import all tutors at once via .ics.</p>
+          </div>
+          <button id="btn-download-ics" type="button" class="neopop-emerald inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>Download All (.ics)</span>
+          </button>
+        </div>
+
+        <div class="pt-3.5 border-t border-[#DDDAD3] dark:border-[#272730] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span class="text-xs font-bold text-zinc-700 dark:text-[#F5F5F7]">Default Reminder Time:</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-preset-time="09:00" type="button" class="time-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">09:00 AM</button>
+            <button data-preset-time="18:00" type="button" class="time-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">06:00 PM</button>
+            <input id="input-custom-time" type="time" value="09:00" aria-label="Custom Reminder Time" class="px-2.5 py-1.5 rounded-lg lux-elevated font-money text-xs font-bold text-zinc-900 dark:text-[#F5F5F7] focus:outline-none focus:border-[#E2C799]" />
+          </div>
+        </div>
+      </div>
+
+      <div id="reminders-list" class="space-y-3"></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: ACCOUNT, CLOUD SYNC & BACKUP
     ========================================================== -->
     <section id="view-account" class="hidden space-y-4">
-      <!-- Cloud Account Card -->
-      <div class="glass-card rounded-3xl p-5 space-y-4">
+      <div class="lux-card rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between gap-4 flex-wrap">
           <div class="flex items-center gap-3.5">
-            <img id="acct-avatar-img" src="" alt="Profile" class="w-12 h-12 rounded-2xl object-cover hidden" />
-            <div id="acct-avatar-initials" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white font-extrabold text-base flex items-center justify-center">G</div>
+            <img id="acct-avatar-img" src="" alt="Profile" class="w-12 h-12 rounded-xl object-cover hidden border border-[#E2C799]/40" />
+            <div id="acct-avatar-initials" class="w-12 h-12 rounded-xl bg-[#18181E] border border-[#E2C799]/40 text-[#E2C799] font-extrabold text-base flex items-center justify-center">G</div>
             <div>
-              <h3 id="acct-name" class="text-base font-extrabold text-slate-900 dark:text-white">Guest Mode</h3>
-              <p id="acct-email" class="text-xs text-slate-500 dark:text-slate-400">Saved locally on this device</p>
+              <h3 id="acct-name" class="text-base font-extrabold text-zinc-950 dark:text-[#F5F5F7]">Guest Mode</h3>
+              <p id="acct-email" class="text-xs text-zinc-500 dark:text-[#8E8E98]">Saved locally on this device</p>
             </div>
           </div>
 
           <div class="flex items-center gap-2">
-            <button id="btn-acct-signin" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-xs sm:text-sm font-bold shadow-glow transition-all active:scale-95">
+            <button id="btn-acct-signin" type="button" class="neopop-gold px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider">
               Sign In to Sync
             </button>
-            <button id="btn-acct-signout" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 text-xs sm:text-sm font-bold transition-all">
+            <button id="btn-acct-signout" type="button" class="hidden neopop-rose px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider">
               Sign Out
             </button>
           </div>
         </div>
 
-        <!-- Session Persistence Status Indicator -->
-        <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.75)] shrink-0"></span>
-            <div>
-              <p class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">Stay Signed In: Local Storage Active</p>
-              <p class="text-[11px] text-emerald-700/80 dark:text-emerald-200/75">Login tokens are pinned to localStorage so Brave & Android keep your session after closing.</p>
-            </div>
+        <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+          <div>
+            <p class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">Local Storage Session Persistence Active</p>
+            <p class="text-[11px] text-emerald-700/80 dark:text-emerald-200/75">Auth tokens are pinned to browser localStorage so Brave & Android keep you signed in across restarts.</p>
           </div>
         </div>
 
-        <!-- Optional API Key Update Drawer -->
-        <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.08]">
-          <button id="btn-toggle-apikey-box" type="button" class="text-xs font-bold text-slate-500 hover:text-indigo-500 dark:text-slate-400 dark:hover:text-cyan-400 transition-colors">
+        <!-- Collapsible Update Firebase API Key Drawer -->
+        <div class="pt-3 border-t border-[#DDDAD3] dark:border-[#272730]">
+          <button id="btn-toggle-apikey-box" type="button" class="text-xs font-bold text-zinc-500 hover:text-[#9E7F47] dark:text-[#8E8E98] dark:hover:text-[#E2C799] transition-colors">
             Update Firebase API Key
           </button>
-          <div id="acct-apikey-box" class="hidden mt-3 p-4 rounded-2xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 space-y-2.5">
-            <p class="text-xs text-slate-600 dark:text-slate-300">
-              Paste your <code class="font-mono text-cyan-500">apiKey</code> (or even the entire <code class="font-mono">firebaseConfig</code> block—we automatically extract the clean key).
+          <div id="acct-apikey-box" class="hidden mt-3 p-4 rounded-xl lux-elevated space-y-2.5">
+            <p class="text-xs text-zinc-600 dark:text-[#8E8E98]">
+              Paste your <code class="font-mono text-[#9E7F47] dark:text-[#E2C799]">apiKey</code> or the entire <code class="font-mono">firebaseConfig</code> block—we automatically extract the clean key.
             </p>
             <div class="flex flex-col sm:flex-row gap-2">
-              <input id="input-acct-apikey" type="text" placeholder="AIzaSy... or full firebaseConfig" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#070913] border border-slate-200 dark:border-white/10 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              <button id="btn-save-acct-apikey" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shrink-0">
+              <input id="input-acct-apikey" type="text" placeholder="AIzaSy... or full firebaseConfig" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#09090B] border border-[#CFCBC2] dark:border-[#272730] font-mono text-xs focus:outline-none focus:border-[#E2C799]" />
+              <button id="btn-save-acct-apikey" type="button" class="neopop-gold px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider shrink-0">
                 Save & Reconnect
               </button>
             </div>
@@ -750,19 +755,20 @@
         </div>
       </div>
 
-      <!-- JSON Backup Export & Restore -->
-      <div class="glass-card rounded-3xl p-5 space-y-3.5">
+      <!-- Portable JSON Backup -->
+      <div class="lux-card rounded-2xl p-5 space-y-3.5">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Portable JSON Backup</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Export all tutors, payments, and settings as a JSON file, or restore anytime.</p>
+          <span class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#9E7F47] dark:text-[#E2C799]">DATA PORTABILITY</span>
+          <h3 class="text-base font-extrabold text-zinc-950 dark:text-[#F5F5F7] mt-0.5">Portable JSON Backup</h3>
+          <p class="text-xs text-zinc-500 dark:text-[#8E8E98] mt-0.5">Export all tutors, locked receipts, and settings as JSON, or restore anytime.</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button id="btn-export-json" type="button" class="py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-glow transition-all active:scale-[0.98]">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <button id="btn-export-json" type="button" class="neopop-emerald py-3 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
             Export Backup (.json)
           </button>
-          <label class="py-3 px-4 rounded-2xl bg-slate-200/70 hover:bg-slate-200 dark:bg-white/[0.07] dark:hover:bg-white/[0.12] text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+          <label class="neopop-dark py-3 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
             Restore Backup (.json)
             <input id="input-import-json" type="file" accept="application/json" class="hidden" />
           </label>
@@ -773,34 +779,39 @@
   </main>
 
   <!-- =========================================================
-       FLOATING FROSTED BOTTOM DOCK + QUICK-ADD FAB
+       TACTILE FLOATING BOTTOM DOCK (5 TABS + CHUNKY "+" FAB)
   ========================================================== -->
-  <div class="fixed bottom-4 inset-x-0 z-30 px-4 pointer-events-none">
-    <div class="max-w-md mx-auto flex items-center justify-center gap-2.5">
-      <nav class="pointer-events-auto flex-1 glass-card rounded-full px-2 py-1.5 flex items-center justify-around shadow-glass-dark">
-        <button data-nav="home" type="button" class="nav-btn flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-indigo-600 dark:text-cyan-400 bg-indigo-500/10 dark:bg-cyan-400/10 transition-all">
+  <div class="fixed bottom-4 inset-x-0 z-30 px-3 pointer-events-none">
+    <div class="max-w-lg mx-auto flex items-center justify-center gap-2.5">
+      <nav class="pointer-events-auto flex-1 bg-white dark:bg-[#121216] border border-[#CFCBC2] dark:border-[#272730] shadow-[0_6px_0_#D6D3CD] dark:shadow-[0_6px_0_#000000] rounded-2xl px-1.5 py-1.5 grid grid-cols-5 gap-0.5">
+        <button data-nav="home" type="button" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           <span class="text-[10px] font-bold mt-0.5">Home</span>
         </button>
 
-        <button data-nav="calendar" type="button" class="nav-btn flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+        <button data-nav="calendar" type="button" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
           <span class="text-[10px] font-bold mt-0.5">Calendar</span>
         </button>
 
-        <button data-nav="reminders" type="button" class="nav-btn flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-          <span class="text-[10px] font-bold mt-0.5">Reminders</span>
+        <button data-nav="records" type="button" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+          <span class="text-[10px] font-bold mt-0.5">Records</span>
         </button>
 
-        <button data-nav="account" type="button" class="nav-btn flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+        <button data-nav="reminders" type="button" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="text-[10px] font-bold mt-0.5">Alerts</span>
+        </button>
+
+        <button data-nav="account" type="button" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
           <span class="text-[10px] font-bold mt-0.5">Account</span>
         </button>
       </nav>
 
-      <button id="btn-fab-add" type="button" title="Add New Tutor" class="pointer-events-auto w-14 h-14 rounded-full bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 text-white flex items-center justify-center shadow-glow hover:scale-105 active:scale-95 transition-all shrink-0">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>
+      <button id="btn-fab-add" type="button" title="Add New Tutor" class="pointer-events-auto neopop-emerald w-14 h-14 rounded-2xl flex items-center justify-center shrink-0">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>
       </button>
     </div>
   </div>
@@ -808,37 +819,35 @@
   <!-- =========================================================
        MODAL 1: CLOUD SYNC ACCOUNT (WITH AUTO-EXTRACT API RECOVERY)
   ========================================================== -->
-  <div id="modal-auth" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/75 backdrop-blur-md">
-    <div class="modal-panel glass-card bg-white/95 dark:bg-[#0D1322]/95 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden">
-      <div class="w-10 h-1 bg-slate-300 dark:bg-white/20 rounded-full mx-auto mt-3 sm:hidden"></div>
-      <div class="px-6 pt-4 pb-4 border-b border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between">
+  <div id="modal-auth" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/80">
+    <div class="modal-panel lux-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#DDDAD3] dark:border-[#272730] flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Cloud Sync Account</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sync your tuition fees across phone & desktop</p>
+          <h3 class="text-base font-extrabold text-zinc-950 dark:text-[#F5F5F7]">Cloud Sync Account</h3>
+          <p class="text-xs text-zinc-500 dark:text-[#8E8E98] mt-0.5">Sync your tuition ledger across phone & tablet</p>
         </div>
-        <button id="close-modal-auth" type="button" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10">
+        <button id="close-modal-auth" type="button" class="p-2 rounded-lg text-zinc-400 hover:bg-zinc-100 dark:hover:bg-[#18181E]">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
       <div class="p-6 space-y-4">
-        <div id="auth-error-box" class="hidden p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-xs font-medium text-rose-600 dark:text-rose-300 leading-relaxed"></div>
+        <div id="auth-error-box" class="hidden p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs font-medium text-rose-600 dark:text-rose-300 leading-relaxed"></div>
 
-        <!-- Inline API Key Auto-Recovery -->
-        <div id="auth-apikey-recovery" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2.5">
+        <div id="auth-apikey-recovery" class="hidden p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2.5">
           <p class="text-xs font-bold text-amber-700 dark:text-amber-300">Paste Firebase API Key (Auto-Extracts)</p>
           <p class="text-[11px] text-amber-700/90 dark:text-amber-200/80">
-            Paste your <code class="font-mono">apiKey</code> or the entire <code class="font-mono">firebaseConfig</code> block below—we automatically extract the clean key and reconnect.
+            Paste your <code class="font-mono">apiKey</code> or full <code class="font-mono">firebaseConfig</code> below to reconnect.
           </p>
           <div class="flex gap-2">
-            <input id="input-modal-apikey" type="text" placeholder="AIzaSy... or firebaseConfig" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#070913] border border-amber-500/40 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
-            <button id="btn-save-modal-apikey" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shrink-0">
-              Save & Reconnect
+            <input id="input-modal-apikey" type="text" placeholder="AIzaSy... or firebaseConfig" class="flex-1 px-3 py-2 rounded-lg bg-white dark:bg-[#09090B] border border-amber-500/40 font-mono text-xs focus:outline-none focus:border-amber-500" />
+            <button id="btn-save-modal-apikey" type="button" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-xs shrink-0">
+              Save
             </button>
           </div>
         </div>
 
-        <button id="btn-google-signin" type="button" class="w-full py-3 px-4 rounded-2xl bg-white dark:bg-white/[0.08] hover:bg-slate-50 dark:hover:bg-white/[0.14] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-sm transition-all active:scale-[0.98]">
+        <button id="btn-google-signin" type="button" class="neopop-dark w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2.5">
           <svg class="w-5 h-5" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
             <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -849,36 +858,36 @@
         </button>
 
         <div class="relative flex items-center">
-          <div class="flex-grow border-t border-slate-200 dark:border-white/10"></div>
-          <span class="mx-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">or email</span>
-          <div class="flex-grow border-t border-slate-200 dark:border-white/10"></div>
+          <div class="flex-grow border-t border-[#DDDAD3] dark:border-[#272730]"></div>
+          <span class="mx-3 text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-400">or email</span>
+          <div class="flex-grow border-t border-[#DDDAD3] dark:border-[#272730]"></div>
         </div>
 
-        <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 dark:bg-white/[0.06]">
-          <button id="auth-tab-signin" type="button" class="py-2 rounded-xl text-xs font-bold bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition-all">Sign In</button>
-          <button id="auth-tab-signup" type="button" class="py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 transition-all">Create Account</button>
+        <div class="grid grid-cols-2 p-1 rounded-xl lux-elevated">
+          <button id="auth-tab-signin" type="button" class="py-2 rounded-lg text-xs font-extrabold bg-[#E2C799] text-[#09090B] transition-colors">Sign In</button>
+          <button id="auth-tab-signup" type="button" class="py-2 rounded-lg text-xs font-bold text-zinc-500 dark:text-[#8E8E98] transition-colors">Create Account</button>
         </div>
 
         <form id="form-auth" class="space-y-3">
           <div id="auth-name-field" class="hidden">
-            <label for="auth-name" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
-            <input id="auth-name" type="text" placeholder="e.g., Pallab" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070913] border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <label for="auth-name" class="block text-xs font-bold text-zinc-700 dark:text-[#F5F5F7] mb-1">Full Name</label>
+            <input id="auth-name" type="text" placeholder="e.g., Pallab" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-[#CFCBC2] dark:border-[#272730] text-sm focus:outline-none focus:border-[#E2C799]" />
           </div>
           <div>
-            <label for="auth-email" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
-            <input id="auth-email" type="email" required placeholder="you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070913] border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <label for="auth-email" class="block text-xs font-bold text-zinc-700 dark:text-[#F5F5F7] mb-1">Email Address</label>
+            <input id="auth-email" type="email" required placeholder="you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-[#CFCBC2] dark:border-[#272730] text-sm focus:outline-none focus:border-[#E2C799]" />
           </div>
           <div>
-            <label for="auth-password" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Password</label>
-            <input id="auth-password" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070913] border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <label for="auth-password" class="block text-xs font-bold text-zinc-700 dark:text-[#F5F5F7] mb-1">Password</label>
+            <input id="auth-password" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-[#CFCBC2] dark:border-[#272730] text-sm focus:outline-none focus:border-[#E2C799]" />
           </div>
-          <button id="btn-auth-submit" type="submit" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-95 text-white font-bold text-sm shadow-glow transition-all active:scale-[0.98]">
+          <button id="btn-auth-submit" type="submit" class="neopop-gold w-full py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider">
             Sign In
           </button>
         </form>
 
         <div class="pt-1 text-center">
-          <button id="btn-continue-guest" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 underline underline-offset-4">
+          <button id="btn-continue-guest" type="button" class="text-xs font-semibold text-zinc-500 hover:text-zinc-800 dark:text-[#8E8E98] dark:hover:text-[#F5F5F7] underline underline-offset-4">
             Continue as Guest (Saved on this device)
           </button>
         </div>
@@ -887,14 +896,13 @@
   </div>
 
   <!-- =========================================================
-       MODAL 2: SLIDE-UP ADD / EDIT TUTOR SHEET
+       MODAL 2: ADD / EDIT TUTOR
   ========================================================== -->
-  <div id="modal-tutor" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/75 backdrop-blur-md">
-    <div class="modal-panel glass-card bg-white/95 dark:bg-[#0D1322]/95 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92vh] overflow-y-auto">
-      <div class="w-10 h-1 bg-slate-300 dark:bg-white/20 rounded-full mx-auto mt-3 sm:hidden"></div>
-      <div class="px-6 py-4 border-b border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between">
-        <h3 id="modal-tutor-title" class="text-base font-extrabold text-slate-900 dark:text-white">Add New Tutor</h3>
-        <button id="close-modal-tutor" type="button" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10">
+  <div id="modal-tutor" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/80">
+    <div class="modal-panel lux-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+      <div class="px-6 py-4 border-b border-[#DDDAD3] dark:border-[#272730] flex items-center justify-between">
+        <h3 id="modal-tutor-title" class="text-base font-extrabold text-zinc-950 dark:text-[#F5F5F7]">Add New Tutor</h3>
+        <button id="close-modal-tutor" type="button" class="p-2 rounded-lg text-zinc-400 hover:bg-zinc-100 dark:hover:bg-[#18181E]">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
@@ -903,50 +911,50 @@
         <input type="hidden" id="input-tutor-id" />
 
         <div>
-          <label for="input-name" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tutor Name <span class="text-rose-500">*</span></label>
-          <input id="input-name" type="text" required placeholder="e.g., S. Sen Sir" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070913] border border-slate-200 dark:border-white/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label for="input-name" class="block text-xs font-bold text-zinc-700 dark:text-[#F5F5F7] mb-1.5">Tutor Name <span class="text-rose-500">*</span></label>
+          <input id="input-name" type="text" required placeholder="e.g., S. Sen Sir" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-[#CFCBC2] dark:border-[#272730] text-sm font-medium focus:outline-none focus:border-[#E2C799]" />
         </div>
 
         <div>
-          <label for="input-subject" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Subject <span class="text-rose-500">*</span></label>
-          <input id="input-subject" type="text" required placeholder="e.g., Physics" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070913] border border-slate-200 dark:border-white/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label for="input-subject" class="block text-xs font-bold text-zinc-700 dark:text-[#F5F5F7] mb-1.5">Subject <span class="text-rose-500">*</span></label>
+          <input id="input-subject" type="text" required placeholder="e.g., Physics" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-[#CFCBC2] dark:border-[#272730] text-sm font-medium focus:outline-none focus:border-[#E2C799]" />
           <div id="subject-chips" class="flex flex-wrap gap-1.5 mt-2">
-            <button type="button" data-sub="Physics" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-indigo-500/20 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors">Physics</button>
-            <button type="button" data-sub="Chemistry" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-indigo-500/20 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors">Chemistry</button>
-            <button type="button" data-sub="Maths" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-indigo-500/20 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors">Maths</button>
-            <button type="button" data-sub="Biology" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-indigo-500/20 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors">Biology</button>
-            <button type="button" data-sub="English" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-indigo-500/20 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors">English</button>
-            <button type="button" data-sub="Computer Science" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-indigo-500/20 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors">Computer Science</button>
+            <button type="button" data-sub="Physics" class="px-2.5 py-1 rounded-lg lux-elevated hover:border-[#E2C799] text-[11px] font-bold text-zinc-600 dark:text-[#F5F5F7] transition-colors">Physics</button>
+            <button type="button" data-sub="Chemistry" class="px-2.5 py-1 rounded-lg lux-elevated hover:border-[#E2C799] text-[11px] font-bold text-zinc-600 dark:text-[#F5F5F7] transition-colors">Chemistry</button>
+            <button type="button" data-sub="Maths" class="px-2.5 py-1 rounded-lg lux-elevated hover:border-[#E2C799] text-[11px] font-bold text-zinc-600 dark:text-[#F5F5F7] transition-colors">Maths</button>
+            <button type="button" data-sub="Biology" class="px-2.5 py-1 rounded-lg lux-elevated hover:border-[#E2C799] text-[11px] font-bold text-zinc-600 dark:text-[#F5F5F7] transition-colors">Biology</button>
+            <button type="button" data-sub="English" class="px-2.5 py-1 rounded-lg lux-elevated hover:border-[#E2C799] text-[11px] font-bold text-zinc-600 dark:text-[#F5F5F7] transition-colors">English</button>
+            <button type="button" data-sub="Computer Science" class="px-2.5 py-1 rounded-lg lux-elevated hover:border-[#E2C799] text-[11px] font-bold text-zinc-600 dark:text-[#F5F5F7] transition-colors">Computer Science</button>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="input-fee" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Monthly Fee (₹) <span class="text-rose-500">*</span></label>
-            <input id="input-fee" type="number" min="1" required placeholder="e.g., 1500" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070913] border border-slate-200 dark:border-white/10 font-money text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <label for="input-fee" class="block text-xs font-bold text-zinc-700 dark:text-[#F5F5F7] mb-1.5">Monthly Fee (₹) <span class="text-rose-500">*</span></label>
+            <input id="input-fee" type="number" min="1" required placeholder="1500" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-[#CFCBC2] dark:border-[#272730] font-money text-sm font-bold focus:outline-none focus:border-[#E2C799]" />
           </div>
           <div>
-            <label for="input-due-day" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Due Day (1–31)</label>
-            <input id="input-due-day" type="number" min="1" max="31" value="5" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070913] border border-slate-200 dark:border-white/10 font-money text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <label for="input-due-day" class="block text-xs font-bold text-zinc-700 dark:text-[#F5F5F7] mb-1.5">Due Day (1–31)</label>
+            <input id="input-due-day" type="number" min="1" max="31" value="5" required class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-[#CFCBC2] dark:border-[#272730] font-money text-sm font-bold focus:outline-none focus:border-[#E2C799]" />
           </div>
         </div>
 
         <div>
-          <label for="input-start-month" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Start Tracking From (Month) <span class="text-slate-400 font-normal">(Optional)</span></label>
-          <input id="input-start-month" type="month" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070913] border border-slate-200 dark:border-white/10 font-money text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <p class="text-[11px] text-slate-400 mt-1">Months earlier than this won't be marked overdue automatically.</p>
+          <label for="input-start-month" class="block text-xs font-bold text-zinc-700 dark:text-[#F5F5F7] mb-1.5">Start Tracking From <span class="text-zinc-400 font-normal">(Optional)</span></label>
+          <input id="input-start-month" type="month" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-[#CFCBC2] dark:border-[#272730] font-money text-sm font-bold focus:outline-none focus:border-[#E2C799]" />
+          <p class="text-[11px] text-zinc-500 dark:text-[#8E8E98] mt-1">Months earlier than this show "Not Started" instead of Overdue.</p>
         </div>
 
         <div>
-          <label for="input-note" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Notes / UPI ID (Optional)</label>
-          <input id="input-note" type="text" placeholder="e.g., 98765xxxxx or tutor@upi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070913] border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label for="input-note" class="block text-xs font-bold text-zinc-700 dark:text-[#F5F5F7] mb-1.5">Notes / UPI ID (Optional)</label>
+          <input id="input-note" type="text" placeholder="e.g., 98765xxxxx or tutor@upi" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-[#CFCBC2] dark:border-[#272730] text-sm focus:outline-none focus:border-[#E2C799]" />
         </div>
 
-        <div class="pt-2 flex items-center justify-end gap-2">
-          <button type="button" id="cancel-modal-tutor" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.07] dark:hover:bg-white/[0.12] text-slate-700 dark:text-slate-300">
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button type="button" id="cancel-modal-tutor" class="neopop-dark px-4 py-2.5 rounded-xl text-xs font-bold">
             Cancel
           </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-glow transition-all active:scale-95">
+          <button type="submit" class="neopop-emerald px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider">
             Save Tutor
           </button>
         </div>
@@ -955,16 +963,76 @@
   </div>
 
   <!-- =========================================================
-       MODAL 3: CUSTOM CONFIRMATION DIALOG
+       MODAL 3: CRED-STYLE FINAL PAYMENT CONFIRMATION & LOCK
   ========================================================== -->
-  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/75 backdrop-blur-md">
-    <div class="modal-panel glass-card bg-white/95 dark:bg-[#0D1322]/95 w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl p-6">
-      <div class="w-10 h-1 bg-slate-300 dark:bg-white/20 rounded-full mx-auto mb-4 sm:hidden"></div>
-      <h3 id="confirm-title" class="text-base font-extrabold text-slate-900 dark:text-white">Confirm Action</h3>
-      <p id="confirm-message" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed"></p>
-      <div class="mt-6 flex justify-end gap-2">
-        <button id="btn-confirm-cancel" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.07] text-slate-700 dark:text-slate-300">Cancel</button>
-        <button id="btn-confirm-ok" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white">Confirm</button>
+  <div id="modal-paid-confirm" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/85">
+    <div class="modal-panel lux-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl overflow-hidden border-[#E2C799]/50">
+      <div class="receipt-top-bar"></div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-500 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#9E7F47] dark:text-[#E2C799]">FINAL VERIFICATION</span>
+            <h3 class="text-base font-extrabold text-zinc-950 dark:text-[#F5F5F7] leading-tight">Final Payment Confirmation</h3>
+          </div>
+        </div>
+
+        <!-- Bank-Receipt Preview -->
+        <div class="p-4 rounded-xl lux-elevated space-y-2.5">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-zinc-500 dark:text-[#8E8E98]">Tutor</span>
+            <span id="pc-tutor-name" class="font-extrabold text-zinc-950 dark:text-[#F5F5F7] text-right truncate"></span>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-zinc-500 dark:text-[#8E8E98]">Subject</span>
+            <span id="pc-subject" class="font-bold text-[#9E7F47] dark:text-[#E2C799] text-right truncate"></span>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-zinc-500 dark:text-[#8E8E98]">Fee Month</span>
+            <span id="pc-month" class="font-bold text-zinc-800 dark:text-[#F5F5F7] text-right"></span>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-zinc-500 dark:text-[#8E8E98]">Clearing Date & Time</span>
+            <span id="pc-record-time" class="font-money font-semibold text-zinc-700 dark:text-[#F5F5F7] text-right"></span>
+          </div>
+          <div class="pt-2.5 receipt-perforation flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-[#8E8E98]">Amount</span>
+            <span id="pc-amount" class="font-money text-xl font-extrabold text-emerald-600 dark:text-emerald-400">₹0</span>
+          </div>
+        </div>
+
+        <!-- Prominent Permanent Lock Notice -->
+        <div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/35 flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-rose-500 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+          <p class="text-xs font-bold text-rose-700 dark:text-rose-300 leading-relaxed">
+            Permanent Lock: Once confirmed, this month's payment cannot be edited or reversed.
+          </p>
+        </div>
+
+        <div class="pt-1 flex items-center gap-3">
+          <button id="btn-pc-cancel" type="button" class="neopop-dark flex-1 py-3 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider">
+            Cancel
+          </button>
+          <button id="btn-pc-confirm" type="button" class="neopop-emerald flex-1 py-3 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider">
+            Confirm & Lock Paid
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: CUSTOM CONFIRMATION DIALOG (DELETE / INFO)
+  ========================================================== -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/80">
+    <div class="modal-panel lux-card w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl p-6">
+      <h3 id="confirm-title" class="text-base font-extrabold text-zinc-950 dark:text-[#F5F5F7]">Confirm Action</h3>
+      <p id="confirm-message" class="text-xs sm:text-sm text-zinc-500 dark:text-[#8E8E98] mt-1.5 leading-relaxed"></p>
+      <div class="mt-6 flex justify-end gap-2.5">
+        <button id="btn-confirm-cancel" type="button" class="neopop-dark px-4 py-2.5 rounded-xl text-xs font-bold">Cancel</button>
+        <button id="btn-confirm-ok" type="button" class="neopop-rose px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider">Confirm</button>
       </div>
     </div>
   </div>
@@ -973,7 +1041,7 @@
   <div id="toast-container" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
 
   <!-- =========================================================
-       APPLICATION SCRIPT (FIREBASE SDK v10.12.2 + STRICT PER-MONTH ENGINE)
+       APPLICATION SCRIPT (FIREBASE SDK v10.12.2 + DARK LUXURY)
   ========================================================== -->
   <script type="module">
     import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1003,7 +1071,7 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================
-    // FIREBASE CONFIGURATION & SMART API KEY RESOLUTION
+    // EXACT FIREBASE CONFIGURATION & STORAGE KEYS
     // =========================================================
     const FALLBACK_API_KEY = "AIzaSyCkorIlJkUfKcRnXSgER_rUbDFXV2Gh6Iw";
     const STORAGE_KEY_APIKEY = "tft_firebase_api_key";
@@ -1071,6 +1139,7 @@
     let searchQuery = "";
     let authMode = "signin";
     let confirmCallback = null;
+    let pendingPaidContext = null;
 
     let state = {
       tutors: [],
@@ -1079,7 +1148,7 @@
     };
 
     // =========================================================
-    // UTILITIES
+    // UTILITIES & RECEIPT ID GENERATION
     // =========================================================
     function formatINR(val) {
       return "₹" + Number(val || 0).toLocaleString("en-IN");
@@ -1097,6 +1166,11 @@
       return `${y}-${String(m + 1).padStart(2, "0")}`;
     }
 
+    function parseMonthKey(mKey) {
+      const [y, m] = String(mKey || "").split("-").map(Number);
+      return { year: y, month: m - 1 };
+    }
+
     function formatMonthKeyShort(mKey) {
       if (!mKey || !/^\d{4}-\d{2}$/.test(mKey)) return "";
       const [y, m] = mKey.split("-").map(Number);
@@ -1109,15 +1183,62 @@
       return `${MONTHS_FULL[m - 1] || ""} ${y}`;
     }
 
-    function formatPaidDateShort(iso) {
-      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
-      const [, m, d] = iso.split("-").map(Number);
-      return `${d} ${MONTHS_SHORT[m - 1] || ""}`;
+    function getTodayISO(dateObj = new Date()) {
+      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`;
     }
 
-    function getTodayISO() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    function formatDateFull(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
+      const [y, m, d] = iso.split("-").map(Number);
+      return `${String(d).padStart(2, "0")} ${MONTHS_SHORT[m - 1] || ""} ${y}`;
+    }
+
+    function formatTime12h(dateObj = new Date()) {
+      let h = dateObj.getHours();
+      const min = String(dateObj.getMinutes()).padStart(2, "0");
+      const ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return `${String(h).padStart(2, "0")}:${min} ${ampm}`;
+    }
+
+    function formatPaidDisplay(rec) {
+      if (!rec) return "";
+      if (rec.paidTimestamp && !Number.isNaN(Number(rec.paidTimestamp))) {
+        const dt = new Date(Number(rec.paidTimestamp));
+        if (!Number.isNaN(dt.getTime())) {
+          return `${formatDateFull(getTodayISO(dt))} • ${formatTime12h(dt)}`;
+        }
+      }
+      if (rec.paidAtISO) {
+        const dt = new Date(rec.paidAtISO);
+        if (!Number.isNaN(dt.getTime())) {
+          return `${formatDateFull(getTodayISO(dt))} • ${formatTime12h(dt)}`;
+        }
+      }
+      if (rec.paidAt) {
+        const base = formatDateFull(rec.paidAt) || rec.paidAt;
+        return rec.paidTime ? `${base} • ${rec.paidTime}` : base;
+      }
+      return "Settled & Locked";
+    }
+
+    // Deterministic fallback receipt ID for older paid records
+    function buildDeterministicReceiptId(monthKey, tutorId) {
+      const ym = String(monthKey || "2026-01").replace("-", "").slice(2, 6);
+      const seed = `${monthKey}:${tutorId}`;
+      let hash = 2166136261;
+      for (let i = 0; i < seed.length; i++) {
+        hash ^= seed.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const code = (hash >>> 0).toString(16).toUpperCase().padStart(4, "0").slice(0, 4);
+      return `TFT-${ym}-${code}`;
+    }
+
+    function generateReceiptId(monthKey) {
+      const ym = String(monthKey || "2026-01").replace("-", "").slice(2, 6);
+      const rand = Math.floor(0x1000 + Math.random() * 0xEFFF).toString(16).toUpperCase();
+      return `TFT-${ym}-${rand}`;
     }
 
     function formatOrdinal(n) {
@@ -1138,35 +1259,34 @@
       return parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : s.slice(0, 2).toUpperCase();
     }
 
-    function getSubjectColor(subject) {
+    function getSubjectStyle(subject) {
       const s = (subject || "").toLowerCase();
-      if (s.includes("phys")) return "bg-indigo-500/15 text-indigo-600 dark:text-indigo-300";
-      if (s.includes("chem")) return "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
-      if (s.includes("math")) return "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300";
-      if (s.includes("bio")) return "bg-teal-500/15 text-teal-700 dark:text-teal-300";
-      if (s.includes("eng")) return "bg-violet-500/15 text-violet-700 dark:text-violet-300";
-      if (s.includes("comp")) return "bg-sky-500/15 text-sky-700 dark:text-sky-300";
-      return "bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300";
+      if (s.includes("phys")) return "bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/25";
+      if (s.includes("chem")) return "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25";
+      if (s.includes("math")) return "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/25";
+      if (s.includes("bio")) return "bg-teal-500/15 text-teal-600 dark:text-teal-400 border-teal-500/25";
+      if (s.includes("eng")) return "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/25";
+      return "bg-[#E2C799]/15 text-[#9E7F47] dark:text-[#E2C799] border-[#E2C799]/30";
     }
 
     function showToast(message, type = "success") {
       const container = document.getElementById("toast-container");
       const el = document.createElement("div");
       const cls = type === "error"
-        ? "bg-rose-600 text-white"
-        : "bg-slate-900 dark:bg-white text-white dark:text-slate-950";
-      el.className = `${cls} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold text-center animate-toast pointer-events-auto`;
+        ? "bg-rose-600 text-white border border-rose-400/40"
+        : "bg-[#121216] dark:bg-[#E2C799] text-[#F5F5F7] dark:text-[#09090B] border border-[#E2C799]/40";
+      el.className = `${cls} px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-extrabold text-center animate-toast pointer-events-auto`;
       el.textContent = message;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = "0";
-        el.style.transition = "opacity 0.25s ease";
-        setTimeout(() => el.remove(), 260);
-      }, 2500);
+        el.style.transition = "opacity 0.2s ease";
+        setTimeout(() => el.remove(), 220);
+      }, 2400);
     }
 
     // =========================================================
-    // PAID FEEDBACK ANIMATION (NEO-FINTECH — TRIGGERED ON PAID)
+    // PAID FEEDBACK ANIMATION (ONLY UPON FINAL CONFIRMATION)
     // =========================================================
     let paidAudioCtx = null;
 
@@ -1184,35 +1304,34 @@
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, t0 + i * 0.085);
           gain.gain.setValueAtTime(0.001, t0 + i * 0.085);
-          gain.gain.linearRampToValueAtTime(0.07, t0 + i * 0.085 + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.085 + 0.28);
+          gain.gain.linearRampToValueAtTime(0.065, t0 + i * 0.085 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.085 + 0.26);
           osc.connect(gain);
           gain.connect(paidAudioCtx.destination);
           osc.start(t0 + i * 0.085);
-          osc.stop(t0 + i * 0.085 + 0.3);
+          osc.stop(t0 + i * 0.085 + 0.28);
         });
       } catch {}
     }
 
     function spawnPaidSparks(x, y) {
-      const colors = ["#10b981", "#34d399", "#06b6d4", "#8b5cf6", "#ffffff"];
-      for (let i = 0; i < 16; i++) {
+      const colors = ["#10B981", "#34D399", "#E2C799", "#D4AF37", "#F5F5F7"];
+      for (let i = 0; i < 18; i++) {
         const spark = document.createElement("span");
         spark.className = "pf-spark";
-        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.35;
-        const dist = 42 + Math.random() * 68;
-        const size = 4 + Math.random() * 5;
+        const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.35;
+        const dist = 44 + Math.random() * 68;
+        const size = 4 + Math.random() * 4.5;
         spark.style.width = size + "px";
-        spark.style.height = (i % 3 === 0 ? size * 1.6 : size) + "px";
+        spark.style.height = (i % 3 === 0 ? size * 1.7 : size) + "px";
         spark.style.left = x + "px";
         spark.style.top = y + "px";
         spark.style.background = colors[i % colors.length];
-        spark.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
         spark.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
         spark.style.setProperty("--ty", `${Math.sin(angle) * dist - 18}px`);
         spark.style.setProperty("--rot", `${Math.round(Math.random() * 240 - 120)}deg`);
         document.body.appendChild(spark);
-        setTimeout(() => spark.remove(), 750);
+        setTimeout(() => spark.remove(), 700);
       }
     }
 
@@ -1225,8 +1344,10 @@
         let cy = window.innerHeight / 2;
         if (sourceEl && typeof sourceEl.getBoundingClientRect === "function") {
           const rect = sourceEl.getBoundingClientRect();
-          cx = rect.left + rect.width / 2;
-          cy = rect.top + rect.height / 2;
+          if (rect.width > 0 && rect.height > 0) {
+            cx = rect.left + rect.width / 2;
+            cy = rect.top + rect.height / 2;
+          }
         }
         spawnPaidSparks(cx, cy);
 
@@ -1238,30 +1359,24 @@
         overlay.innerHTML = `
           <div class="pf-badge-wrap">
             <span class="pf-ripple"></span>
-            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-              <defs>
-                <linearGradient id="pfGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#10b981"/>
-                  <stop offset="100%" stop-color="#06b6d4"/>
-                </linearGradient>
-              </defs>
+            <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
               <circle cx="32" cy="32" r="26" fill="rgba(16, 185, 129, 0.14)"/>
-              <circle class="pf-circle" cx="32" cy="32" r="26" stroke="url(#pfGrad)" stroke-width="3.5" stroke-linecap="round"/>
-              <path class="pf-check" d="M20 33 L28.5 41.5 L45 24" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="pf-circle" cx="32" cy="32" r="26" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
+              <path class="pf-check" d="M20 33 L28.5 41.5 L45 24" stroke="#E2C799" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <div class="pf-title">Payment Settled</div>
-          <div class="pf-sub">${escapeHTML(subText)}</div>
+          <div class="font-mono text-xs font-extrabold uppercase tracking-[0.2em] text-[#E2C799]">PAYMENT SETTLED</div>
+          <div class="font-money text-xs font-bold text-emerald-400 -mt-1 text-center">${escapeHTML(subText)}</div>
         `;
         document.body.appendChild(overlay);
 
-        setTimeout(() => overlay.classList.add("pf-exit"), 1250);
+        setTimeout(() => overlay.classList.add("pf-exit"), 1300);
         setTimeout(() => overlay.remove(), 1600);
       } catch {}
     }
 
     // =========================================================
-    // DATA NORMALIZATION & STRICT PER-MONTH PAYMENT STORAGE
+    // DATA NORMALIZATION, PER-MONTH ISOLATION & PERMANENT LOCK
     // =========================================================
     function normalizeState(raw) {
       const tutors = Array.isArray(raw?.tutors)
@@ -1292,11 +1407,23 @@
         Object.keys(monthObj).forEach((tid) => {
           const rec = monthObj[tid];
           if (!rec || typeof rec !== "object") return;
-          const st = rec.status === "unpaid" ? "due" : (rec.status || "due");
+          const rawSt = rec.status === "unpaid" ? "due" : (rec.status || "due");
+          const normStatus = rawSt === "paid" || rawSt === "partial" ? rawSt : "due";
+          const paidTs = rec.paidTimestamp
+            ? Number(rec.paidTimestamp)
+            : (rec.paidAtISO ? (Date.parse(rec.paidAtISO) || 0) : 0);
+
           payments[mKey][tid] = {
-            status: st === "paid" || st === "partial" ? st : "due",
+            status: normStatus,
             paidAmount: Number(rec.paidAmount || 0),
-            paidAt: String(rec.paidAt || rec.paidDate || "")
+            paidAt: String(rec.paidAt || rec.paidDate || ""),
+            paidAtISO: String(rec.paidAtISO || (paidTs ? new Date(paidTs).toISOString() : "")),
+            paidTime: String(rec.paidTime || ""),
+            paidTimestamp: paidTs,
+            receiptId: normStatus === "paid"
+              ? String(rec.receiptId || buildDeterministicReceiptId(mKey, tid))
+              : String(rec.receiptId || ""),
+            locked: normStatus === "paid" ? true : Boolean(rec.locked)
           };
         });
       });
@@ -1324,27 +1451,81 @@
     }
 
     function getPaymentByKey(monthKey, tutorId) {
-      return state.payments[monthKey]?.[tutorId] || { status: "due", paidAmount: 0, paidAt: "" };
+      return state.payments[monthKey]?.[tutorId] || {
+        status: "due",
+        paidAmount: 0,
+        paidAt: "",
+        paidAtISO: "",
+        paidTime: "",
+        paidTimestamp: 0,
+        receiptId: "",
+        locked: false
+      };
     }
 
     function getPayment(year, month, tutorId) {
       return getPaymentByKey(getMonthKey(year, month), tutorId);
     }
 
-    // STRICTLY writes ONLY to the explicit monthKey — never touches any other month
+    // Strict Per-Month Writer with Permanent Lock Guard
     function setPayment(monthKey, tutorId, data) {
-      if (!/^\d{4}-\d{2}$/.test(monthKey)) return;
+      const existing = getPaymentByKey(monthKey, tutorId);
+      if (existing.status === "paid" || existing.locked === true) {
+        showToast("This month is permanently locked", "error");
+        return false;
+      }
+
+      const nextStatus = data.status === "paid" || data.status === "partial" ? data.status : "due";
       if (!state.payments[monthKey]) state.payments[monthKey] = {};
       state.payments[monthKey][tutorId] = {
-        status: data.status === "paid" || data.status === "partial" ? data.status : "due",
+        status: nextStatus,
         paidAmount: Number(data.paidAmount || 0),
-        paidAt: String(data.paidAt || "")
+        paidAt: String(data.paidAt || ""),
+        paidAtISO: String(data.paidAtISO || ""),
+        paidTime: String(data.paidTime || ""),
+        paidTimestamp: Number(data.paidTimestamp || 0),
+        receiptId: String(data.receiptId || ""),
+        locked: nextStatus === "paid" ? true : Boolean(data.locked)
       };
       persistState();
+      return true;
     }
 
     function isBeforeStartMonth(tutor, monthKey) {
       return Boolean(tutor.startMonth && /^\d{4}-\d{2}$/.test(tutor.startMonth) && monthKey < tutor.startMonth);
+    }
+
+    function getAllClearedRecords() {
+      const tutorById = new Map(state.tutors.map((t) => [t.id, t]));
+      const list = [];
+
+      Object.keys(state.payments || {}).forEach((mKey) => {
+        const monthObj = state.payments[mKey] || {};
+        Object.keys(monthObj).forEach((tid) => {
+          const rec = monthObj[tid];
+          if (!rec || rec.status !== "paid") return;
+          const t = tutorById.get(tid);
+          const sortTs = rec.paidTimestamp
+            ? Number(rec.paidTimestamp)
+            : (rec.paidAtISO ? (Date.parse(rec.paidAtISO) || 0) : (rec.paidAt ? (Date.parse(rec.paidAt) || 0) : 0));
+
+          list.push({
+            monthKey: mKey,
+            tutorId: tid,
+            tutorName: t ? t.name : "Archived Tutor",
+            subject: t ? t.subject : "Tuition",
+            amount: Number(rec.paidAmount || (t ? t.fee : 0)),
+            receiptId: rec.receiptId || buildDeterministicReceiptId(mKey, tid),
+            paidAtDisplay: formatPaidDisplay(rec),
+            sortTs
+          });
+        });
+      });
+
+      return list.sort((a, b) => {
+        if (b.sortTs !== a.sortTs) return b.sortTs - a.sortTs;
+        return b.monthKey.localeCompare(a.monthKey);
+      });
     }
 
     // =========================================================
@@ -1366,19 +1547,19 @@
         html.classList.remove("light");
         sun.classList.remove("hidden");
         moon.classList.add("hidden");
-        if (meta) meta.setAttribute("content", "#070913");
+        if (meta) meta.setAttribute("content", "#09090B");
       } else {
         html.classList.remove("dark");
         html.classList.add("light");
         sun.classList.add("hidden");
         moon.classList.remove("hidden");
-        if (meta) meta.setAttribute("content", "#F8FAFC");
+        if (meta) meta.setAttribute("content", "#F4F3EF");
       }
       try { localStorage.setItem(STORAGE_KEY_THEME, mode); } catch {}
     }
 
     // =========================================================
-    // FIREBASE PERSISTENT AUTH & CLEAN FIRESTORE SYNC
+    // FIREBASE PERSISTENT AUTH & FULL DOCUMENT FIRESTORE SYNC
     // =========================================================
     function setSyncPill(mode, errDetail = "") {
       const dot = document.getElementById("sync-dot");
@@ -1386,12 +1567,12 @@
       lastSyncError = errDetail;
 
       if (mode === "restoring") {
-        dot.className = "w-2 h-2 rounded-full bg-cyan-400 animate-pulse";
+        dot.className = "w-2 h-2 rounded-full bg-sky-400 animate-pulse";
         text.textContent = "Restoring session...";
         return;
       }
       if (!currentUser) {
-        dot.className = "w-2 h-2 rounded-full bg-slate-400";
+        dot.className = "w-2 h-2 rounded-full bg-zinc-500";
         text.textContent = "Guest Mode";
         return;
       }
@@ -1399,7 +1580,7 @@
         dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
         text.textContent = "Syncing...";
       } else if (mode === "synced") {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
         text.textContent = "Synced to Cloud";
       } else {
         dot.className = "w-2 h-2 rounded-full bg-rose-500";
@@ -1407,7 +1588,6 @@
       }
     }
 
-    // Full document write WITHOUT { merge: true } so deleted tutors or cleared months never resurrect
     async function persistState() {
       saveLocalState();
       if (!currentUser || !db) return;
@@ -1424,7 +1604,7 @@
       } catch (err) {
         console.error("Firestore write error:", err);
         const msg = err?.code === "permission-denied"
-          ? "Firestore permission denied. In Firebase Console → Firestore Database → Rules, allow authenticated users to read/write /users/{userId}."
+          ? "Firestore permission denied. Allow authenticated users to read/write /users/{userId} in Firestore Rules."
           : (err?.message || "Could not sync to cloud.");
         setSyncPill("error", msg);
         showToast("Cloud sync error — tap status pill", "error");
@@ -1487,9 +1667,7 @@
           fbApp = null;
         }
 
-        const cfg = getActiveFirebaseConfig();
-        fbApp = initializeApp(cfg);
-
+        fbApp = initializeApp(getActiveFirebaseConfig());
         auth = initializeAuth(fbApp, {
           persistence: [
             browserLocalPersistence,
@@ -1540,7 +1718,7 @@
               (err) => {
                 console.error("Firestore snapshot error:", err);
                 const msg = err?.code === "permission-denied"
-                  ? "Firestore permission denied. Update Firestore Rules to allow users/{userId} for authenticated users."
+                  ? "Firestore permission denied. Update Firestore Rules for users/{userId}."
                   : (err?.message || "Failed to load cloud data.");
                 setSyncPill("error", msg);
               }
@@ -1567,7 +1745,7 @@
       const recovery = document.getElementById("auth-apikey-recovery");
 
       if (code.includes("api-key-not-valid")) {
-        box.textContent = "Firebase rejected the API key. Paste your key (or firebaseConfig) below and tap Save & Reconnect.";
+        box.textContent = "Firebase rejected the API key. Paste your key (or firebaseConfig) below and tap Save.";
         box.classList.remove("hidden");
         recovery.classList.remove("hidden");
         return;
@@ -1588,7 +1766,7 @@
     }
 
     // =========================================================
-    // PER-MONTH DUE DATE & 1-TAP CALENDAR REMINDER ENGINE
+    // DUE DATE & 1-TAP CALENDAR REMINDER ENGINE
     // =========================================================
     function getDueInfoForMonth(tutor, year, month) {
       const monthKey = getMonthKey(year, month);
@@ -1597,20 +1775,13 @@
       const dueDay = Number(tutor.dueDay) || 5;
 
       if (pay.status === "paid") {
-        const dtShort = formatPaidDateShort(pay.paidAt);
-        return {
-          type: "paid",
-          label: dtShort ? `Paid ${dtShort} ✓` : "Paid ✓",
-          isOverdue: false,
-          isDueSoon: false,
-          isNotStarted: false
-        };
+        return { type: "paid", label: "SETTLED ✓", isOverdue: false, isDueSoon: false, isNotStarted: false };
       }
 
       if (!hasRec && isBeforeStartMonth(tutor, monthKey)) {
         return {
           type: "not_started",
-          label: `Not Started (Starts ${formatMonthKeyShort(tutor.startMonth)})`,
+          label: `Starts ${formatMonthKeyShort(tutor.startMonth)}`,
           isOverdue: false,
           isDueSoon: false,
           isNotStarted: true
@@ -1729,7 +1900,7 @@
       const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Tuition Fee Tracker//2026//EN",
+        "PRODID:-//Tuition Fee Tracker//Dark Luxury//EN",
         "CALSCALE:GREGORIAN",
         ...events,
         "END:VCALENDAR"
@@ -1750,7 +1921,7 @@
     }
 
     // =========================================================
-    // 6-MONTH INTERACTIVE PAYMENT HISTORY STRIP
+    // 6-MONTH INTERACTIVE HISTORY STRIP (ENDING AT VIEWED MONTH)
     // =========================================================
     function buildHistoryStripHTML(tutor) {
       const pills = [];
@@ -1762,24 +1933,24 @@
         const info = getDueInfoForMonth(tutor, y, m);
         const isCurrent = offset === 0;
 
-        let pillCls = "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/25";
+        let pillCls = "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/25";
         let statusTag = "Due";
         if (pay.status === "paid") {
-          pillCls = "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30";
-          statusTag = "Paid";
+          pillCls = "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/35";
+          statusTag = "Paid (Locked)";
         } else if (pay.status === "partial") {
-          pillCls = "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30";
+          pillCls = "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/35";
           statusTag = "Partial";
         } else if (info.isNotStarted) {
-          pillCls = "bg-slate-200/70 dark:bg-white/[0.04] text-slate-400 dark:text-slate-500 border-slate-300/60 dark:border-white/[0.06]";
+          pillCls = "bg-zinc-200/70 dark:bg-[#18181E] text-zinc-400 dark:text-[#6B6B76] border-zinc-300/60 dark:border-[#272730]";
           statusTag = "Not Started";
         } else if (info.isOverdue) {
-          pillCls = "bg-rose-500/15 text-rose-600 dark:text-rose-300 border-rose-500/30";
+          pillCls = "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/35";
           statusTag = "Overdue";
         }
 
         const ringCls = isCurrent
-          ? "ring-2 ring-indigo-500 dark:ring-cyan-400 font-extrabold scale-[1.03]"
+          ? "ring-2 ring-[#E2C799] font-extrabold"
           : "opacity-80 hover:opacity-100";
 
         pills.push(`
@@ -1789,7 +1960,7 @@
             data-year="${y}"
             data-month="${m}"
             title="${MONTHS_FULL[m]} ${y}: ${statusTag}"
-            class="flex-1 min-w-[44px] py-1 px-1.5 rounded-lg border text-[10px] font-bold text-center transition-all active:scale-95 ${pillCls} ${ringCls}"
+            class="flex-1 min-w-[40px] py-1 px-1 rounded-lg border text-[10px] font-mono font-bold text-center transition-opacity active:scale-95 ${pillCls} ${ringCls}"
           >
             ${MONTHS_SHORT[m]}
           </button>
@@ -1797,10 +1968,10 @@
       }
 
       return `
-        <div class="mt-3">
+        <div class="mt-3.5">
           <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">6-Month History</span>
-            <span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500">Tap any month</span>
+            <span class="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-zinc-400 dark:text-[#8E8E98]">6-Month Ledger</span>
+            <span class="text-[10px] text-zinc-400 dark:text-[#8E8E98]">Tap month</span>
           </div>
           <div class="flex items-center gap-1.5">${pills.join("")}</div>
         </div>
@@ -1808,14 +1979,67 @@
     }
 
     // =========================================================
-    // RENDER: HOME TAB
+    // FINAL PAYMENT CONFIRMATION & EXECUTION
+    // =========================================================
+    function openPaidConfirmationModal(tutor, monthKey, sourceEl) {
+      const existing = getPaymentByKey(monthKey, tutor.id);
+      if (existing.status === "paid" || existing.locked === true) {
+        showToast("This month is permanently locked", "error");
+        return;
+      }
+
+      const nowTime = new Date();
+      pendingPaidContext = { tutor, monthKey, sourceEl };
+
+      document.getElementById("pc-tutor-name").textContent = tutor.name;
+      document.getElementById("pc-subject").textContent = tutor.subject;
+      document.getElementById("pc-month").textContent = formatMonthKeyFull(monthKey);
+      document.getElementById("pc-amount").textContent = formatINR(tutor.fee);
+      document.getElementById("pc-record-time").textContent = `${formatDateFull(getTodayISO(nowTime))} • ${formatTime12h(nowTime)}`;
+
+      openModal("modal-paid-confirm");
+    }
+
+    function executeConfirmedPayment() {
+      if (!pendingPaidContext) return;
+      const { tutor, monthKey, sourceEl } = pendingPaidContext;
+      pendingPaidContext = null;
+      closeModal("modal-paid-confirm");
+
+      const stamp = new Date();
+      const receiptId = generateReceiptId(monthKey);
+
+      const ok = setPayment(monthKey, tutor.id, {
+        status: "paid",
+        paidAmount: Number(tutor.fee),
+        paidAt: getTodayISO(stamp),
+        paidAtISO: stamp.toISOString(),
+        paidTime: formatTime12h(stamp),
+        paidTimestamp: stamp.getTime(),
+        receiptId,
+        locked: true
+      });
+
+      if (ok) {
+        render();
+        showToast(`Receipt #${receiptId} locked ✓`);
+        triggerPaidFeedback(`${tutor.name} • ${formatINR(tutor.fee)} • ${formatMonthKeyShort(monthKey)}`, sourceEl);
+      }
+    }
+
+    // =========================================================
+    // RENDER: TAB 1 — HOME
     // =========================================================
     function renderHome() {
-      document.getElementById("home-month-label").textContent = `${MONTHS_FULL[currentMonth]} ${currentYear}`;
+      const monthFull = `${MONTHS_FULL[currentMonth]} ${currentYear}`;
+      const monthShort = `${MONTHS_SHORT[currentMonth].toUpperCase()} ${currentYear}`;
+      document.getElementById("home-month-label").textContent = monthFull;
+      document.getElementById("hero-month-pill").textContent = `MONTHLY LEDGER • ${monthShort}`;
+
       const isNowMonth = currentYear === now.getFullYear() && currentMonth === now.getMonth();
       document.getElementById("btn-jump-today").classList.toggle("hidden", isNowMonth);
 
-      let totalFee = 0, totalPaid = 0, paidCount = 0, activeTutorCount = 0, overdueCount = 0, soonCount = 0;
+      let totalFee = 0, fullPaidAmt = 0, partialPaidAmt = 0, paidCount = 0, activeTutorCount = 0, overdueCount = 0, soonCount = 0;
       const counts = { all: state.tutors.length, due: 0, partial: 0, paid: 0, overdue: 0 };
 
       state.tutors.forEach((t) => {
@@ -1823,17 +2047,17 @@
         const info = getDueInfoForMonth(t, currentYear, currentMonth);
         const fee = Number(t.fee || 0);
 
-        if (info.isNotStarted) return; // Exclude not-started tutors from this month's totals & due/overdue counts
+        if (info.isNotStarted) return;
 
         activeTutorCount++;
         totalFee += fee;
 
         if (pay.status === "paid") {
-          totalPaid += fee;
+          fullPaidAmt += fee;
           paidCount++;
           counts.paid++;
         } else if (pay.status === "partial") {
-          totalPaid += Math.min(Number(pay.paidAmount || 0), fee);
+          partialPaidAmt += Math.min(Number(pay.paidAmount || 0), fee);
           counts.partial++;
         } else {
           counts.due++;
@@ -1843,17 +2067,19 @@
         else if (info.isDueSoon) { soonCount++; }
       });
 
+      const totalPaid = fullPaidAmt + partialPaidAmt;
       const remaining = Math.max(0, totalFee - totalPaid);
       const pct = totalFee > 0 ? Math.round((totalPaid / totalFee) * 100) : 0;
+      const paidBarPct = totalFee > 0 ? (fullPaidAmt / totalFee) * 100 : 0;
+      const partialBarPct = totalFee > 0 ? (partialPaidAmt / totalFee) * 100 : 0;
 
-      document.getElementById("hero-pill").textContent = `${MONTHS_FULL[currentMonth]} ${currentYear}`;
       document.getElementById("stat-paid-hero").textContent = formatINR(totalPaid);
       document.getElementById("stat-total-hero").textContent = `/ ${formatINR(totalFee)}`;
-      document.getElementById("stat-paid-sub").textContent = `${paidCount} of ${activeTutorCount} active tutors settled`;
+      document.getElementById("stat-paid-sub").textContent = `${paidCount} of ${activeTutorCount} tutors settled`;
       document.getElementById("stat-percent").textContent = `${pct}%`;
 
-      const circ = 238.761;
-      document.getElementById("progress-ring-circle").style.strokeDashoffset = circ - (pct / 100) * circ;
+      document.getElementById("bar-paid").style.width = `${paidBarPct}%`;
+      document.getElementById("bar-partial").style.width = `${partialBarPct}%`;
 
       document.getElementById("stat-total").textContent = formatINR(totalFee);
       document.getElementById("stat-paid").textContent = formatINR(totalPaid);
@@ -1865,7 +2091,7 @@
       document.getElementById("badge-paid").textContent = counts.paid;
       document.getElementById("badge-overdue").textContent = counts.overdue;
 
-      // Smart Overdue / Due-Soon Alert Banner
+      // Smart Overdue / Due-Soon Alert Strip
       const banner = document.getElementById("smart-due-banner");
       const iconWrap = document.getElementById("smart-due-icon-wrap");
       const bTitle = document.getElementById("smart-due-title");
@@ -1873,18 +2099,19 @@
 
       if (overdueCount > 0) {
         banner.className = "rounded-2xl p-3.5 sm:p-4 border border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-200 flex items-center justify-between gap-3";
-        iconWrap.className = "w-9 h-9 rounded-xl bg-rose-500/20 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0";
+        iconWrap.className = "w-9 h-9 rounded-xl bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0";
         bTitle.textContent = `${overdueCount} tuition ${overdueCount === 1 ? "fee is" : "fees are"} overdue in ${MONTHS_SHORT[currentMonth]} ${currentYear}`;
         bSub.textContent = soonCount > 0 ? `Plus ${soonCount} more due within 3 days.` : "Tap Review to inspect overdue tutors.";
       } else if (soonCount > 0) {
         banner.className = "rounded-2xl p-3.5 sm:p-4 border border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-200 flex items-center justify-between gap-3";
-        iconWrap.className = "w-9 h-9 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0";
+        iconWrap.className = "w-9 h-9 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0";
         bTitle.textContent = `${soonCount} tuition ${soonCount === 1 ? "fee" : "fees"} due soon`;
         bSub.textContent = "Due within the next 3 days.";
       } else {
         banner.className = "hidden";
       }
 
+      // Filter & Sort Tutors
       const listEl = document.getElementById("tutor-list");
       const emptyEl = document.getElementById("empty-state");
       const emptyActions = document.getElementById("empty-actions");
@@ -1917,7 +2144,7 @@
         emptyEl.classList.remove("hidden");
         if (state.tutors.length === 0) {
           document.getElementById("empty-title").textContent = "No tutors added yet";
-          document.getElementById("empty-desc").textContent = "Add your tuition teachers to track monthly fees, partial payments, and set 1-tap monthly calendar reminders.";
+          document.getElementById("empty-desc").textContent = "Add your tuition teachers to track monthly fees, lock settled bank-style receipts, and schedule calendar alerts.";
           emptyActions.classList.remove("hidden");
         } else {
           document.getElementById("empty-title").textContent = "No matching tutors";
@@ -1939,85 +2166,143 @@
       const fee = Number(t.fee || 0);
       const paidAmt = Number(pay.paidAmount || 0);
       const rem = Math.max(0, fee - paidAmt);
+      const isPaidLocked = pay.status === "paid" || pay.locked === true;
+      const subCls = getSubjectStyle(t.subject);
 
+      // BANK-RECEIPT STYLE SETTLED TUTOR CARD
+      if (isPaidLocked) {
+        const receiptCode = pay.receiptId || buildDeterministicReceiptId(monthKey, t.id);
+        return `
+          <article class="receipt-card rounded-2xl flex flex-col justify-between">
+            <div class="receipt-top-bar"></div>
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                      <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${subCls}">${escapeHTML(t.subject)}</span>
+                      <span class="font-mono px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider">SETTLED • LOCKED</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-zinc-950 dark:text-[#F5F5F7] truncate">${escapeHTML(t.name)}</h3>
+                    <p class="font-mono text-[11px] text-zinc-500 dark:text-[#8E8E98] mt-0.5">#${escapeHTML(receiptCode)}</p>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="font-money text-lg font-extrabold text-emerald-600 dark:text-emerald-400">${formatINR(fee)}</div>
+                    <div class="font-mono text-[10px] font-bold uppercase text-zinc-400 dark:text-[#8E8E98]">${monthShort}</div>
+                  </div>
+                </div>
+
+                <!-- Perforated Bank Receipt Divider -->
+                <div class="mt-3.5 pt-3 receipt-perforation">
+                  <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1 select-none">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        <span class="font-mono text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 truncate">PAID & PERMANENTLY LOCKED</span>
+                      </div>
+                    </div>
+                    <div class="font-money text-[11px] font-semibold text-emerald-700/85 dark:text-emerald-300/85 truncate">
+                      Cleared on ${escapeHTML(formatPaidDisplay(pay))}
+                    </div>
+                  </div>
+                </div>
+
+                ${buildHistoryStripHTML(t)}
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[#DDDAD3] dark:border-[#272730] flex items-center justify-between gap-2">
+                <button type="button" data-action="set-reminder" data-id="${t.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold ${t.reminderSet ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : "lux-elevated text-zinc-700 dark:text-[#F5F5F7] hover:border-[#E2C799]"} transition-colors active:scale-95">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                  <span>${t.reminderSet ? "Alert Set ✓" : "Google Cal"}</span>
+                </button>
+
+                <div class="flex items-center gap-1">
+                  <button type="button" data-action="edit-tutor" data-id="${t.id}" title="Edit Tutor" class="p-2 rounded-lg text-zinc-400 hover:text-[#E2C799] hover:bg-zinc-100 dark:hover:bg-[#18181E] transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                  </button>
+                  <button type="button" data-action="delete-tutor" data-id="${t.id}" title="Delete Tutor" class="p-2 rounded-lg text-zinc-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      // ACTIVE (DUE / PARTIAL / NOT STARTED) LUXURY CARD
       const duePillCls =
-        info.type === "paid" ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" :
-        info.type === "not_started" ? "bg-slate-200/80 dark:bg-white/[0.07] text-slate-500 dark:text-slate-400" :
-        info.type === "overdue" ? "bg-rose-500/15 text-rose-600 dark:text-rose-300" :
-        info.type === "soon" ? "bg-amber-500/15 text-amber-700 dark:text-amber-300" :
-        "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300";
+        info.type === "not_started" ? "bg-zinc-200 dark:bg-[#18181E] text-zinc-500 dark:text-[#8E8E98]" :
+        info.type === "overdue" ? "bg-rose-500/15 text-rose-600 dark:text-rose-400" :
+        info.type === "soon" ? "bg-amber-500/15 text-amber-700 dark:text-amber-400" :
+        "bg-sky-500/15 text-sky-600 dark:text-sky-400";
 
       const segBtn = (val, label) => {
         const active = !info.isNotStarted && pay.status === val;
-        let cls = "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
-        if (active && val === "due") cls = "bg-rose-600 text-white shadow-sm";
-        if (active && val === "partial") cls = "bg-amber-500 text-slate-950 shadow-sm";
-        if (active && val === "paid") cls = "bg-emerald-600 text-white shadow-sm";
-        return `<button type="button" data-action="set-status" data-status="${val}" data-id="${t.id}" data-month="${monthKey}" class="flex-1 py-2 rounded-xl text-xs font-bold transition-all ${cls}">${label}</button>`;
+        let cls = "text-zinc-500 dark:text-[#8E8E98] hover:text-zinc-950 dark:hover:text-white";
+        if (active && val === "due") cls = "bg-rose-600 text-white shadow-[0_2px_0_#9F1239]";
+        if (active && val === "partial") cls = "bg-amber-500 text-[#09090B] shadow-[0_2px_0_#B45309]";
+        if (val === "paid") cls = "neopop-emerald !shadow-[0_2px_0_#059669]";
+        return `<button type="button" data-action="set-status" data-status="${val}" data-id="${t.id}" data-month="${monthKey}" class="flex-1 py-2 rounded-lg text-xs font-extrabold transition-all active:translate-y-[1px] ${cls}">${label}</button>`;
       };
 
       const partialBox = pay.status === "partial" ? `
-        <div class="mt-3 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-2">
+        <div class="mt-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="text-xs font-bold text-amber-700 dark:text-amber-300">Paid ₹</span>
-            <input type="number" min="0" max="${fee}" value="${paidAmt}" data-action="partial-input" data-id="${t.id}" data-month="${monthKey}" class="w-24 px-2.5 py-1 rounded-lg bg-white dark:bg-[#070913] border border-amber-500/40 font-money text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <input type="number" min="0" max="${fee}" value="${paidAmt}" data-action="partial-input" data-id="${t.id}" data-month="${monthKey}" class="w-24 px-2.5 py-1 rounded-lg bg-white dark:bg-[#09090B] border border-amber-500/40 font-money text-xs font-bold focus:outline-none focus:border-amber-500" />
           </div>
-          <span class="font-money px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 text-[11px] font-bold">
+          <span class="font-money px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-800 dark:text-amber-200 text-[11px] font-bold">
             Left: ${formatINR(rem)}
           </span>
         </div>
       ` : "";
 
-      const paidDateShort = pay.status === "paid" && pay.paidAt ? `Paid ${formatPaidDateShort(pay.paidAt)}` : "";
-
       return `
-        <article class="glass-card glass-hover rounded-3xl p-4 sm:p-5 flex flex-col justify-between ${info.isNotStarted ? "opacity-80" : ""}">
+        <article class="lux-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between ${info.isNotStarted ? "opacity-75" : ""}">
           <div>
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${getSubjectColor(t.subject)}">${escapeHTML(t.subject)}</span>
-                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${duePillCls}">${escapeHTML(info.label)}</span>
+                  <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${subCls}">${escapeHTML(t.subject)}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${duePillCls}">${escapeHTML(info.label)}</span>
                 </div>
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(t.name)}</h3>
-                ${t.note ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeHTML(t.note)}</p>` : ""}
+                <h3 class="text-base font-extrabold text-zinc-950 dark:text-[#F5F5F7] truncate">${escapeHTML(t.name)}</h3>
+                ${t.note ? `<p class="font-mono text-[11px] text-zinc-500 dark:text-[#8E8E98] mt-0.5 truncate">${escapeHTML(t.note)}</p>` : ""}
               </div>
               <div class="text-right shrink-0">
-                <div class="font-money text-lg font-extrabold text-slate-900 dark:text-white">${formatINR(fee)}</div>
-                <div class="text-[10px] font-semibold text-slate-400">per month</div>
+                <div class="font-money text-lg font-extrabold text-zinc-950 dark:text-[#F5F5F7]">${formatINR(fee)}</div>
+                <div class="font-mono text-[10px] text-zinc-400 dark:text-[#8E8E98]">/ month</div>
               </div>
             </div>
 
             ${partialBox}
 
-            <!-- Active Month Label + Segmented Control -->
             <div class="mt-3.5">
               <div class="flex items-center justify-between mb-1.5 px-0.5">
-                <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${monthShort} Status</span>
-                ${paidDateShort ? `<span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">${paidDateShort}</span>` : ""}
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-[#8E8E98]">${monthShort} Status</span>
               </div>
-              <div class="p-1 rounded-2xl bg-slate-100 dark:bg-[#070913]/80 border border-slate-200/70 dark:border-white/[0.06] flex items-center gap-1">
+              <div class="p-1.5 rounded-xl lux-elevated flex items-center gap-1.5">
                 ${segBtn("due", "Due")}
                 ${segBtn("partial", "Partial")}
                 ${segBtn("paid", "Paid ✓")}
               </div>
             </div>
 
-            <!-- 6-Month Interactive Payment History Strip -->
             ${buildHistoryStripHTML(t)}
           </div>
 
-          <div class="mt-3.5 pt-3 border-t border-slate-200/70 dark:border-white/[0.07] flex items-center justify-between gap-2">
-            <button type="button" data-action="set-reminder" data-id="${t.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold ${t.reminderSet ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" : "bg-indigo-500/15 text-indigo-600 dark:text-cyan-300 hover:bg-indigo-500/25"} transition-all active:scale-95">
+          <div class="mt-4 pt-3 border-t border-[#DDDAD3] dark:border-[#272730] flex items-center justify-between gap-2">
+            <button type="button" data-action="set-reminder" data-id="${t.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold ${t.reminderSet ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : "lux-elevated text-zinc-700 dark:text-[#F5F5F7] hover:border-[#E2C799]"} transition-colors active:scale-95">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-              <span>${t.reminderSet ? "Reminder Set ✓" : "Set Monthly Reminder"}</span>
+              <span>${t.reminderSet ? "Alert Set ✓" : "Google Cal"}</span>
             </button>
 
             <div class="flex items-center gap-1">
-              <button type="button" data-action="edit-tutor" data-id="${t.id}" title="Edit Tutor" class="p-2 rounded-xl text-slate-400 hover:text-indigo-500 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors">
+              <button type="button" data-action="edit-tutor" data-id="${t.id}" title="Edit Tutor" class="p-2 rounded-lg text-zinc-400 hover:text-[#E2C799] hover:bg-zinc-100 dark:hover:bg-[#18181E] transition-colors">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
               </button>
-              <button type="button" data-action="delete-tutor" data-id="${t.id}" title="Delete Tutor" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors">
+              <button type="button" data-action="delete-tutor" data-id="${t.id}" title="Delete Tutor" class="p-2 rounded-lg text-zinc-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
               </button>
             </div>
@@ -2027,7 +2312,7 @@
     }
 
     // =========================================================
-    // RENDER: CALENDAR TAB
+    // RENDER: TAB 2 — CALENDAR
     // =========================================================
     function renderCalendar() {
       const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
@@ -2036,7 +2321,7 @@
 
       const monthFullTitle = `${MONTHS_FULL[currentMonth]} ${currentYear}`;
       document.getElementById("cal-month-title").textContent = monthFullTitle;
-      document.getElementById("cal-schedule-heading").textContent = `Monthly Due Schedule • ${monthFullTitle}`;
+      document.getElementById("cal-schedule-heading").textContent = `Due Schedule • ${monthFullTitle}`;
 
       const byDay = {};
       const dueDaysSet = new Set();
@@ -2064,7 +2349,7 @@
       const isThisMonth = currentYear === today.getFullYear() && currentMonth === today.getMonth();
 
       let cells = "";
-      for (let i = 0; i < firstWeekday; i++) cells += `<div class="h-14 sm:h-16"></div>`;
+      for (let i = 0; i < firstWeekday; i++) cells += `<div class="h-13 sm:h-15"></div>`;
 
       for (let d = 1; d <= daysInMonth; d++) {
         const items = byDay[d] || [];
@@ -2076,26 +2361,26 @@
           dots = `<div class="flex items-center justify-center gap-1 mt-1.5">` +
             items.slice(0, 4).map(({ pay, info }) => {
               const c = pay.status === "paid" ? "dot-emerald" :
-                        info.isNotStarted ? "dot-slate" :
+                        info.isNotStarted ? "dot-muted" :
                         info.isOverdue ? "dot-rose" :
-                        pay.status === "partial" ? "dot-amber" : "dot-cyan";
-              return `<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${c}"></span>`;
+                        pay.status === "partial" ? "dot-amber" : "dot-sky";
+              return `<span class="w-1.5 h-1.5 rounded-full ${c}"></span>`;
             }).join("") +
             (items.length > 4 ? `<span class="text-[9px] font-bold opacity-70">+</span>` : "") +
           `</div>`;
         }
 
         const cls = isSel
-          ? "bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-glow border-indigo-400/60"
+          ? "bg-[#E2C799] text-[#09090B] border-[#E2C799] shadow-[0_3px_0_#9E7F47]"
           : isToday
-          ? "bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border-cyan-400/70 ring-1 ring-cyan-400/60"
+          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/50"
           : items.length > 0
-          ? "bg-slate-100/80 dark:bg-white/[0.05] hover:bg-slate-200/70 dark:hover:bg-white/[0.1] text-slate-900 dark:text-white border-slate-200/80 dark:border-white/[0.08]"
-          : "hover:bg-slate-100/70 dark:hover:bg-white/[0.04] text-slate-500 dark:text-slate-400 border-transparent";
+          ? "lux-elevated text-zinc-900 dark:text-[#F5F5F7] hover:border-[#E2C799]/50"
+          : "hover:bg-zinc-100 dark:hover:bg-[#18181E] text-zinc-500 dark:text-[#8E8E98] border-transparent";
 
         cells += `
-          <button type="button" data-cal-day="${d}" class="h-14 sm:h-16 rounded-2xl border flex flex-col items-center justify-center p-1 transition-all active:scale-95 ${cls}">
-            <span class="text-xs sm:text-sm font-extrabold tabular-nums leading-none">${d}</span>
+          <button type="button" data-cal-day="${d}" class="h-13 sm:h-15 py-2 rounded-xl border flex flex-col items-center justify-center transition-colors active:scale-95 ${cls}">
+            <span class="font-money text-xs sm:text-sm font-extrabold leading-none">${d}</span>
             ${dots}
           </button>
         `;
@@ -2109,23 +2394,23 @@
 
       if (dayItems.length === 0) {
         detailEl.innerHTML = `
-          <div class="glass-card rounded-3xl p-5 border-dashed flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <div class="lux-card rounded-2xl p-5 border-dashed flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <div>
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Due on ${dayTitle}</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">No tuition fees scheduled for this date.</p>
+              <h3 class="text-sm font-extrabold text-zinc-950 dark:text-[#F5F5F7]">Due on ${dayTitle}</h3>
+              <p class="text-xs text-zinc-500 dark:text-[#8E8E98] mt-0.5">No tuition fees scheduled for this date.</p>
             </div>
-            <button type="button" data-action="add-tutor-day" data-day="${selectedCalDay}" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-xs font-bold shadow-glow active:scale-95 transition-all shrink-0">
-              <span>+ Add Tutor Due on ${formatOrdinal(selectedCalDay)}</span>
+            <button type="button" data-action="add-tutor-day" data-day="${selectedCalDay}" class="neopop-emerald px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider shrink-0">
+              + Add Tutor Due on ${formatOrdinal(selectedCalDay)}
             </button>
           </div>
         `;
       } else {
         detailEl.innerHTML = `
           <div class="flex items-center justify-between gap-2 px-1">
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Due on ${dayTitle}</h3>
-            <button type="button" data-action="add-tutor-day" data-day="${selectedCalDay}" class="text-xs font-bold text-indigo-600 dark:text-cyan-400 hover:underline">+ Add for this day</button>
+            <h3 class="text-sm font-extrabold text-zinc-950 dark:text-[#F5F5F7]">Due on ${dayTitle}</h3>
+            <button type="button" data-action="add-tutor-day" data-day="${selectedCalDay}" class="text-xs font-bold text-[#9E7F47] dark:text-[#E2C799] hover:underline">+ Add for this day</button>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${dayItems.map(({ tutor }) => buildTutorCardHTML(tutor)).join("")}
           </div>
         `;
@@ -2135,28 +2420,28 @@
       document.getElementById("cal-schedule-count").textContent = `${state.tutors.length} ${state.tutors.length === 1 ? "tutor" : "tutors"}`;
 
       if (state.tutors.length === 0) {
-        schedEl.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400 py-3 text-center">Add tutors to view your chronological monthly due schedule.</p>`;
+        schedEl.innerHTML = `<p class="text-xs text-zinc-500 dark:text-[#8E8E98] py-3 text-center">Add tutors to view your chronological monthly due schedule.</p>`;
       } else {
         const sorted = [...state.tutors].sort((a, b) => clampDay(currentYear, currentMonth, a.dueDay) - clampDay(currentYear, currentMonth, b.dueDay));
         schedEl.innerHTML = sorted.map((t) => {
           const day = clampDay(currentYear, currentMonth, t.dueDay);
           const pay = getPayment(currentYear, currentMonth, t.id);
           const info = getDueInfoForMonth(t, currentYear, currentMonth);
-          const dotCls = pay.status === "paid" ? "dot-emerald" : info.isNotStarted ? "dot-slate" : info.isOverdue ? "dot-rose" : pay.status === "partial" ? "dot-amber" : "dot-cyan";
+          const dotCls = pay.status === "paid" ? "dot-emerald" : info.isNotStarted ? "dot-muted" : info.isOverdue ? "dot-rose" : pay.status === "partial" ? "dot-amber" : "dot-sky";
           return `
-            <button type="button" data-cal-day="${day}" class="w-full p-3 rounded-2xl bg-slate-100/70 hover:bg-slate-200/70 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-slate-200/60 dark:border-white/[0.06] flex items-center justify-between gap-3 text-left transition-all">
+            <button type="button" data-cal-day="${day}" class="w-full p-3 rounded-xl lux-elevated hover:border-[#E2C799]/50 flex items-center justify-between gap-3 text-left transition-colors">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-cyan-300 flex flex-col items-center justify-center shrink-0">
-                  <span class="text-[9px] font-bold uppercase leading-none">${MONTHS_SHORT[currentMonth]}</span>
-                  <span class="font-money text-sm font-extrabold leading-tight">${day}</span>
+                <div class="w-10 h-10 rounded-lg bg-white dark:bg-[#121216] border border-[#DDDAD3] dark:border-[#272730] flex flex-col items-center justify-center shrink-0">
+                  <span class="font-mono text-[9px] font-bold uppercase text-zinc-500 dark:text-[#8E8E98] leading-none">${MONTHS_SHORT[currentMonth]}</span>
+                  <span class="font-money text-sm font-extrabold text-zinc-950 dark:text-[#F5F5F7] leading-tight">${day}</span>
                 </div>
                 <div class="min-w-0">
-                  <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(t.name)}</div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHTML(t.subject)} • ${escapeHTML(info.label)}</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-zinc-950 dark:text-[#F5F5F7] truncate">${escapeHTML(t.name)}</div>
+                  <div class="text-[11px] text-zinc-500 dark:text-[#8E8E98] truncate">${escapeHTML(t.subject)} • ${escapeHTML(info.label)}</div>
                 </div>
               </div>
               <div class="flex items-center gap-2.5 shrink-0">
-                <span class="font-money text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">${formatINR(t.fee)}</span>
+                <span class="font-money text-xs sm:text-sm font-extrabold text-zinc-950 dark:text-[#F5F5F7]">${formatINR(t.fee)}</span>
                 <span class="w-2.5 h-2.5 rounded-full ${dotCls}"></span>
               </div>
             </button>
@@ -2166,7 +2451,92 @@
     }
 
     // =========================================================
-    // RENDER: REMINDERS TAB
+    // RENDER: TAB 3 — RECORDS (CLEARED FEE RECEIPT LEDGER)
+    // =========================================================
+    function renderRecords() {
+      const allRecs = getAllClearedRecords();
+      const totalAmt = allRecs.reduce((sum, r) => sum + Number(r.amount || 0), 0);
+      const curKey = getMonthKey(now.getFullYear(), now.getMonth());
+      const curMonthAmt = allRecs
+        .filter((r) => r.monthKey === curKey)
+        .reduce((sum, r) => sum + Number(r.amount || 0), 0);
+
+      document.getElementById("rec-total-cleared").textContent = formatINR(totalAmt);
+      document.getElementById("rec-total-count").textContent = allRecs.length;
+      document.getElementById("rec-current-month-cleared").textContent = formatINR(curMonthAmt);
+
+      // Populate Month Filter
+      const monthSel = document.getElementById("records-filter-month");
+      const prevVal = monthSel.value || "all";
+      const uniqueMonths = Array.from(new Set(allRecs.map((r) => r.monthKey))).sort((a, b) => b.localeCompare(a));
+      monthSel.innerHTML = `<option value="all">All Months (${uniqueMonths.length})</option>` +
+        uniqueMonths.map((mk) => `<option value="${mk}">${escapeHTML(formatMonthKeyFull(mk))}</option>`).join("");
+      monthSel.value = uniqueMonths.includes(prevVal) ? prevVal : "all";
+
+      const selectedMonth = monthSel.value;
+      const q = (document.getElementById("records-search").value || "").trim().toLowerCase();
+
+      const filtered = allRecs.filter((r) => {
+        if (selectedMonth !== "all" && r.monthKey !== selectedMonth) return false;
+        if (q) {
+          const hay = `${r.tutorName} ${r.subject} ${r.receiptId} ${formatMonthKeyFull(r.monthKey)} ${r.paidAtDisplay}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById("records-list");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="md:col-span-2 lux-card rounded-2xl p-10 text-center border-dashed">
+            <div class="w-12 h-12 mx-auto rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 flex items-center justify-center mb-3">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <p class="text-sm font-extrabold text-zinc-900 dark:text-[#F5F5F7]">No cleared fee receipts found</p>
+            <p class="text-xs text-zinc-500 dark:text-[#8E8E98] mt-1">Once you confirm and lock a payment, its permanent bank receipt will appear here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((r) => {
+        const subCls = getSubjectStyle(r.subject);
+        return `
+          <article class="receipt-card rounded-2xl">
+            <div class="receipt-top-bar"></div>
+            <div class="p-4 sm:p-5 space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                    <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${subCls}">${escapeHTML(r.subject)}</span>
+                    <span class="font-mono px-2 py-0.5 rounded-md lux-elevated text-[10px] font-bold text-zinc-700 dark:text-[#E2C799]">${escapeHTML(formatMonthKeyFull(r.monthKey))}</span>
+                  </div>
+                  <h4 class="text-base font-extrabold text-zinc-950 dark:text-[#F5F5F7] truncate">${escapeHTML(r.tutorName)}</h4>
+                  <p class="font-mono text-[11px] text-zinc-500 dark:text-[#8E8E98] mt-0.5">#${escapeHTML(r.receiptId)}</p>
+                </div>
+
+                <div class="text-right shrink-0">
+                  <span class="font-money text-lg font-extrabold text-emerald-600 dark:text-emerald-400">${formatINR(r.amount)}</span>
+                </div>
+              </div>
+
+              <div class="pt-3 receipt-perforation flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-money text-[11px] font-semibold text-zinc-500 dark:text-[#8E8E98]">
+                  Cleared: ${escapeHTML(r.paidAtDisplay)}
+                </span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-extrabold uppercase tracking-wider">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  PERMANENTLY LOCKED
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================
+    // RENDER: TAB 4 — REMINDERS
     // =========================================================
     function renderReminders() {
       const currentTime = state.settings.reminderTime || "09:00";
@@ -2175,37 +2545,40 @@
       document.querySelectorAll(".time-preset-btn").forEach((btn) => {
         const active = btn.dataset.presetTime === currentTime;
         btn.className = active
-          ? "time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white border border-indigo-500 shadow-glow transition-all"
-          : "time-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10 transition-all";
+          ? "time-preset-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#E2C799] text-[#09090B] border border-[#E2C799] transition-colors"
+          : "time-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold lux-elevated text-zinc-700 dark:text-[#F5F5F7] transition-colors";
       });
 
       const listEl = document.getElementById("reminders-list");
       if (state.tutors.length === 0) {
         listEl.innerHTML = `
-          <div class="glass-card rounded-3xl p-8 text-center border-dashed">
-            <p class="text-sm font-bold text-slate-600 dark:text-slate-300">No tutors yet</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tap the + button below to add tutors and set monthly reminders.</p>
+          <div class="lux-card rounded-2xl p-8 text-center border-dashed">
+            <p class="text-sm font-bold text-zinc-700 dark:text-[#F5F5F7]">No tutors yet</p>
+            <p class="text-xs text-zinc-500 dark:text-[#8E8E98] mt-1">Tap the + button below to add tutors and schedule monthly reminders.</p>
           </div>
         `;
         return;
       }
 
       const sorted = [...state.tutors].sort((a, b) => (a.dueDay || 5) - (b.dueDay || 5));
-      listEl.innerHTML = sorted.map((t) => `
-        <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${getSubjectColor(t.subject)}">${escapeHTML(t.subject)}</span>
-              <span class="text-[11px] font-bold text-cyan-600 dark:text-cyan-300">Every ${formatOrdinal(t.dueDay)}</span>
+      listEl.innerHTML = sorted.map((t) => {
+        const subCls = getSubjectStyle(t.subject);
+        return `
+          <div class="lux-card rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${subCls}">${escapeHTML(t.subject)}</span>
+                <span class="font-mono text-[11px] font-bold text-[#9E7F47] dark:text-[#E2C799]">Every ${formatOrdinal(t.dueDay)}</span>
+              </div>
+              <h4 class="text-sm font-extrabold text-zinc-950 dark:text-[#F5F5F7] mt-1 truncate">${escapeHTML(t.name)}</h4>
+              <p class="font-money text-xs font-bold text-zinc-500 dark:text-[#8E8E98]">${formatINR(t.fee)} / month</p>
             </div>
-            <h4 class="text-sm font-extrabold text-slate-900 dark:text-white mt-1 truncate">${escapeHTML(t.name)}</h4>
-            <p class="font-money text-xs font-bold text-slate-500 dark:text-slate-400">${formatINR(t.fee)} / month</p>
+            <button type="button" data-action="set-reminder" data-id="${t.id}" class="${t.reminderSet ? "px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : "neopop-gold px-3.5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider"} shrink-0">
+              ${t.reminderSet ? "Reminder Set ✓" : "Google Cal"}
+            </button>
           </div>
-          <button type="button" data-action="set-reminder" data-id="${t.id}" class="px-3.5 py-2.5 rounded-xl text-xs font-bold ${t.reminderSet ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" : "bg-indigo-600 hover:bg-indigo-500 text-white shadow-glow"} transition-all active:scale-95 shrink-0">
-            ${t.reminderSet ? "Reminder Set ✓" : "Add to Google Cal"}
-          </button>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     // =========================================================
@@ -2213,22 +2586,24 @@
     // =========================================================
     function switchTab(tab) {
       activeTab = tab;
-      ["home", "calendar", "reminders", "account"].forEach((t) => {
+      ["home", "calendar", "records", "reminders", "account"].forEach((t) => {
         document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
       });
 
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         const isAct = btn.dataset.nav === tab;
         btn.className = isAct
-          ? "nav-btn flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-indigo-600 dark:text-cyan-400 bg-indigo-500/10 dark:bg-cyan-400/10 transition-all"
-          : "nav-btn flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all";
+          ? "nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl bg-[#E2C799]/20 text-[#9E7F47] dark:text-[#E2C799] transition-colors"
+          : "nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-500 dark:text-[#8E8E98] hover:text-zinc-950 dark:hover:text-[#F5F5F7] transition-colors";
       });
+
       render();
     }
 
     function render() {
       if (activeTab === "home") renderHome();
       else if (activeTab === "calendar") renderCalendar();
+      else if (activeTab === "records") renderRecords();
       else if (activeTab === "reminders") renderReminders();
     }
 
@@ -2254,13 +2629,12 @@
       document.getElementById("input-subject").value = tutor ? tutor.subject : "";
       document.getElementById("input-fee").value = tutor ? tutor.fee : "";
       document.getElementById("input-due-day").value = tutor ? (tutor.dueDay || 5) : presetDay;
-      // Default startMonth to currently viewed month when creating a new tutor; keep existing value (or blank) when editing
       document.getElementById("input-start-month").value = tutor
         ? (tutor.startMonth || "")
         : getMonthKey(currentYear, currentMonth);
       document.getElementById("input-note").value = tutor ? (tutor.note || "") : "";
       openModal("modal-tutor");
-      setTimeout(() => document.getElementById("input-name").focus(), 100);
+      setTimeout(() => document.getElementById("input-name").focus(), 90);
     }
 
     function openConfirm(title, message, onOk, okText = "Confirm") {
@@ -2280,35 +2654,37 @@
       });
 
       document.getElementById("btn-sync-pill").addEventListener("click", () => {
-        if (!authResolved) {
-          showToast("Restoring your saved session...");
-          return;
-        }
-        if (lastSyncError) {
-          openConfirm("Cloud Sync Info", lastSyncError, null, "Got it");
-        } else if (!currentUser) {
-          document.getElementById("auth-error-box").classList.add("hidden");
-          openModal("modal-auth");
-        } else {
-          showToast("Synced live with Cloud ✓");
-        }
+        if (!authResolved) { showToast("Restoring your saved session..."); return; }
+        if (lastSyncError) { openConfirm("Cloud Sync Info", lastSyncError, null, "Got it"); }
+        else if (!currentUser) { document.getElementById("auth-error-box").classList.add("hidden"); openModal("modal-auth"); }
+        else { showToast("Synced live with Cloud ✓"); }
       });
 
       document.getElementById("btn-header-account").addEventListener("click", () => {
         if (currentUser) switchTab("account");
-        else {
-          document.getElementById("auth-error-box").classList.add("hidden");
-          openModal("modal-auth");
-        }
+        else { document.getElementById("auth-error-box").classList.add("hidden"); openModal("modal-auth"); }
       });
 
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => switchTab(btn.dataset.nav));
       });
 
-      document.getElementById("btn-fab-add").addEventListener("click", () => openTutorModal(null, activeTab === "calendar" ? selectedCalDay : 5));
-      document.getElementById("btn-add-tutor-top").addEventListener("click", () => openTutorModal());
-      document.getElementById("btn-empty-add").addEventListener("click", () => openTutorModal());
+      document.getElementById("btn-hero-records").addEventListener("click", () => switchTab("records"));
+      document.getElementById("records-search").addEventListener("input", renderRecords);
+      document.getElementById("records-filter-month").addEventListener("change", renderRecords);
+
+      document.getElementById("btn-pc-cancel").addEventListener("click", () => {
+        pendingPaidContext = null;
+        closeModal("modal-paid-confirm");
+        render();
+      });
+      document.getElementById("btn-pc-confirm").addEventListener("click", executeConfirmedPayment);
+
+      const openAdd = () => openTutorModal(null, activeTab === "calendar" ? selectedCalDay : 5);
+      document.getElementById("btn-fab-add").addEventListener("click", openAdd);
+      document.getElementById("btn-add-tutor-top").addEventListener("click", openAdd);
+      document.getElementById("btn-empty-add").addEventListener("click", openAdd);
+
       document.getElementById("btn-load-samples").addEventListener("click", () => {
         const curKey = getMonthKey(currentYear, currentMonth);
         state.tutors = [
@@ -2366,7 +2742,6 @@
       document.getElementById("btn-cal-prev").addEventListener("click", prevMonth);
       document.getElementById("btn-cal-next").addEventListener("click", nextMonth);
       document.getElementById("btn-cal-today").addEventListener("click", jumpToday);
-
       document.getElementById("btn-banner-review").addEventListener("click", () => switchTab("calendar"));
 
       const onCalDayClick = (e) => {
@@ -2384,8 +2759,8 @@
         activeFilter = btn.dataset.filter;
         document.querySelectorAll(".filter-chip").forEach((c) => {
           c.className = c.dataset.filter === activeFilter
-            ? "filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-glow"
-            : "filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all glass-card text-slate-600 dark:text-slate-300";
+            ? "filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-colors bg-[#E2C799] text-[#09090B] border border-[#E2C799]"
+            : "filter-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors lux-card text-zinc-600 dark:text-[#8E8E98]";
         });
         renderHome();
       });
@@ -2425,22 +2800,40 @@
           const targetMonthKey = btn.dataset.month || getMonthKey(currentYear, currentMonth);
           const next = btn.dataset.status;
           const prev = getPaymentByKey(targetMonthKey, id);
-          const fullLabel = formatMonthKeyFull(targetMonthKey);
-          const shortLabel = formatMonthKeyShort(targetMonthKey);
+
+          if (prev.status === "paid" || prev.locked === true) {
+            showToast("This month is permanently locked", "error");
+            return;
+          }
 
           if (next === "paid") {
-            const wasAlreadyPaid = prev.status === "paid";
-            setPayment(targetMonthKey, id, { status: "paid", paidAmount: Number(tutor.fee), paidAt: getTodayISO() });
-            showToast(`Marked Paid for ${fullLabel} ✓`);
-            if (!wasAlreadyPaid) {
-              triggerPaidFeedback(`${formatINR(tutor.fee)} • Paid for ${shortLabel}`, btn);
-            }
+            openPaidConfirmationModal(tutor, targetMonthKey, btn);
+            return;
           } else if (next === "due") {
-            setPayment(targetMonthKey, id, { status: "due", paidAmount: 0, paidAt: "" });
-            showToast(`${tutor.name} marked Due for ${fullLabel}`);
+            setPayment(targetMonthKey, id, {
+              status: "due",
+              paidAmount: 0,
+              paidAt: "",
+              paidAtISO: "",
+              paidTime: "",
+              paidTimestamp: 0,
+              receiptId: "",
+              locked: false
+            });
+            showToast(`${tutor.name} marked Due for ${formatMonthKeyFull(targetMonthKey)}`);
           } else if (next === "partial") {
             const amt = prev.status === "partial" && prev.paidAmount ? prev.paidAmount : Math.floor(Number(tutor.fee) / 2);
-            setPayment(targetMonthKey, id, { status: "partial", paidAmount: amt, paidAt: getTodayISO() });
+            const st = new Date();
+            setPayment(targetMonthKey, id, {
+              status: "partial",
+              paidAmount: amt,
+              paidAt: getTodayISO(st),
+              paidAtISO: st.toISOString(),
+              paidTime: formatTime12h(st),
+              paidTimestamp: st.getTime(),
+              receiptId: "",
+              locked: false
+            });
           }
           render();
         } else if (action === "set-reminder") {
@@ -2450,11 +2843,13 @@
         } else if (action === "delete-tutor") {
           openConfirm(
             "Delete Tutor?",
-            `Remove "${tutor.name}" and all their payment history?`,
+            `Remove "${tutor.name}" from active tutors? Locked paid receipts will remain safe in your Records archive.`,
             () => {
               state.tutors = state.tutors.filter((t) => t.id !== id);
               Object.keys(state.payments).forEach((k) => {
-                if (state.payments[k]?.[id]) delete state.payments[k][id];
+                if (state.payments[k]?.[id] && state.payments[k][id].status !== "paid") {
+                  delete state.payments[k][id];
+                }
               });
               persistState();
               render();
@@ -2476,21 +2871,34 @@
         const targetMonthKey = inp.dataset.month || getMonthKey(currentYear, currentMonth);
         const tutor = state.tutors.find((t) => t.id === id);
         if (!tutor) return;
+
+        const prev = getPaymentByKey(targetMonthKey, id);
+        if (prev.status === "paid" || prev.locked === true) {
+          showToast("This month is permanently locked", "error");
+          render();
+          return;
+        }
+
         const fee = Number(tutor.fee || 0);
         const val = Math.max(0, Number(inp.value || 0));
-        const prev = getPaymentByKey(targetMonthKey, id);
 
         if (val >= fee) {
-          setPayment(targetMonthKey, id, { status: "paid", paidAmount: fee, paidAt: getTodayISO() });
-          showToast(`Full fee paid for ${formatMonthKeyFull(targetMonthKey)} ✓`);
-          if (prev.status !== "paid") {
-            triggerPaidFeedback(`${formatINR(fee)} • Paid for ${formatMonthKeyShort(targetMonthKey)}`, inp);
-          }
+          openPaidConfirmationModal(tutor, targetMonthKey, inp);
         } else {
-          setPayment(targetMonthKey, id, { status: "partial", paidAmount: val, paidAt: getTodayISO() });
-          showToast(`Saved partial (${formatINR(val)}) for ${formatMonthKeyShort(targetMonthKey)}`);
+          const st = new Date();
+          setPayment(targetMonthKey, id, {
+            status: "partial",
+            paidAmount: val,
+            paidAt: getTodayISO(st),
+            paidAtISO: st.toISOString(),
+            paidTime: formatTime12h(st),
+            paidTimestamp: st.getTime(),
+            receiptId: "",
+            locked: false
+          });
+          showToast(`Saved partial (${formatINR(val)})`);
+          render();
         }
-        render();
       };
       document.getElementById("tutor-list").addEventListener("change", onPartialChange);
       document.getElementById("calendar-day-detail").addEventListener("change", onPartialChange);
@@ -2547,7 +2955,7 @@
         e.target.value = "";
       });
 
-      // Auth Modal & API Key Auto-Extract Recovery
+      // Auth & API Key Recovery
       document.getElementById("close-modal-auth").addEventListener("click", () => closeModal("modal-auth"));
       document.getElementById("btn-continue-guest").addEventListener("click", () => {
         closeModal("modal-auth");
@@ -2593,16 +3001,16 @@
 
       tabIn.addEventListener("click", () => {
         authMode = "signin";
-        tabIn.className = "py-2 rounded-xl text-xs font-bold bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition-all";
-        tabUp.className = "py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 transition-all";
+        tabIn.className = "py-2 rounded-lg text-xs font-extrabold bg-[#E2C799] text-[#09090B] transition-colors";
+        tabUp.className = "py-2 rounded-lg text-xs font-bold text-zinc-500 dark:text-[#8E8E98] transition-colors";
         nameFld.classList.add("hidden");
         subBtn.textContent = "Sign In";
         document.getElementById("auth-error-box").classList.add("hidden");
       });
       tabUp.addEventListener("click", () => {
         authMode = "signup";
-        tabUp.className = "py-2 rounded-xl text-xs font-bold bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition-all";
-        tabIn.className = "py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 transition-all";
+        tabUp.className = "py-2 rounded-lg text-xs font-extrabold bg-[#E2C799] text-[#09090B] transition-colors";
+        tabIn.className = "py-2 rounded-lg text-xs font-bold text-zinc-500 dark:text-[#8E8E98] transition-colors";
         nameFld.classList.remove("hidden");
         subBtn.textContent = "Create Account";
         document.getElementById("auth-error-box").classList.add("hidden");
@@ -2673,16 +3081,15 @@
     initTheme();
     state = loadLocalState();
     bindEvents();
-    render();
+    switchTab("home");
     initFirebase();
+
+    // PWA Service Worker Registration
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
-  <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
-  }
-  </script>
-  
 </html>
